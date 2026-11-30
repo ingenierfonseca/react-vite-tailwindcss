@@ -1,20 +1,20 @@
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Card } from "@/shared/components/ui/card";
+import { Button } from "@/shared/components/ui/button";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/shared/components/ui/tabs";
+import { Avatar, AvatarFallback, AvatarImage } from "@/shared/components/ui/avatar";
 import { Notebook, Phone, SquareChartGantt, TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { CustomerService } from "@/services/customer/customer.service";
 import type { Customer } from "@/services/customer/customer.type";
-import { formatPhoneNumber } from "@/utils/number.util";
+import { formatPhoneNumber } from "@/shared/utils/number.util";
 import { ASSETS_URLS } from "@/config/constants";
 import ResumeHistoryTab from "./components/ResumeHistoryTab";
 import EvolutionTab from "./components/EvolutionTab";
 import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type";
 import { SessionPlanService } from "@/services/session-plan/sessionPlan.service";
 import NotesTab from "./components/NotesTab";
-import { calculateAgeFromString } from "@/utils/date.util";
+import { calculateAgeFromString } from "@/shared/utils/date.util";
 import QuickAppointmentCreate from "../appointments/components/QuickAppointmentCreate";
 import { Bounce, ToastContainer } from "react-toastify";
 

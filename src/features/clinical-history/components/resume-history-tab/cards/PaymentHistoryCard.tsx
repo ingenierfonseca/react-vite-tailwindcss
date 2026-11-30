@@ -1,6 +1,6 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
-import { formatNumber } from "@/utils/number.util"
+import { Card, CardContent } from "@/shared/components/ui/card"
+import { Progress } from "@/shared/components/ui/progress"
+import { formatNumber } from "@/shared/utils/number.util"
 import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type"
 
 interface PaymentHistoryCardProps {

@@ -1,14 +1,14 @@
-import TextFieldApp from "../../../../components/commons/TextFieldApp";
+import TextFieldApp from "@/shared/components/commons/TextFieldApp";
 import { useEffect, useState, useCallback } from "react";
-import ButtonSaveApp from "../../../../components/commons/ButtonSaveApp";
-import PageRightComponent from "../../../../components/commons/PageRightComponent";
-import NumberInputApp from "../../../../components/commons/NumberInputApp";
-import DropDownApp from "../../../../components/commons/DropDownApp";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
+import DropDownApp from "@/shared/components/commons/DropDownApp";
 import { Checkbox, FormControlLabel } from "@mui/material";
-import type { Resource } from "../../../../models/resource.type";
-import type { DropDownAppModel } from "../../../../models/dropdownapp.type";
+import type { Resource } from "../../../general-catalogs/domain/entities/resource.type";
+import type { DropDownAppModel } from "../../../../domain/dropdownapp.type";
 import { ResourceTypeService } from "../../../../services/resource-type/resourceType.service";
 import { useResource } from "../hooks/useResource";
+import NumberInputApp from "@/shared/components/commons/NumberInputApp";
 
 interface ResourceFormProps {
     itemParam?: Resource;

@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
 import { User } from "lucide-react";
-import DashboardCard from "@/components/dashboard/DashboardCard";
+import DashboardCard from "@/shared/components/dashboard/DashboardCard";
 import { CustomerClientsPage } from "@/app/composition/CustomerClientsPage";
 import ClinicalAssessment from "@/features/session-plan/ClinicalAssessment";
-import { PermissionAction, PermissionResource } from "@/models/permission.enum";
+import { PermissionAction, PermissionResource } from "@/domain/permission.enum";
 import type { Customer, CustomerDashboard } from "@/services/customer/customer.type";
 import { CustomerService } from "@/services/customer/customer.service";
-import { usePermissions } from "@/hooks/usePermissions";
+import { usePermissions } from "@/shared/hooks/usePermissions";
 import PatientInfo from "../components/PatientInfo";
-import DashboardCardII from "@/components/dashboard/DashboardCardII";
+import DashboardCardII from "@/shared/components/dashboard/DashboardCardII";
 
 export const usePatients= () => {
   const panelClassName = "dark:bg-slate-800";
@@ -48,7 +48,7 @@ export default function PatientListPage() {
     <>
       <CustomerClientsPage
         renderMetrics={(
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(80px,1fr))] gap-4">
+          <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(80px,1fr))] gap-4">
             {Array.isArray(dashboardData) && dashboardData.map((dashboard, index) => (
               <DashboardCard
                 key={`${dashboard.title}-${index}`}

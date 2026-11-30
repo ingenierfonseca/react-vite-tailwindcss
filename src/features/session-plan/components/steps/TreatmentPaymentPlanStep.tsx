@@ -1,14 +1,14 @@
-import { Card } from "@/components/ui/card";
+import { Card } from "@/shared/components/ui/card";
 import { Controller, useFormContext } from "react-hook-form";
 import type { SessionPlanFormValues } from "../../schemas/session-plan.schema";
-import NumberInputApp from "@/components/commons/NumberInputApp";
+import NumberInputApp from "@/shared/components/commons/NumberInputApp";
 import { Checkbox, FormControlLabel, TextField } from "@mui/material";
-import { PaginatedAutocomplete } from "@/components/pagination-data/PaginatedAutocomplete";
-import { formatNumber } from "@/utils/number.util";
-import { CurrencyService } from "@/services/currency/currency.service";
+import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete";
+import { formatNumber } from "@/shared/utils/number.util";
 import { DatePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
 import { PaymentTermService } from "@/services/paymentTerm/paymentTerm.service";
+import { CurrencyService } from "@/features/general-catalogs/infrastructure/services/currency.service";
 
 export default function TreatmentPaymentPlanStep() {
     const {

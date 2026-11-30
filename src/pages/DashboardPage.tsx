@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
-import StatsGrid from "../components/dashboard/StatsGrid"
-import OrthoChart from "../components/dashboard/OrthoChart"
-import WeekAppoiment from "../components/dashboard/WeekAppoiment"
+import StatsGrid from "@/shared/components/dashboard/StatsGrid"
+import OrthoChart from "@/shared/components/dashboard/OrthoChart"
+import WeekAppoiment from "@/shared/components/dashboard/WeekAppoiment"
 
 const weekAppoiments = [
     {

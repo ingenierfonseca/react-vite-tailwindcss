@@ -2,14 +2,14 @@ import { useCallback, useEffect, useState } from "react";
 import { Navigate } from "react-router";
 import { BadgeCheck, Ban, FilePlus2 } from "lucide-react";
 import { toast } from "react-toastify";
-import PageComponent from "@/components/commons/PageComponent";
-import Modal from "@/components/commons/Modal";
-import TextFieldApp from "@/components/commons/TextFieldApp";
-import { PaginatedAutocomplete } from "@/components/pagination-data/PaginatedAutocomplete";
+import PageComponent from "@/shared/components/commons/PageComponent";
+import Modal from "@/shared/components/commons/Modal";
+import TextFieldApp from "@/shared/components/commons/TextFieldApp";
+import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete";
 import { CustomerService } from "@/services/customer/customer.service";
 import { creditModule } from "@/app/composition/credit";
-import { usePermissions } from "@/hooks/usePermissions";
-import { PermissionAction, PermissionResource } from "@/models/permission.enum";
+import { usePermissions } from "@/shared/hooks/usePermissions";
+import { PermissionAction, PermissionResource } from "@/domain/permission.enum";
 import type { CreditApplication, CreditDecision, CreditProduct, CreateCreditApplication } from "../domain/credit.types";
 
 function emptyApplication(product?: CreditProduct): CreateCreditApplication {

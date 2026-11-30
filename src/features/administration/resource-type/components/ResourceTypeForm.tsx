@@ -1,8 +1,8 @@
-import TextFieldApp from "../../../../components/commons/TextFieldApp";
+import TextFieldApp from "@/shared/components/commons/TextFieldApp";
 import { useEffect } from "react";
-import ButtonSaveApp from "../../../../components/commons/ButtonSaveApp";
-import PageRightComponent from "../../../../components/commons/PageRightComponent";
-import type { ResourceType } from "../../../../models/resourceType.type";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
+import type { ResourceType } from "../../../general-catalogs/domain/entities/resourceType.type";
 import { useResourceType } from "../hooks/useResourceType";
 
 interface ResourceTypeFormProps {

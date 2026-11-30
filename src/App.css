@@ -1,14 +1,20 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+/*@import "@fontsource-variable/geist";*/
+@import "@fontsource-variable/plus-jakarta-sans";
 
 /*@custom-variant dark (&:is(.dark *));*/
-
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
 /* Aquí configuramos las variables de tu clínica directamente en CSS */
 @theme {
   /* Al definirlo así, Tailwind v4 crea automáticamente las clases */
   /* bg-primary, text-primary, etc. */
+  --font-sans: "Plus Jakarta Sans Variable", sans-serif;
   --color-primary: var(--color-primary-dynamic, #f97316);
   --color-primary-dark: var(--color-primary-dark-dynamic, #ef8c65);
   --color-secondary: var(--color-secondary-dynamic, #fbbf24);
@@ -197,10 +203,6 @@
   background-color: color-mix(in srgb, var(--color-sidebar-text-dynamic, #94a3b8) 55%, transparent);
 }
 
-.hamburger-menu {
-  display: none;
-}
-
 .client-profile-container {
   container-type: inline-size;
   width: 100%;
@@ -225,14 +227,14 @@
 }
 
 .hamburger-menu {
-  display: none;
-}
-
-.sidebar-toogle-menu {
   display: block;
 }
 
-@media screen and (max-width: 767px) {
+.sidebar-toogle-menu {
+  display: none;
+}
+
+/*@media screen and (max-width: 767px) {
   .hamburger-menu {
     display: block;
   }
@@ -240,7 +242,8 @@
   .sidebar-toogle-menu {
     display: none;
   }
-}
+}*/
+
 @container (max-width: 600px) {
 
   .client-profile-header {

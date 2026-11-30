@@ -1,4 +1,4 @@
-import type { Service } from "@/models/service.type";
+import type { Service } from "@/domain/service.type";
 import { ServiceService } from "@/services/service/service.service";
 import { useState } from "react";
 import { toast } from "react-toastify";

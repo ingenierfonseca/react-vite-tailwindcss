@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card } from "@/components/ui/card";
+import { Card } from "@/shared/components/ui/card";
 import { useFormContext } from "react-hook-form";
 import type { SessionPlanFormValues, SurfaceKey, ToothSurfaces } from "../../schemas/session-plan.schema";
 

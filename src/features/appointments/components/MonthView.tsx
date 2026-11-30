@@ -1,4 +1,4 @@
-import type { AppointmentInfoDto } from "../../../models/appointment.types"
+import type { AppointmentInfoDto } from "../../general-catalogs/domain/entities/appointment.types"
 import { getStatusColor, getStatusBadgeColor } from "./appointment.utils"
 
 interface MonthViewProps {

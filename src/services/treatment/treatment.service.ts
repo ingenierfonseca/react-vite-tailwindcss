@@ -1,8 +1,8 @@
 import { ENDPOINTS } from "@/api/endpoints";
 import api from "../../api/api";
-import type { PaginatedResponse } from "../../models/paginatedResponse";
+import type { PaginatedResponse } from "../../domain/paginatedResponse";
 import type { Treatment } from "./treatment.type";
-import { createCatalogService } from "../baseCatalogService";
+import { createCatalogService } from "../../shared/base-service/baseCatalogService";
 
 const method = ENDPOINTS.TREATMENT;
 const baseService = createCatalogService<Treatment>(method);

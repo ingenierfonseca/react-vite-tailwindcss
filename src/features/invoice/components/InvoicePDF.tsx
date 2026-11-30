@@ -1,6 +1,6 @@
 import React from 'react';
 import { Page, Text, View, Document, StyleSheet, Image } from '@react-pdf/renderer';
-import type { InvoicePrint } from '../../../models/invoicePrint.type';
+import type { InvoicePrint } from '../../../domain/invoicePrint.type';
 
 const styles = StyleSheet.create({
   page: {

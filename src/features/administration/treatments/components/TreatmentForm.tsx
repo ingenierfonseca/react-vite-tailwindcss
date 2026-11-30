@@ -1,12 +1,12 @@
-import TextFieldApp from "../../../../components/commons/TextFieldApp"
+import TextFieldApp from "@/shared/components/commons/TextFieldApp"
 import { useEffect } from "react";
-import ButtonSaveApp from "../../../../components/commons/ButtonSaveApp";
-import PageRightComponent from "../../../../components/commons/PageRightComponent";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 import type { Treatment } from "../../../../services/treatment/treatment.type";
 import { Checkbox, FormControlLabel, TextField } from "@mui/material";
 import { useTreatment } from "../hooks/useTreatment";
-import DropDownApp from "../../../../components/commons/DropDownApp";
-import type { DropDownAppModel } from "../../../../models/dropdownapp.type";
+import DropDownApp from "@/shared/components/commons/DropDownApp";
+import type { DropDownAppModel } from "../../../../domain/dropdownapp.type";
 
 const moneys: DropDownAppModel[] = [
     {

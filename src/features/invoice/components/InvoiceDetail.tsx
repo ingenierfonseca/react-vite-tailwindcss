@@ -1,16 +1,16 @@
 import { FileCheck, Trash2 } from "lucide-react";
-import { cn, theme } from "../../../utils/theme";
+import { cn, theme } from "@/shared/utils/theme";
 import InvoiceHeader from "./InvoiceHeader";
 import { useInvoiceDetail } from "../hooks/useInvoiceDetail";
-import { formatNumber } from "../../../utils/number.util";
-import ButtonSaveApp from "../../../components/commons/ButtonSaveApp";
-import PageRightComponent from "../../../components/commons/PageRightComponent";
+import { formatNumber } from "@/shared/utils/number.util";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
 import ThreatmentModal from "./ThreatmentModal";
 import { useEffect, useState } from "react";
 import { InvoiceStatus } from "../state/state";
 import { toast } from "react-toastify";
-import { calculateLineTotal } from "../../../utils/invoice.util";
+import { calculateLineTotal } from "@/shared/utils/invoice.util";
 import AddTreatmentPlan from "./AddTreatmentPlan";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 
 export interface Header {
     header: string

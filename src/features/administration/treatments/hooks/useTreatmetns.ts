@@ -1,6 +1,6 @@
 import type { Treatment } from "../../../../services/treatment/treatment.type";
 import { TreatmentService } from "../../../../services/treatment/treatment.service";
-import { useCatalog } from "@/hooks/useCatalog";
+import { useCatalog } from "@/shared/hooks/useCatalog";
 
 export const useTreatments = () => {
     const { setItem, ...rest } = useCatalog<Treatment>({

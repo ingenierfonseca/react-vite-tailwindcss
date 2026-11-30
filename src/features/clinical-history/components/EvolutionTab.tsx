@@ -1,11 +1,11 @@
 import { PlanStatus, type SessionPlan, type SessionPlanItem } from "@/services/treatment-plan/treatmentPlan.type";
-import { formatNumber } from "@/utils/number.util";
-import { Card } from "@/components/ui/card";
+import { formatNumber } from "@/shared/utils/number.util";
+import { Card } from "@/shared/components/ui/card";
 import { CircularProgress } from "@mui/material";
 import { Calendar, Clock, BrickWall, CheckIcon, Loader, Play } from "lucide-react";
 
-import AlertDialogApp from "@/components/alert-modal/ConfirmDialog";
-import { LabelIconBadge } from "@/components/commons/LabelBadge";
+import AlertDialogApp from "@/shared/components/alert-modal/ConfirmDialog";
+import { LabelIconBadge } from "@/shared/components/commons/LabelBadge";
 import ItemHeaderIcon from "@/features/patients/components/ItemHeaderIcon";
 import { useEvolutionTab } from "../hooks/useEvolutionTab";
 

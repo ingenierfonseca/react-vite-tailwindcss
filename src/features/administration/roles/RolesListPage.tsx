@@ -1,11 +1,11 @@
 import { EllipsisVertical } from "lucide-react";
 import { Navigate } from "react-router";
-import PageComponent from "../../../components/commons/PageComponent";
-import PaginatedDataTable from "../../../components/pagination-data/PaginatedDataTable";
+import PageComponent from "@/shared/components/commons/PageComponent";
+import PaginatedDataTable from "@/shared/components/pagination-data/PaginatedDataTable";
 import { useRoles } from "./hooks/useRoles";
 import RoleForm from "./components/RoleForm";
-import { usePermissions } from "../../../hooks/usePermissions";
-import { PermissionAction, PermissionResource } from "../../../models/permission.enum";
+import { usePermissions } from "../../../shared/hooks/usePermissions";
+import { PermissionAction, PermissionResource } from "../../../domain/permission.enum";
 import type { Header } from "../../invoice/components/InvoiceDetail";
 
 const headers: Header[] = [

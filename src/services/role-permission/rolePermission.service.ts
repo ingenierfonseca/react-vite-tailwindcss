@@ -1,8 +1,8 @@
 import api from "../../api/api";
 import { ENDPOINTS } from "../../api/endpoints";
-import { createCatalogService } from "../baseCatalogService";
-import type { RolePermission } from "../../models/rolePermission.type";
-import type { PaginatedResponse } from "../../models/paginatedResponse";
+import { createCatalogService } from "../../shared/base-service/baseCatalogService";
+import type { RolePermission } from "../../domain/rolePermission.type";
+import type { PaginatedResponse } from "../../domain/paginatedResponse";
 
 const baseService = createCatalogService<RolePermission>(ENDPOINTS.ROLEPERMISSION);
 

@@ -1,5 +1,5 @@
 import type { SessionPlanFormValues } from "@/features/session-plan/schemas/session-plan.schema";
-import { formatNumber } from "@/utils/number.util";
+import { formatNumber } from "@/shared/utils/number.util";
 import { TextField } from "@mui/material";
 import dayjs from "dayjs";
 import { Check } from "lucide-react";

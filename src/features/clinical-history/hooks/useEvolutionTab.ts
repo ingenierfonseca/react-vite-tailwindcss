@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { SessionPlanService } from "@/services/session-plan/sessionPlan.service";
-import { calculateMonthsBetweenDates } from "@/utils/date.util";
+import { calculateMonthsBetweenDates } from "@/shared/utils/date.util";
 import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type";
 
 interface UseEvolutionTabProps {

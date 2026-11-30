@@ -1,4 +1,4 @@
-import type { Currency } from "../../models/currency.type"
+import type { Currency } from "../../features/general-catalogs/domain/entities/currency.type"
 
 export interface Treatment {
     id: number

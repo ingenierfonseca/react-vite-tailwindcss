@@ -1,13 +1,13 @@
 import { useEffect } from "react";
-import ButtonSaveApp from "../../../../components/commons/ButtonSaveApp";
-import PageRightComponent from "../../../../components/commons/PageRightComponent";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 import { useDoctor } from "../hooks/useDoctor";
-import DropDownApp from "@/components/commons/DropDownApp";
-import { PaginatedAutocomplete } from "@/components/pagination-data/PaginatedAutocomplete";
+import DropDownApp from "@/shared/components/commons/DropDownApp";
+import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete";
 import { StaffService } from "@/services/staff/staff.service";
-import { SpecialtyService } from "@/services/specialty/specialty.service";
 import { ServiceService } from "@/services/service/service.service";
 import { DoctorService } from "@/services/doctor/doctor.service";
+import { SpecialtyService } from "@/features/general-catalogs/infrastructure/services/specialty.service";
 
 const titles: { id: number; value: string }[] = [
     { id: 1, value: "Dr." },

@@ -1,7 +1,7 @@
-import DropDownApp from "@/components/commons/DropDownApp"
-import { Card } from "@/components/ui/card"
+import DropDownApp from "@/shared/components/commons/DropDownApp"
+import { Card } from "@/shared/components/ui/card"
 import SelectFile from "@/features/upload-data/components/SelectFile";
-import type { DropDownAppModel } from "@/models/dropdownapp.type";
+import type { DropDownAppModel } from "@/domain/dropdownapp.type";
 import { FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, TextField } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";

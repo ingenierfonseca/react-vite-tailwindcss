@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react"
 import { X, Trash2, ChevronLeft, ChevronRight } from "lucide-react"
-import { ConfirmDialog } from "@/components/alert-modal/ConfirmDialog"
-import type { ClinicalFile } from "@/models/clinicalFile.type"
+import { ConfirmDialog } from "@/shared/components/alert-modal/ConfirmDialog"
+import type { ClinicalFile } from "@/domain/clinicalFile.type"
 import { ASSETS_URLS } from "@/config/constants"
 
 interface ImageCarouselProps {

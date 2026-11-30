@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { InvoiceService } from "../../../services/invoice/invoice.service";
-import type { PaginatedResponse } from "../../../models/paginatedResponse";
+import type { PaginatedResponse } from "../../../domain/paginatedResponse";
 import type { CustomerInvoiceDTO } from "../../../services/invoice/customerinvoice.dto.type";
 import type { CustomerDashboard } from "../../../services/customer/customer.type";
 
@@ -10,7 +10,7 @@ export const useCustomerInvoice = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<Error | null>(null);
     const [customer, setCustomer] = useState<CustomerInvoiceDTO | null>(null);
-    const [search, setSearch] = useState<string>('')
+    const [search, setSearch] = useState('')
     const [currentPage] = useState<number>(1)
     const [isOpenTransitionRight, setIsOpenTransitionRight] = useState(false)
     const [isOpenProfileBillInfo, setIsOpenProfileBillInfo] = useState(false)

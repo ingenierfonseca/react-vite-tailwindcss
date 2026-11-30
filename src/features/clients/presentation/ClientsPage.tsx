@@ -1,17 +1,18 @@
 import { useEffect, type ReactNode } from "react";
 import type { Client } from "../domain/client";
 import { useCreateClient } from "./hooks/useCreateClient";
-import PageComponent from "@/components/commons/PageComponent";
-import DashboardCard from "@/components/dashboard/DashboardCard";
-import { User } from "lucide-react";
+import PageComponent from "@/shared/components/commons/PageComponent";
+import DashboardCard from "@/shared/components/dashboard/DashboardCard";
+import { Edit, User } from "lucide-react";
 import { useClients } from "./hooks/useClients";
 import ClientCreate from "./components/create-client/ClientCreate";
-import { calculateAgeFromString } from "@/utils/date.util";
+import { calculateAgeFromString } from "@/shared/utils/date.util";
 import ClientProfile from "./components/ClientProfile";
 import type { ClientQueries } from "./types";
 import type { ClientModule } from "../application/create-client-module";
-import SearchApp from "@/components/commons/SearchApp";
-import { AvatarInfoMd } from "@/components/commons/AvatarInfo";
+import SearchApp from "@/shared/components/commons/SearchApp";
+import { AvatarInfoMd } from "@/shared/components/commons/AvatarInfo";
+import { EditIconButtonApp } from "@/shared/components/commons/ButtonSaveApp";
 
 export interface ClientsPageProps {
   module: ClientModule<Client>;
@@ -58,51 +59,41 @@ export function ClientsPage({
     <PageComponent
       title={labels.title}
       description={labels.description}
-      showButton={false}
       textButton={labels.add}
-      onclick={actions.openCreate}>
-      
-        {renderMetrics ? (
-            renderMetrics
-          ) : (
-            state.dashboardData && state.dashboardData.map((dashboard, index) => (
-              <div className="flex gap-2 md:gap-8">
+      showButton={permissions.canCreate}
+      onclick={permissions.canCreate ? actions.openCreate : ()=>{}}
+      search={state.search}
+      onChangedSearch={(value) => {
+        actions.setLoading(true);
+        actions.setPage(1);
+        actions.setSearch(value);
+      }}
+      size={state.size}
+      onSizeChanged={(value) => actions.setSize(value)}
+      renderMetrics={renderMetrics ? renderMetrics : 
+        state.dashboardData && state.dashboardData.map((dashboard, index) => (
+              <div className="flex mt-4 gap-2 md:gap-8">
                 <DashboardCard
-                key={`${dashboard.title}-${index}`}
-                iconClassName={state.dashboardData.length > 1 ? "hidden md:block" : ""}
-                stat={{
-                  title: dashboard.title,
-                  value: dashboard.value,
-                  change: dashboard.change,
-                  trend: dashboard.trend,
-                  bgColor: "bg-primary/20",
-                  iconColor: "text-primary",
-                  textColor: "text-blue-500",
-                  color: "from-blue-400 to-blue-600",
-                  icon: User
-                }} />
+                  key={`${dashboard.title}-${index}`}
+                  iconClassName={state.dashboardData.length > 1 ? "hidden md:block" : ""}
+                  stat={{
+                    title: dashboard.title,
+                    value: dashboard.value,
+                    change: dashboard.change,
+                    trend: dashboard.trend,
+                    bgColor: "bg-primary/20",
+                    iconColor: "text-primary",
+                    textColor: "text-blue-500",
+                    color: "from-blue-400 to-blue-600",
+                    icon: User
+                  }} />
               </div>
             )
           )
-        )}
+      }
+      >
 
-      <div className="flex my-4">
-        <SearchApp
-          label={labels.search}
-          value={state.search}
-          onChange={(value) => {
-              actions.setLoading(true);
-              actions.setPage(1);
-              actions.setSearch(value);
-            }} />
-        {permissions.canCreate && (
-            <button type="button" onClick={actions.openCreate} className="ml-auto rounded-lg bg-secondary px-4 py-2 text-sm font-semibold text-white cursor-pointer">
-              {labels.add}
-            </button>
-        )}
-      </div>
-
-      <section aria-busy={state.loading} className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <section aria-busy={state.loading} className="overflow-hidden mt-4 rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         {state.loading && <div className="px-4 py-3 text-sm text-slate-500">{labels.loading}</div>}
         {state.loadError && <div role="alert" className="p-4 text-sm text-red-600">{state.loadError}</div>}
         {!state.loading && !state.loadError && !state.result?.data.length && (
@@ -115,24 +106,22 @@ export function ClientsPage({
             </div>
             <ul className="divide-y divide-slate-200 dark:divide-slate-800">
               {state.result.data.map((client) => (
-                <li key={client.id} className="grid gap-3 px-4 py-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-4">
-                <AvatarInfoMd
-                  title={`${labels.id_short}: ${client.dni} · ${calculateAgeFromString(client.birthDate)} ${Number(calculateAgeFromString(client.birthDate)) === 1 ? labels.age_one : labels.age_other}`}
-                  firstName={client.firstName}
-                  lastName={client.lastName}
-                  avatar={avatarUrl(client)}
-                  onClick={() => {
-                    onCloseAdditionalRender?.()
-                    actions.showPanel({ type: "profile", client })
-                  }}
-                 />
+                <li key={client.id} className="grid gap-3 px-4 py-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-4 hover:bg-slate-100">
+                  <AvatarInfoMd
+                    title={`${labels.id_short}: ${client.dni} · ${calculateAgeFromString(client.birthDate)} ${Number(calculateAgeFromString(client.birthDate)) === 1 ? labels.age_one : labels.age_other}`}
+                    firstName={client.firstName}
+                    lastName={client.lastName}
+                    avatar={avatarUrl(client)}
+                    onClick={() => {
+                      onCloseAdditionalRender?.()
+                      actions.showPanel({ type: "profile", client })
+                    }}
+                  />
                   <span className="truncate text-sm text-slate-500">{client.email || "—"}</span>
                   <span className="text-sm text-slate-500">{client.phone || "—"}</span>
                   <span className="flex justify-end">
                     {permissions.canEdit && (
-                      <button type="button" onClick={() => actions.openEdit(client)} className="rounded-md border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
-                        {labels.edit}
-                      </button>
+                      <EditIconButtonApp onClick={() => actions.openEdit(client)} />
                     )}
                   </span>
                 </li>
@@ -175,10 +164,6 @@ export function ClientsPage({
                 onChange={actions.patchDraft}
                 onSubmit={saveDraft}
                 onCancel={actions.closePanel}
-                geography={{
-                  getDepartments: queries.getDepartments,
-                  getCities: queries.getCities,
-                }}
               />
             )} 
             {state.panel.type === "profile" && (

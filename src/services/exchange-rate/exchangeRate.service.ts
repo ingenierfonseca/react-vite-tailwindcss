@@ -1,7 +1,7 @@
 import api from "../../api/api";
 import { ENDPOINTS } from "../../api/endpoints";
-import { createCatalogService } from "../baseCatalogService";
-import type { ExchangeRate } from "../../models/exchangeRate.type";
+import { createCatalogService } from "../../shared/base-service/baseCatalogService";
+import type { ExchangeRate } from "../../domain/exchangeRate.type";
 
 const method = ENDPOINTS.EXCHANGERATE
 const baseService = createCatalogService<ExchangeRate>(method);

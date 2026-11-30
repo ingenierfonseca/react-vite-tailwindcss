@@ -1,15 +1,15 @@
 import { useEffect } from "react"
-import Modal from "../../../components/commons/Modal"
-import TextFieldApp from "../../../components/commons/TextFieldApp"
+import Modal from "@/shared/components/commons/Modal"
+import TextFieldApp from "@/shared/components/commons/TextFieldApp"
 import type { Customer } from "../../../services/customer/customer.type"
 import { useAppointmentForm } from "../appointment.hooks"
-import { PaginatedAutocomplete } from "../../../components/pagination-data/PaginatedAutocomplete"
+import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete"
 import { DoctorService } from "../../../services/doctor/doctor.service"
-import { AppointmentTypeService } from "../../../services/appointment-type/appointmentType.service"
+import { AppointmentTypeService } from "../../general-catalogs/infrastructure/services/appointmentType.service"
 import { DatePicker, TimePicker } from "@mui/x-date-pickers"
 import dayjs from "dayjs"
-import { ResourceService } from "../../../services/resource/resource.service"
 import { TextField } from "@mui/material"
+import { ResourceService } from "@/features/general-catalogs/infrastructure/services/resource.service"
 
 interface QuickAppointmentCreateProps {
     customer: Customer

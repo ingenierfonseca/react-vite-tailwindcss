@@ -1,10 +1,10 @@
 import type { SessionPlan, SessionPlanItem } from "@/services/treatment-plan/treatmentPlan.type"
 import { useEffect, useState } from "react"
-import { calculateMonthsBetweenDates } from "@/utils/date.util"
+import { calculateMonthsBetweenDates } from "@/shared/utils/date.util"
 import { SessionPlanService } from "@/services/session-plan/sessionPlan.service"
-import type { ClinicalFile } from "@/models/clinicalFile.type"
+import type { ClinicalFile } from "@/domain/clinicalFile.type"
 import { ClinicalFileService } from "@/services/clinical-file/clinicalFile.service"
-import type { ClinicalNote } from "@/models/clinicalNote.type"
+import type { ClinicalNote } from "@/domain/clinicalNote.type"
 import { ClinicalNoteService } from "@/services/clinical-note/clinicalNote.service"
 import TreatmentProgressCard from "./resume-history-tab/cards/TreatmentProgressCard"
 import TreatmentEvolutionCard from "./resume-history-tab/cards/TreatmentEvolutionCard"
@@ -23,7 +23,7 @@ import {
     //IndicatorsSkeleton,
 } from "./resume-history-tab/skeletons"
 import { CustomerService } from "@/services/customer/customer.service"
-import type { AppointmentInfoDto } from "@/models/appointment.types"
+import type { AppointmentInfoDto } from "@/features/general-catalogs/domain/entities/appointment.types"
 
 interface ResumeHistoryTabProps {
     treatment?: SessionPlan

@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react"
-import AvatarInfo from "../../../components/commons/AvatarInfo"
-import PageRightComponent from "../../../components/commons/PageRightComponent"
+import AvatarInfo from "@/shared/components/commons/AvatarInfo"
+import PageRightComponent from "@/shared/components/commons/PageRightComponent"
 import type { CustomerInvoiceDTO } from "../../../services/invoice/customerinvoice.dto.type"
-import type { InvoicePrint } from "../../../models/invoicePrint.type"
+import type { InvoicePrint } from "../../../domain/invoicePrint.type"
 import { InvoiceService } from "../../../services/invoice/invoice.service"
 import { usePatientBill } from "../hooks/patientBill.hook"
 import PaymentModal from "./PaymentModal"
-import { formatDateToMMDameDDYYYY } from "../../../utils/date.util"
+import { formatDateToMMDameDDYYYY } from "@/shared/utils/date.util"
 import { CircularProgress } from "@mui/material"
 import { EllipsisVertical, Printer, Receipt } from "lucide-react"
 import TickectModal from "./TicketModal"
 import InvoicePrintModal from "./InvoicePrint"
 import { PDFViewer } from '@react-pdf/renderer';
 import InvoicePDF from "./InvoicePDF"
-import ModalInvoice from "../../../components/commons/ModalInvoice"
+import ModalInvoice from "@/shared/components/commons/ModalInvoice"
 import { ASSETS_URLS } from "../../../config/constants"
 
 interface PatientBillInfoProps {
@@ -61,8 +61,8 @@ export default function PatientBillInfo({ customer, setIsOpen, reload/*, openInv
             <AvatarInfo
                 className={"mt-6"}
                 avatar={`${ASSETS_URLS.avatars}/${customer!.avatar}`}
-                firstName={customer?.fullName || ""}
-                lastName={customer?.fullName || ""}
+                firstName={customer?.firstName || ""}
+                lastName={customer?.lastName || ""}
                 title={`Ultima Visita: ${customer?.lastVisit ? formatDateToMMDameDDYYYY(customer.lastVisit) : 'No ha realizado visitas'}`}
                 onClick={() => { }}
             />

@@ -1,10 +1,10 @@
-import { Card } from "@/components/ui/card"
+import { Card } from "@/shared/components/ui/card"
 import { TextField } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
 import { Controller, useFormContext } from "react-hook-form";
 import type { SessionPlanFormValues } from "../../schemas/session-plan.schema";
-import { PaginatedAutocomplete } from "@/components/pagination-data/PaginatedAutocomplete";
+import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete";
 import { DoctorService } from "@/services/doctor/doctor.service";
 import { ConsultationTypeService } from "@/services/consultation-type/consultationType.service";
 import { ServiceService } from "@/services/service/service.service";

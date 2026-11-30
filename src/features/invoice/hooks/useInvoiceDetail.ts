@@ -4,10 +4,10 @@ import { getInitialInvoice, getInitialInvoiceItem, type Invoice, type InvoiceIte
 import { InvoiceService } from "../../../services/invoice/invoice.service";
 import { invoiceReducer } from "../state/invoice.reducer";
 import { toast } from "react-toastify";
-import { formatNumber } from "../../../utils/number.util";
-import type { Currency } from "../../../models/currency.type";
-import { CurrencyService } from "../../../services/currency/currency.service";
+import { formatNumber } from "@/shared/utils/number.util";
+import type { Currency } from "../../general-catalogs/domain/entities/currency.type";
 import { ExchangeRateService } from "../../../services/exchange-rate/exchangeRate.service";
+import { CurrencyService } from "@/features/general-catalogs/infrastructure/services/currency.service";
 
 const successMsg = "SUCCESS"
 export const useInvoiceDetail = () => {

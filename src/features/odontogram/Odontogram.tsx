@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Thooth from "./components/thooth"
-import ModalFullScreen from "../../components/commons/ModalFullScreen";
+import ModalFullScreen from "@/shared/components/commons/ModalFullScreen";
 import ToothModal from "./components/thooth-modal";
 
 const upperJaw = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28]

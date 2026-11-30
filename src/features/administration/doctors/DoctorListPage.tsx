@@ -1,13 +1,13 @@
 import { EllipsisVertical } from "lucide-react";
 import { Navigate } from "react-router";
-import PageComponent from "../../../components/commons/PageComponent";
-import PaginatedDataTable from "../../../components/pagination-data/PaginatedDataTable";
+import PageComponent from "@/shared/components/commons/PageComponent";
+import PaginatedDataTable from "@/shared/components/pagination-data/PaginatedDataTable";
 import { useDoctors } from "./hooks/useDoctors";
 import DoctorForm from "./components/DoctorForm";
-import { usePermissions } from "../../../hooks/usePermissions";
-import { PermissionAction, PermissionResource } from "../../../models/permission.enum";
+import { usePermissions } from "../../../shared/hooks/usePermissions";
+import { PermissionAction, PermissionResource } from "../../../domain/permission.enum";
 import type { Header } from "../../invoice/components/InvoiceDetail";
-import { calculateAgeFromString } from "@/utils/date.util";
+import { calculateAgeFromString } from "@/shared/utils/date.util";
 
 const headers: Header[] = [
     { header: "Doctor(a)", className: "flex-2" },

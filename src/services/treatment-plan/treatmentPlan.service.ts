@@ -1,6 +1,6 @@
-import type { PaginatedResponse } from "@/models/paginatedResponse";
+import type { PaginatedResponse } from "@/domain/paginatedResponse";
 import { ENDPOINTS } from "../../api/endpoints";
-import { createCatalogService } from "../baseCatalogService";
+import { createCatalogService } from "../../shared/base-service/baseCatalogService";
 import type { TreatmentPlan } from "./treatmentPlan.type";
 import api from "@/api/api";
 

@@ -1,10 +1,10 @@
-import TextFieldApp from "../../../../components/commons/TextFieldApp"
+import TextFieldApp from "@/shared/components/commons/TextFieldApp"
 import { useEffect } from "react";
-import ButtonSaveApp from "../../../../components/commons/ButtonSaveApp";
-import PageRightComponent from "../../../../components/commons/PageRightComponent";
-import type { AppointmentType } from "../../../../models/appointmentType.type";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
+import type { AppointmentType } from "../../../general-catalogs/domain/entities/appointmentType.type";
 import { useAppointmentType } from "../hooks/appointmentType.hook";
-import NumberInputApp from "@/components/commons/NumberInputApp";
+import NumberInputApp from "@/shared/components/commons/NumberInputApp";
 
 interface AppointmentTypeFormProps {
     itemParam?: AppointmentType

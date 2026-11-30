@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { BriefcaseMedical } from "lucide-react";
 import { useAuth } from "@/features/auth/presentation/useAuth";
 import { LoginForm } from "@/features/auth/presentation/LoginForm";
-import { useSettings } from "@/hooks/useSettings";
+import { useSettings } from "@/shared/hooks/useSettings";
 import { useAppLanguage } from "@/core/i18n/useAppLanguage";
 import type { AppLanguage } from "@/core/i18n/language-context";
 import { useTranslation } from "react-i18next";

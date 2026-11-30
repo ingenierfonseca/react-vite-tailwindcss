@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Checkbox, FormControlLabel, TextField } from "@mui/material";
-import PageRightComponent from "@/components/commons/PageRightComponent";
-import DropDownApp from "@/components/commons/DropDownApp";
-import ButtonSaveApp from "@/components/commons/ButtonSaveApp";
-import type { ClinicalNote } from "@/models/clinicalNote.type";
-import type { DropDownAppModel } from "@/models/dropdownapp.type";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
+import DropDownApp from "@/shared/components/commons/DropDownApp";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
+import type { ClinicalNote } from "@/domain/clinicalNote.type";
+import type { DropDownAppModel } from "@/domain/dropdownapp.type";
 import { DoctorService } from "@/services/doctor/doctor.service";
 import { useClinicalNote } from "../hooks/useClinicalNote";
 

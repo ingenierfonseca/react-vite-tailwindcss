@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { toast } from "react-toastify";
-import type { ClinicalNote } from "@/models/clinicalNote.type";
+import type { ClinicalNote } from "@/domain/clinicalNote.type";
 import { ClinicalNoteService } from "@/services/clinical-note/clinicalNote.service";
 
 export const useClinicalNote = (sessionId?: number) => {

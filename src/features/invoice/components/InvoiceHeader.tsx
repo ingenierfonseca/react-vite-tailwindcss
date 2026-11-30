@@ -1,6 +1,6 @@
-import DropDownApp from "../../../components/commons/DropDownApp";
+import DropDownApp from "@/shared/components/commons/DropDownApp";
 import type { Invoice } from "../../../services/invoice/invoice.types";
-import { PaginatedAutocomplete } from "../../../components/pagination-data/PaginatedAutocomplete";
+import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete";
 import { CustomerService } from "../../../services/customer/customer.service";
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import dayjs from 'dayjs';
@@ -10,9 +10,9 @@ import { getInvoiceStatusOptions } from "../state/state";
 import { PaymentTermService } from "../../../services/paymentTerm/paymentTerm.service";
 import { useState } from "react";
 import type { PaymentTerm } from "../../../services/paymentTerm/PaymentTerm.type";
-import { addDays } from "../../../utils/date.util";
-import { CurrencyService } from "../../../services/currency/currency.service";
-import type { Currency } from "../../../models/currency.type";
+import { addDays } from "@/shared/utils/date.util";
+import type { Currency } from "../../general-catalogs/domain/entities/currency.type";
+import { CurrencyService } from "@/features/general-catalogs/infrastructure/services/currency.service";
 
 interface InvoiceHeaderProps {
     invoice: Invoice | null,

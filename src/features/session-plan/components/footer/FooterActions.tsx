@@ -1,5 +1,5 @@
-import ConfirmDialog from "@/components/alert-modal/ConfirmDialog";
-import { BackButtonApp, NextButtonApp, SaveButtonApp } from "@/components/commons/AddButtonApp";
+import ConfirmDialog from "@/shared/components/alert-modal/ConfirmDialog";
+import { BackButtonApp, NextButtonApp, SaveButtonApp } from "@/shared/components/commons/AddButtonApp";
 import { TOTAL_STEPS } from "../../utils/sessionPlanHelpers";
 
 interface FooterActionsProps {

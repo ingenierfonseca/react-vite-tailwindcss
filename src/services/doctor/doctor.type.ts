@@ -1,4 +1,4 @@
-import type { Staff } from "@/models/staff.type"
+import type { Staff } from "@/domain/staff.type"
 
 export interface Doctor {
     id: number,

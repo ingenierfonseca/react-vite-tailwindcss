@@ -7,9 +7,9 @@ import {
     ChevronLeft,
     ChevronRight,
 } from "lucide-react"
-import PageComponent from "../../components/commons/PageComponent"
+import PageComponent from "@/shared/components/commons/PageComponent"
 import { useAppointmentStats, useAppointmentSchedule } from "./appointment.hooks"
-import type { Appointment, AppointmentInfoDto } from "../../models/appointment.types"
+import type { Appointment, AppointmentInfoDto } from "../general-catalogs/domain/entities/appointment.types"
 import StatCard from "./components/StatCard"
 import ScheduleGrid from "./components/ScheduleGrid"
 import MonthView from "./components/MonthView"

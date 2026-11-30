@@ -1,9 +1,9 @@
-import TextFieldApp from "../../../../components/commons/TextFieldApp";
+import TextFieldApp from "@/shared/components/commons/TextFieldApp";
 import { useEffect } from "react";
-import ButtonSaveApp from "../../../../components/commons/ButtonSaveApp";
-import PageRightComponent from "../../../../components/commons/PageRightComponent";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 import { useService } from "../hooks/useService";
-import type { Service } from "@/models/service.type";
+import type { Service } from "@/domain/service.type";
 
 interface ServiceFormProps {
     itemParam?: Service;

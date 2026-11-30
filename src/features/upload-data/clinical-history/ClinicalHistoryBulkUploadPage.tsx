@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useParams } from "react-router";
-import PageComponent from "../../../components/commons/PageComponent";
+import PageComponent from "@/shared/components/commons/PageComponent";
 import StepComponent from "../components/StepComponent";
 import { ArrowRight, Check, Clock, Download, File, Grid, Info, Loader2, XCircle } from "lucide-react";
-import type { Header } from "../../../models/header.type";
+import type { Header } from "../../../domain/header.type";
 import { useImportClinicalHistoryHook } from "./useImportClinicalHistory.hook";
 import { ASSETS_URLS } from "../../../config/constants";
 import ErrorCard from "../components/ErrorCard";
 import { getStatusBadge } from "../components/StatusBadge";
-import PaginatedFoot from "../../../components/pagination-data/PaginatedFoot";
+import PaginatedFoot from "@/shared/components/pagination-data/PaginatedFoot";
 import SelectFile from "../components/SelectFile";
 
 const headers: Header[] = [

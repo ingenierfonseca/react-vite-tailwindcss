@@ -1,12 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import AppRouter from './app/router.tsx'
-import { SettingsProvider } from './provider/SettingsProvider.tsx'
-import AppThemeProvider from './provider/AppThemeProvider.tsx'
+import AppRouter from './app/routes/router.tsx'
+import { SettingsProvider } from './app/provider/SettingsProvider.tsx'
+import AppThemeProvider from './app/provider/AppThemeProvider.tsx'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { queryClient } from './provider/QueryClientProvider.tsx'
-import { AuthProvider } from './provider/AuthProvider.tsx'
+import { queryClient } from './app/provider/QueryClientProvider.tsx'
+import { AuthProvider } from './app/provider/AuthProvider.tsx'
 import { LanguageProvider, LanguageRuntimeProvider } from '@/core/i18n/LanguageProvider'
 import "@/core/i18n"
 

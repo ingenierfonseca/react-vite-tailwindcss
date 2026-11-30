@@ -1,15 +1,15 @@
-import { Card } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Card } from "@/shared/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/shared/components/ui/avatar";
 import { Phone, Calendar, Stethoscope, FileText } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { CustomerService } from "@/services/customer/customer.service";
 import type { Customer } from "@/services/customer/customer.type";
-import { formatPhoneNumber } from "@/utils/number.util";
+import { formatPhoneNumber } from "@/shared/utils/number.util";
 import { ASSETS_URLS } from "@/config/constants";
 import { ClinicalSessionService } from "@/services/clinical-session/clinicalSession.service";
 import type { ClinicalSession } from "@/services/clinical-session/clinicalSession.type";
-import { formatDateToMMDameDDYYYY, calculateAgeFromString } from "@/utils/date.util";
+import { formatDateToMMDameDDYYYY, calculateAgeFromString } from "@/shared/utils/date.util";
 
 export default function ConsultationHistoryDetailPage() {
   const [customer, setCustomer] = useState<Customer>();

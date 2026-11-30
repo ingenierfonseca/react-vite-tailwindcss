@@ -1,18 +1,18 @@
 import { toast } from "react-toastify";
-import Modal from "../../../components/commons/Modal";
-import NumberInputApp from "../../../components/commons/NumberInputApp";
-import TextFieldApp from "../../../components/commons/TextFieldApp";
+import Modal from "@/shared/components/commons/Modal";
+import NumberInputApp from "@/shared/components/commons/NumberInputApp";
+import TextFieldApp from "@/shared/components/commons/TextFieldApp";
 import type { Payment } from "../../../services/payment/payment.type";
-import DropDownApp from "../../../components/commons/DropDownApp";
+import DropDownApp from "@/shared/components/commons/DropDownApp";
 import type { CustomerInvoiceDTO } from "../../../services/invoice/customerinvoice.dto.type";
 import { useQuickPayment } from "../hooks/quickPayment.hook";
 import { useEffect, useState } from "react";
 import type { InvoiceInfoDTO } from "../../../services/invoice/invoice.types";
-import { formatNumber } from "../../../utils/number.util";
+import { formatNumber } from "@/shared/utils/number.util";
 import { Download, Printer } from "lucide-react";
 import { PaymentService } from "../../../services/payment/payment.service";
 import { InvoiceStatus, PaymentTypes } from "../state/state";
-import type { DropDownAppModel } from "@/models/dropdownapp.type";
+import type { DropDownAppModel } from "@/domain/dropdownapp.type";
 
 const transactionTypes: DropDownAppModel[] = [
     //{ id: 1, value: "Abono" },
@@ -101,7 +101,7 @@ export default function PaymentModal({ id, customer, isModalOpen, setIsModalOpen
                     Completa los datos del pago
                 </p>
                 <fieldset className="grid p-2 gap-3">
-                    <TextFieldApp label="Paciente" value={customer.fullName} className="md:flex-2 px-2 text-sm" disabled={true} onChange={() => { }} />
+                    <TextFieldApp label="Paciente" value={customer.firstName} className="md:flex-2 px-2 text-sm" disabled={true} onChange={() => { }} />
 
                     <DropDownApp
                         title="Tipo de transacción"

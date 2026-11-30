@@ -1,35 +1,18 @@
 import { ClientAvatarField } from "./ClientAvatarField";
-import { useClientImagePreview } from "../hooks/useClientImagePreview";
-import { useClientGeography } from "@/features/clients/presentation/hooks/useClientGeography";
+import { useGeography } from "@/shared/hooks/useGeography";
 import { useEffect, useRef } from "react";
 import type { Client } from "@/features/clients/domain/client";
 import type { ClientLabels } from "@/features/clients/presentation/types";
 import { IdCard, LocationEdit, Mail, Phone, User } from "lucide-react";
 import { DatePicker } from "@mui/x-date-pickers";
-import DropDownApp from "@/components/commons/DropDownApp";
-import { AutocompleteBasic } from "@/components/pagination-data/Autocomplete";
-import type { CityCatalogItem, DepartmentCatalogItem } from "@/services/geography/geography.service";
-import TextFieldApp from "@/components/commons/TextFieldApp";
+import DropDownApp from "@/shared/components/commons/DropDownApp";
+import { AutocompleteBasic } from "@/shared/components/pagination-data/Autocomplete";
+import TextFieldApp from "@/shared/components/commons/TextFieldApp";
 import dayjs from "dayjs";
 import { ASSETS_URLS } from "@/config/constants";
-
-function formatIdentityCard(value: string): string {
-    const compact = value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 14);
-    const digits = compact.slice(0, 13).replace(/\D/g, "");
-    const verifier = compact.slice(13, 14).replace(/[^A-Z]/g, "");
-    const municipality = digits.slice(0, 3);
-    const birthDate = digits.slice(3, 9);
-    const serial = digits.slice(9, 13);
-
-    let formatted = municipality;
-    if (birthDate) formatted += `-${birthDate}`;
-    if (serial || verifier) formatted += `-${serial}${verifier}`;
-    return formatted;
-}
-
-function normalizePassport(value: string): string {
-    return value.replace(/[^a-zA-Z0-9]/g, "").slice(0, 9);
-}
+import { formatIdentityCard, normalizePassport } from "@/shared/utils/dni.util";
+import { useImagePreview } from "@/shared/hooks/useImagePreview";
+import { useDNITipe } from "@/shared/hooks/useDNIType";
 
 interface Props {
     client: Client;
@@ -38,10 +21,6 @@ interface Props {
     selectedImage: File | null;
     onChange: (data: Partial<Client>) => void;
     onImageChange: (file: File | null) => void;
-    geography: {
-        getDepartments: () => Promise<DepartmentCatalogItem[]>;
-        getCities: (departmentId: number) => Promise<CityCatalogItem[]>;
-    };
 }
 
 export const ClientPersonalInformation = ({
@@ -51,14 +30,13 @@ export const ClientPersonalInformation = ({
     selectedImage,
     onChange,
     onImageChange,
-    geography
 }: Props) => {
     const {
         departments,
         departmentsLoading,
         cities,
         citiesLoading,
-    } = useClientGeography(client.departmentId, geography);
+    } = useGeography(client.departmentId);
     const previousDepartmentId = useRef(client.departmentId);
     const defaultDepartmentApplied = useRef(client.departmentId != null);
     const defaultCityApplied = useRef(client.cityId != null);
@@ -102,17 +80,14 @@ export const ClientPersonalInformation = ({
         });
     }, [client.cityId, client.departmentId, cities, citiesLoading, onChange]);
 
+    const {dniTypes, dniTypesLoading} = useDNITipe()
     const genderOptions = [
         { id: 1, label: labels.gender_female, apiValue: "Femenino" },
         { id: 2, label: labels.gender_male, apiValue: "Masculino" },
         { id: 3, label: labels.gender_other, apiValue: "Otro" },
     ];
     const genderSelectOptions = genderOptions.map(({id, label}) => ({id, value: label}));
-    const idTypes = [
-        { id: 1, value: labels.identity_card },
-        { id: 2, value: labels.passport },
-    ];
-    const {previewUrl} = useClientImagePreview(selectedImage);
+    const {previewUrl} = useImagePreview(selectedImage);
 
     const imageSrc = previewUrl ?? (client.avatar && !client.avatar.includes("null") ? `${ASSETS_URLS.avatars}${client.avatar}` : undefined);
 
@@ -129,32 +104,36 @@ export const ClientPersonalInformation = ({
                 <div className="flex-2 flex flex-col justify-around">
                     <div className="flex flex-col">
                         <span className="mb-1 text-sm text-slate-800 font-medium">{labels.type_id}</span>
-                        <DropDownApp
-                            title={labels.type_id}
-                            data={idTypes}
-                            value={idTypes.find((idType) => idType.id === client.idType)?.id ?? ""}
-                            startIcon={<IdCard size={18} />}
+                        <AutocompleteBasic
+                            ariaLabelledBy="client-department-label"
+                            options={dniTypes}
+                            value={client.dniTypeId}
+                            loading={dniTypesLoading}
+                            required
                             onChange={(value) => {
-                                const idType = idTypes.find((item) => item.id === Number(value));
-                                const nextIdType = idType?.id ?? 0;
+                                const dniTypeId = value == null ? 0 : Number(value);
+                                if (dniTypeId === client.dniTypeId) return;
                                 onChange({
-                                    idType: nextIdType,
-                                    dni: nextIdType === 1
+                                    dniTypeId,
+                                    dni: dniTypeId === 1
                                         ? formatIdentityCard(client.dni)
                                         : normalizePassport(client.dni),
                                 });
                             }}
+                            disabled={dniTypesLoading}
+                            getValue={(item) => item.id}
+                            getLabel={(item) => `${item.name}`}
                         />
                     </div>
                     <TextFieldApp
                         label={labels.id}
                         startIcon={<IdCard />}
                         value={client.dni}
-                        maxLength={client.idType === 1 ? 16 : 9}
+                        maxLength={client.dniTypeId === 1 ? 16 : 9}
                         isRequired={true}
                         disabled={client.id > 0}
                         onChange={(dni) => onChange({
-                            dni: client.idType === 1 ? formatIdentityCard(dni) : dni.slice(0, 9),
+                            dni: client.dniTypeId === 1 ? formatIdentityCard(dni) : dni.slice(0, 9),
                         })}
                     />
                     <TextFieldApp

@@ -1,8 +1,8 @@
 import api from "@/api/api";
 import { ENDPOINTS } from "../../api/endpoints";
-import { createCatalogService, type GetParams } from "../baseCatalogService";
+import { createCatalogService, type GetParams } from "../../shared/base-service/baseCatalogService";
 import type { ClinicalSession, ClinicalSessionImportDto, ClinicalSessionShortInfo } from "./clinicalSession.type";
-import type { PaginatedResponse } from "@/models/paginatedResponse";
+import type { PaginatedResponse } from "@/domain/paginatedResponse";
 import type { ResponseImportResult } from "@/services/customer/customer.type";
 
 const method = ENDPOINTS.CLINICALSESSION

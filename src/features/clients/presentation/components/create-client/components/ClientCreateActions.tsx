@@ -1,4 +1,4 @@
-import ButtonSaveApp from "@/components/commons/ButtonSaveApp";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
 import type { ClientLabels } from "@/features/clients/presentation/types";
 import { X } from "lucide-react";
 

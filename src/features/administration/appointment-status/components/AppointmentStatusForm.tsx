@@ -1,8 +1,8 @@
-import TextFieldApp from "../../../../components/commons/TextFieldApp";
+import TextFieldApp from "@/shared/components/commons/TextFieldApp";
 import { useEffect } from "react";
-import ButtonSaveApp from "../../../../components/commons/ButtonSaveApp";
-import PageRightComponent from "../../../../components/commons/PageRightComponent";
-import type { AppointmentStatus } from "../../../../models/appointmentStatus.type";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
+import type { AppointmentStatus } from "../../../general-catalogs/domain/entities/appointmentStatus.type";
 import { useAppointmentStatus } from "../hooks/useAppointmentStatus";
 
 interface AppointmentStatusFormProps {

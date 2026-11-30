@@ -1,4 +1,4 @@
-import type { AppointmentInfoDto } from "@/models/appointment.types";
+import type { AppointmentInfoDto } from "@/features/general-catalogs/domain/entities/appointment.types";
 import { api, ENDPOINTS } from "@/core/api";
 import { customerRepository } from "./customer.repository";
 import type { CustomerImportDto, CustomerRiskDashboard, ResponseImportResult } from "./customer.type";

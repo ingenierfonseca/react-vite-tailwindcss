@@ -1,12 +1,12 @@
 import { EllipsisVertical } from "lucide-react";
 import { Navigate } from "react-router";
-import PageComponent from "../../../components/commons/PageComponent";
+import PageComponent from "@/shared/components/commons/PageComponent";
 import TreatmentForm from "./components/TreatmentForm";
 import { useTreatments } from "./hooks/useTreatmetns";
-import { usePermissions } from "../../../hooks/usePermissions";
-import { PermissionAction, PermissionResource } from "../../../models/permission.enum";
-import PaginatedDataTable from "@/components/pagination-data/PaginatedDataTable";
-import type { Header } from "@/models/header.type";
+import { usePermissions } from "../../../shared/hooks/usePermissions";
+import { PermissionAction, PermissionResource } from "../../../domain/permission.enum";
+import PaginatedDataTable from "@/shared/components/pagination-data/PaginatedDataTable";
+import type { Header } from "@/domain/header.type";
 
 const headers: Header[] = [
     { header: "Tratamiento", className: "flex-3" },

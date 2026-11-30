@@ -1,8 +1,8 @@
-import LabelBadge from "@/components/commons/LabelBadge"
-import { Card, CardContent } from "@/components/ui/card"
+import LabelBadge from "@/shared/components/commons/LabelBadge"
+import { Card, CardContent } from "@/shared/components/ui/card"
 import { getStatusColor } from "@/features/appointments/components/appointment.utils"
-import { AppointmentStatusLabels, type AppointmentInfoDto, type AppointmentStatusType } from "@/models/appointment.types"
-import { formatDateToMMDameDDYYYY } from "@/utils/date.util"
+import { AppointmentStatusLabels, type AppointmentInfoDto, type AppointmentStatusType } from "@/features/general-catalogs/domain/entities/appointment.types"
+import { formatDateToMMDameDDYYYY } from "@/shared/utils/date.util"
 import { Calendar } from "lucide-react"
 
 interface NextAppointmentCardProps {

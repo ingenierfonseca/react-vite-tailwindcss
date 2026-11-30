@@ -1,5 +1,5 @@
-import LabelBadge from "@/components/commons/LabelBadge"
-import { Card, CardContent } from "@/components/ui/card"
+import LabelBadge from "@/shared/components/commons/LabelBadge"
+import { Card, CardContent } from "@/shared/components/ui/card"
 import { Check } from "lucide-react"
 import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type"
 

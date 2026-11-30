@@ -3,8 +3,8 @@ import type { Client, ClientPage } from "../../domain/client";
 import type { CustomerDashboard } from "@/services/customer/customer.type";
 import type { ClientModule } from "../../application/create-client-module";
 import type { ClientQueries } from "../types";
-import { usePermissions } from "@/hooks/usePermissions";
-import { PermissionAction, PermissionResource } from "@/models/permission.enum";
+import { usePermissions } from "@/shared/hooks/usePermissions";
+import { PermissionAction, PermissionResource } from "@/domain/permission.enum";
 import { ASSETS_URLS } from "@/config/constants";
 import { useClientLabels } from "@/shared/hooks/useClientLabels";
 import { toast } from "react-toastify";
@@ -17,7 +17,7 @@ type PanelState<TClient> =
 
 const createEmptyClient = (): Client => ({
   id: 0,
-  idType: 1,
+  dniTypeId: 1,
   dni: "",
   firstName: "",
   lastName: "",
@@ -50,6 +50,7 @@ export const useClients = (
   const [dashboardData, setDashboardData] = useState<CustomerDashboard[]>([]);
   const [result, setResult] = useState<ClientPage<Client>>();
   const [search, setSearch] = useState("");
+  const [size, setSize] = useState(15);
   const [page, setPage] = useState(1);
   const [reloadKey, setReloadKey] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -184,6 +185,7 @@ export const useClients = (
       draft,
       originalDraft,
       search,
+      size,
       page,
       loading,
       loadError,
@@ -209,6 +211,7 @@ export const useClients = (
       setDraft,
       setOriginalDraft,
       setSearch,
+      setSize,
       setPage,
       setLoading,
       setFormError,

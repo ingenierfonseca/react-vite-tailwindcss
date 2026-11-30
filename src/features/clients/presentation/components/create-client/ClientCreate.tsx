@@ -6,7 +6,7 @@ import { ClientPersonalInformation } from "./components/ClientPersonalInformatio
 import { ClientCreateStepper } from "./components/ClientCreateStepper";
 import ClientLocationInformation from "./components/ClientLocationInformation";
 import { Info } from "lucide-react";
-import PageRightComponent from "@/components/commons/PageRightComponent";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 
 export default function ClientCreate(
   props: ClientFormRenderProps<Client>
@@ -20,7 +20,6 @@ export default function ClientCreate(
     onSubmit,
     onCancel,
     labels,
-    geography,
   } = props;
 
   const [step, setStep] = useState(1);
@@ -55,7 +54,6 @@ export default function ClientCreate(
             selectedImage={selectedImage}
             onChange={onChange}
             onImageChange={setSelectedImage}
-            geography={geography}
           />
         </div>
 

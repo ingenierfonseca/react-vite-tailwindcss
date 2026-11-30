@@ -1,9 +1,9 @@
-import {AvatarInfoSmall} from "@/components/commons/AvatarInfo"
+import {AvatarInfoSmall} from "@/shared/components/commons/AvatarInfo"
 import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type"
 import { useEffect } from "react"
 import { useClinicalNote } from "../hooks/useClinicalNote"
 import ClinicalNoteForm from "./ClinicalNoteForm"
-import { Card } from "@/components/ui/card"
+import { Card } from "@/shared/components/ui/card"
 import { ASSETS_URLS } from "@/config/constants"
 
 export default function NotesTab({ sessionPlan }: { sessionPlan?: SessionPlan }) {

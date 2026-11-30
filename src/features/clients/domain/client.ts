@@ -1,6 +1,6 @@
 export interface Client {
   id: number;
-  idType: number
+  dniTypeId: number
   dni: string;
   firstName: string;
   lastName: string;

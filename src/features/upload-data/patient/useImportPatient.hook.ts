@@ -1,9 +1,9 @@
 import { useState } from "react";
 import * as XLSX from 'xlsx';
-import { validatePhoneNumber } from "../../../utils/number.util";
-import { validateEmail } from "../../../utils/email.util";
+import { validatePhoneNumber } from "@/shared/utils/number.util";
+import { validateEmail } from "@/shared/utils/email.util";
 import { CustomerService } from "../../../services/customer/customer.service";
-import type { CustomerExcelRow } from "../../../models/customerExcelRow.type";
+import type { CustomerExcelRow } from "../../../domain/customerExcelRow.type";
 import type { CustomerImportDto, ResponseImportResult } from "@/services/customer/customer.type";
 
 interface ErrorResume {

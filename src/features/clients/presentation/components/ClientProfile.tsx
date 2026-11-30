@@ -1,9 +1,9 @@
 import { Calendar, IdCard, Mail, Phone } from "lucide-react";
 import { ASSETS_URLS } from "../../../../config/constants";
-import PageRightComponent from "@/components/commons/PageRightComponent";
-import { formatPhoneNumber } from "@/utils/number.util";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
+import { formatPhoneNumber } from "@/shared/utils/number.util";
 import { type ReactNode } from "react";
-import { calculateAgeFromString } from "@/utils/date.util";
+import { calculateAgeFromString } from "@/shared/utils/date.util";
 import CustomerItemInfo from "./ItemInfo";
 import ClientLocationInformation from "./create-client/components/ClientLocationInformation";
 

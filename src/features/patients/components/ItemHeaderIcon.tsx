@@ -1,4 +1,4 @@
-import RoundedIcon from "@/components/commons/RoundedIcon";
+import RoundedIcon from "@/shared/components/commons/RoundedIcon";
 
 export default function ItemHeaderIcon({ icon: Icon, label, value, className }: { icon: React.ElementType, label: string, value: string, className?: string }) {
     return (

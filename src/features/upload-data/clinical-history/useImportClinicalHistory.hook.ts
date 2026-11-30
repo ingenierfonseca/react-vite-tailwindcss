@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import * as XLSX from 'xlsx';
 import { ClinicalSessionService } from "../../../services/clinical-session/clinicalSession.service";
 import { CustomerService } from "../../../services/customer/customer.service";
-import type { ClinicalHistoryExcelRow } from "../../../models/clinicalHistoryExcelRow.type";
+import type { ClinicalHistoryExcelRow } from "../../../domain/clinicalHistoryExcelRow.type";
 import type { ClinicalSessionImportDto } from "@/services/clinical-session/clinicalSession.type";
 import type { ResponseImportResult } from "@/services/customer/customer.type";
 

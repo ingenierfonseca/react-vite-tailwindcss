@@ -1,5 +1,5 @@
 import { Loader2 } from "lucide-react"
-import type { AppointmentInfoDto } from "../../../models/appointment.types"
+import type { AppointmentInfoDto } from "../../general-catalogs/domain/entities/appointment.types"
 import { TIME_SLOTS, getStatusColor } from "./appointment.utils"
 
 interface ScheduleGridProps {

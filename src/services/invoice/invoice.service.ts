@@ -1,8 +1,8 @@
 import api from "../../api/api";
 import { ENDPOINTS } from "../../api/endpoints";
-import type { PaginatedResponse } from "../../models/paginatedResponse";
-import type { InvoicePrint } from "../../models/invoicePrint.type";
-import { createCatalogService } from "../baseCatalogService";
+import type { PaginatedResponse } from "../../domain/paginatedResponse";
+import type { InvoicePrint } from "../../domain/invoicePrint.type";
+import { createCatalogService } from "../../shared/base-service/baseCatalogService";
 import type { CustomerDashboard } from "../customer/customer.type";
 import type { PaymentDTO } from "../payment/payment.type";
 import type { CustomerInvoiceDTO } from "./customerinvoice.dto.type";

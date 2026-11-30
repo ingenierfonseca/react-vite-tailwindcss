@@ -1,8 +1,8 @@
 import api from "../../api/api";
 import { ENDPOINTS } from "../../api/endpoints";
-import { createCatalogService } from "../baseCatalogService";
-import type { UserRole } from "../../models/userRole.type";
-import type { PaginatedResponse } from "../../models/paginatedResponse";
+import { createCatalogService } from "../../shared/base-service/baseCatalogService";
+import type { UserRole } from "../../domain/userRole.type";
+import type { PaginatedResponse } from "../../domain/paginatedResponse";
 
 const baseService = createCatalogService<UserRole>(ENDPOINTS.USERROLE);
 

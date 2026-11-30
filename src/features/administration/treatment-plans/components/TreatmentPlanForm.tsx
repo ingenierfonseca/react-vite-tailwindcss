@@ -1,16 +1,16 @@
-import TextFieldApp from "../../../../components/commons/TextFieldApp";
-import NumberInputApp from "../../../../components/commons/NumberInputApp";
+import TextFieldApp from "@/shared/components/commons/TextFieldApp";
+import NumberInputApp from "@/shared/components/commons/NumberInputApp";
 import { useEffect, useState } from "react";
-import ButtonSaveApp from "../../../../components/commons/ButtonSaveApp";
-import PageRightComponent from "../../../../components/commons/PageRightComponent";
-import DropDownApp from "../../../../components/commons/DropDownApp";
+import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
+import DropDownApp from "@/shared/components/commons/DropDownApp";
 import type { TreatmentPlan } from "../../../../services/treatment-plan/treatmentPlan.type";
 import { useTreatmentPlan } from "../hooks/useTreatmentPlan";
 import { ArrowUp, ArrowDown, Trash2, Plus } from "lucide-react";
 import { TextField } from "@mui/material";
-import { PaginatedAutocomplete } from "@/components/pagination-data/PaginatedAutocomplete";
-import { CurrencyService } from "@/services/currency/currency.service";
+import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete";
 import { TreatmentCategoryService } from "@/services/treatmentCategory.service";
+import { CurrencyService } from "@/features/general-catalogs/infrastructure/services/currency.service";
 
 interface TreatmentPlanFormProps {
     itemParam?: TreatmentPlan;

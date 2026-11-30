@@ -4,7 +4,7 @@ import type { SessionPlanFormValues } from "../schemas/session-plan.schema";
 import type { UseFormReturn } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { TotalSessionPlanService } from "../services/totalSessionPlan.service";
-import { getErrorMessage } from "@/utils/error";
+import { getErrorMessage } from "@/shared/utils/error";
 
 export const useSessionPlanSubmit = (
     form: UseFormReturn<SessionPlanFormValues>

@@ -1,6 +1,6 @@
 import api from "../../api/api";
 import { ENDPOINTS } from "../../api/endpoints";
-import type { AppointmentFilters, AppointmentInfoDto, AppointmentStats, CreateAppointmentPayload, UpdateAppointmentPayload } from "../../models/appointment.types";
+import type { AppointmentFilters, AppointmentInfoDto, AppointmentStats, CreateAppointmentPayload, UpdateAppointmentPayload } from "../../features/general-catalogs/domain/entities/appointment.types";
 
 const method = ENDPOINTS.APPOINTMENT
 

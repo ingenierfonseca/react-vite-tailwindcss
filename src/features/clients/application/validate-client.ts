@@ -1,7 +1,7 @@
 import type { Client } from "../domain/client";
-import { validateBirthDate } from "@/utils/date.util";
-import { validateEmail } from "@/utils/email.util";
-import { validatePhoneNumber } from "@/utils/number.util";
+import { validateBirthDate } from "@/shared/utils/date.util";
+import { validateEmail } from "@/shared/utils/email.util";
+import { validatePhoneNumber } from "@/shared/utils/number.util";
 
 export interface ClientValidationMessages {
   idRequired: string;

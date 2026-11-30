@@ -9,7 +9,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import "dayjs/locale/es";
 import "dayjs/locale/en";
-import { TerminologyProvider } from "@/provider/TerminologyProvider";
+import { TerminologyProvider } from "@/app/provider/TerminologyProvider";
 import i18n from "./index";
 import {
   LANGUAGE_SETTINGS,

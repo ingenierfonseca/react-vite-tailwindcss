@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import type { AppRole } from "../../../../models/appRole.type";
+import type { AppRole } from "../../../../domain/appRole.type";
 import { RoleService } from "../../../../services/role/role.service";
 
 export const useRole = () => {

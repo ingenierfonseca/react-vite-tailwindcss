@@ -1,6 +1,6 @@
-import { Card, CardContent } from "@/components/ui/card"
-import type { ClinicalNote } from "@/models/clinicalNote.type"
-import { formatDateDDMMYYYY } from "@/utils/date.util"
+import { Card, CardContent } from "@/shared/components/ui/card"
+import type { ClinicalNote } from "@/domain/clinicalNote.type"
+import { formatDateDDMMYYYY } from "@/shared/utils/date.util"
 
 interface RecentNotesCardProps {
     recentNotes: ClinicalNote[]

@@ -1,9 +1,9 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/tabs";
 import CardInfo from "@/features/clients/presentation/components/CardInfo";
 import ItemList from "@/features/clients/presentation/components/ItemList";
-import { usePermissions } from "@/hooks/usePermissions";
-import { PermissionAction, PermissionResource } from "@/models/permission.enum";
-import { formatDateToMMDameDDYYYY } from "@/utils/date.util";
+import { usePermissions } from "@/shared/hooks/usePermissions.ts";
+import { PermissionAction, PermissionResource } from "@/domain/permission.enum.ts";
+import { formatDateToMMDameDDYYYY } from "@/shared/utils/date.util";
 import { ChevronRight, Clock, FileText, ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router";
 import { usePatientProfileData, type PatientProfileData } from "../hooks/usePatientProfileData.ts";

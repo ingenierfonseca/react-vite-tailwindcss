@@ -1,10 +1,10 @@
-import Modal from "../../../components/commons/Modal";
-import { PaginatedAutocomplete } from "../../../components/pagination-data/PaginatedAutocomplete";
+import Modal from "@/shared/components/commons/Modal";
+import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete";
 import { useState } from "react";
 import { TreatmentPlanService } from "@/services/treatment-plan/treatmentPlan.service";
 import { Checkbox, FormControlLabel, FormGroup, TextField } from "@mui/material";
 import type { TreatmentPlan, TreatmentPlanItem } from "@/services/treatment-plan/treatmentPlan.type";
-import { formatNumber } from "@/utils/number.util";
+import { formatNumber } from "@/shared/utils/number.util";
 
 
 interface ThreatmentPlanModalProps {

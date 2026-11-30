@@ -1,6 +1,6 @@
 import type { Payment, PaymentBaucherDto, RequestPayment } from "./payment.type";
 import { ENDPOINTS } from "../../api/endpoints";
-import { createCatalogService } from "../baseCatalogService";
+import { createCatalogService } from "../../shared/base-service/baseCatalogService";
 import api from "@/api/api";
 
 const method = ENDPOINTS.PAYMENT

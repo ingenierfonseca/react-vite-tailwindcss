@@ -1,14 +1,14 @@
 import { toast } from "react-toastify";
-import Modal from "../../../components/commons/Modal";
-import NumberInputApp from "../../../components/commons/NumberInputApp";
+import Modal from "@/shared/components/commons/Modal";
+import NumberInputApp from "@/shared/components/commons/NumberInputApp";
 import type { InvoiceItem } from "../../../services/invoice/invoice.types";
-import { PaginatedAutocomplete } from "../../../components/pagination-data/PaginatedAutocomplete";
+import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete";
 import { useState } from "react";
 import { TreatmentService } from "../../../services/treatment/treatment.service";
 import { ExchangeRateService } from "../../../services/exchange-rate/exchangeRate.service";
-import type { Currency } from "../../../models/currency.type";
+import type { Currency } from "../../general-catalogs/domain/entities/currency.type";
 import { TextField } from "@mui/material";
-import { calculateLineTotal } from "../../../utils/invoice.util";
+import { calculateLineTotal } from "@/shared/utils/invoice.util";
 
 
 interface ThreatmentModalProps {

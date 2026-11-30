@@ -1,4 +1,4 @@
-import { useCatalog } from "../../../../hooks/useCatalog";
+import { useCatalog } from "../../../../shared/hooks/useCatalog";
 import { TreatmentPlanService } from "../../../../services/treatment-plan/treatmentPlan.service";
 import type { TreatmentPlan } from "../../../../services/treatment-plan/treatmentPlan.type";
 

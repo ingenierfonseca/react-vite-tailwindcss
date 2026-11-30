@@ -1,6 +1,6 @@
-import ProgressComponent from "@/components/commons/ProgressComponent"
-import { Card, CardContent } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
+import ProgressComponent from "@/shared/components/commons/ProgressComponent"
+import { Card, CardContent } from "@/shared/components/ui/card"
+import { Progress } from "@/shared/components/ui/progress"
 import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type"
 
 interface ProgressInfo {

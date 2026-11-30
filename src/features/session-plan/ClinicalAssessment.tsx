@@ -1,5 +1,5 @@
-import PageRightComponent from "@/components/commons/PageRightComponent";
-import PatientInfo from "@/components/commons/PatientInfo";
+import PageRightComponent from "@/shared/components/commons/PageRightComponent";
+import PatientInfo from "@/shared/components/commons/PatientInfo";
 import ThreatmentPlanModal from "@/features/invoice/components/TreatmentPlanModal";
 import type { Customer } from "@/services/customer/customer.type";
 import FooterActions from "./components/footer/FooterActions";

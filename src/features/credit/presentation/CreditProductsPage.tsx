@@ -2,14 +2,14 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Navigate } from "react-router";
 import { CircleDollarSign, Pencil, Plus } from "lucide-react";
 import { toast } from "react-toastify";
-import PageComponent from "@/components/commons/PageComponent";
-import Modal from "@/components/commons/Modal";
-import { CurrencyService } from "@/services/currency/currency.service";
-import type { Currency } from "@/models/currency.type";
-import { usePermissions } from "@/hooks/usePermissions";
-import { PermissionAction, PermissionResource } from "@/models/permission.enum";
+import PageComponent from "@/shared/components/commons/PageComponent";
+import Modal from "@/shared/components/commons/Modal";
+import type { Currency } from "@/features/general-catalogs/domain/entities/currency.type";
+import { usePermissions } from "@/shared/hooks/usePermissions";
+import { PermissionAction, PermissionResource } from "@/domain/permission.enum";
 import { creditModule } from "@/app/composition/credit";
 import type { CreditProduct, SaveCreditProduct } from "../domain/credit.types";
+import { CurrencyService } from "@/features/general-catalogs/infrastructure/services/currency.service";
 
 const inputClass = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary dark:border-slate-700 dark:bg-slate-950";
 

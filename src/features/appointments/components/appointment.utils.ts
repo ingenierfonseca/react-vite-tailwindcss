@@ -1,4 +1,4 @@
-import { AppointmentStatus } from "@/models/appointment.types";
+import { AppointmentStatus } from "@/features/general-catalogs/domain/entities/appointment.types";
 
 export type ViewMode = "day" | "week" | "month"
 

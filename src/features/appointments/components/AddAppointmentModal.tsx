@@ -1,17 +1,17 @@
 import { useState, useCallback, useEffect, useMemo } from "react"
 import { Search } from "lucide-react"
 import { toast } from "react-toastify"
-import Modal from "../../../components/commons/Modal"
-import TextFieldApp from "../../../components/commons/TextFieldApp"
-import DropDownApp from "../../../components/commons/DropDownApp"
-import CalendarApp from "../../../components/commons/CalendarApp"
+import Modal from "@/shared/components/commons/Modal"
+import TextFieldApp from "@/shared/components/commons/TextFieldApp"
 import { CustomerService } from "../../../services/customer/customer.service"
 import { DoctorService } from "../../../services/doctor/doctor.service"
 import { AppointmentService } from "../../../services/appointment/appointment.service"
-import { AppointmentTypeService } from "../../../services/appointment-type/appointmentType.service"
+import { AppointmentTypeService } from "../../general-catalogs/infrastructure/services/appointmentType.service"
 import { useCreateAppointment } from "../appointment.hooks"
-import type { DropDownAppModel } from "../../../models/dropdownapp.type"
-import type { AppointmentType } from "../../../models/appointmentType.type"
+import type { DropDownAppModel } from "../../../domain/dropdownapp.type"
+import type { AppointmentType } from "../../general-catalogs/domain/entities/appointmentType.type"
+import DropDownApp from "@/shared/components/commons/DropDownApp"
+import CalendarApp from "@/shared/components/commons/CalendarApp"
 
 function addMinutes(time: string, mins: number): string {
     const [h, m] = time.split(":").map(Number)
@@ -136,7 +136,7 @@ export default function AddAppointmentModal({ isOpen, onClose, onSuccess }: AddA
             return
         }
 
-        const result = await create({
+        await create({
             patientId: Number(selectedPatient),
             doctorId: Number(selectedDoctor),
             chairId: Number(selectedChair),
@@ -147,14 +147,6 @@ export default function AddAppointmentModal({ isOpen, onClose, onSuccess }: AddA
             notes: notes || undefined,
             appointmentTypeId: Number(selectedAppointmentType),
         })
-
-        if (result.success) {
-            toast.success("Cita creada exitosamente")
-            reset()
-            onSuccess()
-        } else {
-            toast.error("Error al crear la cita")
-        }
     }
 
     return (

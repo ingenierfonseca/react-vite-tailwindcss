@@ -1,6 +1,7 @@
 import type { AxiosInstance } from "axios";
 import type {
   Branch,
+  BranchSupervisorAssignments,
   CreateBranch,
   ReportStaffLocation,
   ReportStaffLocationResult,
@@ -14,6 +15,8 @@ export interface StaffLocationEndpoints {
   BRANCH: (id: number) => string;
   BRANCH_STAFF_ASSIGNMENTS: string;
   BRANCH_ASSIGN_STAFF: (branchId: number, staffId: number) => string;
+  BRANCH_SUPERVISOR_ASSIGNMENTS: (branchId: number) => string;
+  BRANCH_SUPERVISOR_USERS: (branchId: number, supervisorUserId: number) => string;
   STAFF_LOCATIONS_LATEST: string;
   STAFF_LOCATION_REPORT_MINE: string;
 }
@@ -39,6 +42,23 @@ export function createStaffLocationRepository(http: AxiosInstance, endpoints: St
 
     async assignStaff(branchId: number, staffId: number): Promise<StaffAssignment> {
       const { data } = await http.put<StaffAssignment>(endpoints.BRANCH_ASSIGN_STAFF(branchId, staffId));
+      return data;
+    },
+
+    async getSupervisorAssignments(branchId: number): Promise<BranchSupervisorAssignments> {
+      const { data } = await http.get<BranchSupervisorAssignments>(endpoints.BRANCH_SUPERVISOR_ASSIGNMENTS(branchId));
+      return data;
+    },
+
+    async replaceSupervisorUsers(
+      branchId: number,
+      supervisorUserId: number,
+      assignedUserIds: number[],
+    ): Promise<BranchSupervisorAssignments> {
+      const { data } = await http.put<BranchSupervisorAssignments>(
+        endpoints.BRANCH_SUPERVISOR_USERS(branchId, supervisorUserId),
+        { assignedUserIds },
+      );
       return data;
     },
 

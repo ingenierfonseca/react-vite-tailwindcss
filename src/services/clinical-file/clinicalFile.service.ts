@@ -1,7 +1,7 @@
 import api from "@/api/api";
 import { ENDPOINTS } from "../../api/endpoints";
-import { createCatalogService } from "../baseCatalogService";
-import type { ClinicalFile } from "@/models/clinicalFile.type";
+import { createCatalogService } from "../../shared/base-service/baseCatalogService";
+import type { ClinicalFile } from "@/domain/clinicalFile.type";
 
 const method = ENDPOINTS.CLINICALFILE
 const baseService = createCatalogService<ClinicalFile>(method);

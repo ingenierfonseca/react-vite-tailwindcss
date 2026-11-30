@@ -1,9 +1,9 @@
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Activity, AlertTriangle, Clock3, MapPin, RefreshCw, Search, SignalZero, Smartphone } from "lucide-react";
 import { Navigate } from "react-router";
-import PageComponent from "@/components/commons/PageComponent";
-import { usePermissions } from "@/hooks/usePermissions";
-import { PermissionAction, PermissionResource } from "@/models/permission.enum";
+import PageComponent from "@/shared/components/commons/PageComponent";
+import { usePermissions } from "@/shared/hooks/usePermissions";
+import { PermissionAction, PermissionResource } from "@/domain/permission.enum";
 import { staffLocationRepository } from "@/app/composition/staff-location";
 import type { Branch, LocationAvailability, StaffCurrentLocation } from "../domain/staff-location.types";
 import { demoBranches, getDemoStaffLocations } from "./demo-staff-locations";

@@ -1,6 +1,6 @@
 import { PaymentService } from "@/services/payment/payment.service";
 import type { PaymentBaucherDto } from "@/services/payment/payment.type";
-import { PrinterHelper } from "@/utils/printer.util";
+import { PrinterHelper } from "@/shared/utils/printer.util";
 import { Receipt, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 

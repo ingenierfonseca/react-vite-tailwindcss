@@ -4,15 +4,12 @@ import { customerRepository } from "@/services/customer/customer.repository";
 import { CustomerService } from "@/services/customer/customer.service";
 import { SessionPlanService } from "@/services/session-plan/sessionPlan.service";
 import { ClinicalSessionService } from "@/services/clinical-session/clinicalSession.service";
-import { GeographyService } from "@/services/geography/geography.service";
 
 export const customerClientModule = createClientModule<Client>(customerRepository);
 
 /** App-specific reads composed for the clients presentation layer. */
 export const customerClientQueries = {
   getDashboard: CustomerService.getDashboard,
-  getDepartments: GeographyService.getDepartments,
-  getCities: GeographyService.getCities,
   getProfile: async (clientId: number) => {
     const results = await Promise.allSettled([
       CustomerService.getCustomerRisk(clientId),

@@ -1,5 +1,5 @@
-import { createCatalogService } from "../baseCatalogService";
-import type { Staff } from "@/models/staff.type";
+import { createCatalogService } from "../../shared/base-service/baseCatalogService";
+import type { Staff } from "@/domain/staff.type";
 import { ENDPOINTS } from "@/api/endpoints";
 import api from "@/api/api";
 

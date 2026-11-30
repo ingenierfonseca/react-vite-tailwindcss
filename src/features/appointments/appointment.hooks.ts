@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AppointmentService } from "../../services/appointment/appointment.service"
-import type { Appointment, AppointmentFilters, AppointmentInfoDto, AppointmentStats, CreateAppointmentPayload, UpdateAppointmentPayload } from "../../models/appointment.types";
-import { AppointmentStatus } from "../../models/appointment.types";
+import type { Appointment, AppointmentFilters, AppointmentInfoDto, AppointmentStats, CreateAppointmentPayload, UpdateAppointmentPayload } from "../general-catalogs/domain/entities/appointment.types";
+import { AppointmentStatus } from "../general-catalogs/domain/entities/appointment.types";
 import { toast } from "react-toastify";
 
 const validTransitions: Record<number, number[]> = {

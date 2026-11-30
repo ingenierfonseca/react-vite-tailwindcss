@@ -1,4 +1,4 @@
-import type { DropDownAppModel } from "../../../models/dropdownapp.type";
+import type { DropDownAppModel } from "../../../domain/dropdownapp.type";
 import type { Invoice } from "../../../services/invoice/invoice.types";
 
 export type State = {

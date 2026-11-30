@@ -1,6 +1,6 @@
 import { ServiceService } from "@/services/service/service.service";
-import { useCatalog } from "../../../../hooks/useCatalog";
-import type { Service } from "@/models/service.type";
+import { useCatalog } from "../../../../shared/hooks/useCatalog";
+import type { Service } from "@/domain/service.type";
 
 export const useServices = () => {
     const { setItem, ...rest } = useCatalog<Service>({

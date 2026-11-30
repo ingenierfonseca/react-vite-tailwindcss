@@ -22,9 +22,32 @@ export interface StaffAssignment {
   staffId: number;
   name: string;
   staffType: string;
+  isSupervisor: boolean
   branchId?: number | null;
   branchName?: string | null;
   hasLogin: boolean;
+}
+
+export interface SupervisorAssignmentUser {
+  userId: number;
+  staffId: number;
+  username: string;
+  name: string;
+  staffType: string;
+  assignedSupervisorUserId?: number | null;
+}
+
+export interface SupervisorTeam {
+  supervisorUserId: number;
+  supervisorName: string;
+  assignedUserIds: number[];
+}
+
+export interface BranchSupervisorAssignments {
+  branchId: number;
+  supervisors: SupervisorAssignmentUser[];
+  users: SupervisorAssignmentUser[];
+  teams: SupervisorTeam[];
 }
 
 export interface StaffCurrentLocation {

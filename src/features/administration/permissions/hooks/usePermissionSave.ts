@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import type { Permission } from "../../../../models/permission.type";
+import type { Permission } from "../../../../domain/permission.type";
 import { PermissionService } from "../../../../services/permission/permission.service";
 
 export const usePermissionSave = () => {
