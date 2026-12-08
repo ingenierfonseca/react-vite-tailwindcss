@@ -5,7 +5,7 @@ import { PermissionService } from "../../../../services/permission/permission.se
 import { RoleService } from "../../../../services/role/role.service";
 import type { RolePermission } from "../../../../domain/rolePermission.type";
 import type { Permission } from "../../../../domain/permission.type";
-import type { AppRole, AppRoleInfo } from "../../../../domain/appRole.type";
+import type { AppRoleInfo } from "../../../../domain/appRole.type";
 import type { PaginatedResponse } from "../../../../domain/paginatedResponse";
 
 export interface RoleGroup {
@@ -43,14 +43,15 @@ export const useRolePermissions = () => {
 
   const [permData, setPermData] = useState<PaginatedResponse<Permission>>();
   const [permCurrentPage, setPermCurrentPage] = useState(1);
+  const [pageSize] = useState(15)
 
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
       const [allPermissions, roleResult, permResult] = await Promise.all([
         fetchAll(PermissionService.get),
-        RoleService.get({ page: roleCurrentPage, search: "", size: 15 }),
-        PermissionService.get({ page: permCurrentPage, search: "", size: 15 }),
+        RoleService.get({ page: roleCurrentPage, search: "", size: pageSize }),
+        PermissionService.get({ page: permCurrentPage, search: "", size: pageSize }),
       ]);
       setRoleData(roleResult);
       setPermData(permResult);
@@ -131,6 +132,7 @@ export const useRolePermissions = () => {
     loading, error, roleGroups, savingRoleId, handlePermissionsChange, refresh,
     selectedRolePermissions, rolePermissionsLoading, loadRolePermissions,
     roleData, roleCurrentPage, setRoleCurrentPage,
-    permData, permCurrentPage, setPermCurrentPage,selectedRoleId, setSelectedRoleId
+    permData, permCurrentPage, setPermCurrentPage,selectedRoleId, setSelectedRoleId,
+    pageSize
   };
 };

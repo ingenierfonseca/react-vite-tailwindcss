@@ -9,6 +9,7 @@ import { useSessionPlanForm } from "./hooks/useSessionPlanForm";
 import { FormProvider } from "react-hook-form";
 import TreatmentPaymentPlanStep from "./components/steps/TreatmentPaymentPlanStep";
 import ConsultationStep from "./components/steps/ConsultationStep";
+import SavedPlanStep from "./components/steps/SavedPlanStep";
 
 interface ClinicalAssessmentProps {
     customer: Customer;
@@ -21,6 +22,7 @@ export default function ClinicalAssessment({ customer, onClose }: ClinicalAssess
         step,
         next,
         back,
+        savedPlan,
         onSubmit
     } = useSessionPlanForm(customer);
 
@@ -57,6 +59,9 @@ export default function ClinicalAssessment({ customer, onClose }: ClinicalAssess
 
                         {/* Step 6 */}
                         <ResumeStep />
+
+                        {/* Step 5 */}
+                        <SavedPlanStep saved={savedPlan} onClose={onClose} />
                     </div>
                 </div>
                 </FormProvider>

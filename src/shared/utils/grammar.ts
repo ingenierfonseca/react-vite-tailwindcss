@@ -6,3 +6,7 @@ export function genderWord(
 ): string {
     return gender === "feminine" ? `${word}as` : `${word}os`;
 }
+
+export function capitalize(text: string): string {
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
+}

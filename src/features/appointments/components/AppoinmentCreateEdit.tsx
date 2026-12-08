@@ -7,9 +7,9 @@ import { DoctorService } from "@/services/doctor/doctor.service"
 import { AppointmentTypeService } from "@/features/general-catalogs/infrastructure/services/appointmentType.service"
 import { DatePicker, TimePicker } from "@mui/x-date-pickers"
 import dayjs from "dayjs"
-import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp"
+import ButtonSaveApp, { CancelButtonApp } from "@/shared/components/commons/ButtonSaveApp"
 import { Checkbox, FormControlLabel, TextField } from "@mui/material"
-import PageRightComponent from "@/shared/components/commons/PageRightComponent"
+import {PageRightSmallComponent} from "@/shared/components/commons/PageRightComponent"
 import { ResourceService } from "@/features/general-catalogs/infrastructure/services/resource.service"
 import { AppointmentStatusService } from "@/features/general-catalogs/infrastructure/services/appointmentStatus.service"
 
@@ -66,7 +66,7 @@ export default function AppointmentCreate({ itemParam, setIsOpen, refetch }: App
     }
 
     return (
-        <PageRightComponent
+        <PageRightSmallComponent
              title={appointment && appointment.id ? 'Editar Cita' : 'Nueva Cita'}
             onClose={() => setIsOpen(false)}
         >
@@ -74,9 +74,9 @@ export default function AppointmentCreate({ itemParam, setIsOpen, refetch }: App
                 <PaginatedAutocomplete
                     label="Paciente"
                     value={appointment ? appointment.customerId : undefined}
-                    onChange={(value) =>
+                    onChange={(value) => {
                         updateAppointment("customerId", value)
-                    }
+                    }}
                     disabled={isReadOnly}
                     fetchData={CustomerService.get}
                     getValue={(item) => item.id}
@@ -217,15 +217,18 @@ export default function AppointmentCreate({ itemParam, setIsOpen, refetch }: App
 
     {
         !isReadOnly &&
-        <div className="flex justify-center">
+        <div className="flex gap-3">
+            <CancelButtonApp
+                label="Cancelar"
+                onClick={()=>setIsOpen(false)}
+            />
             <ButtonSaveApp
-                className="flex-6"
                 label="Cita"
                 onClick={() => handleSave()}
                 loading={loading}
             />
         </div>
     }
-        </PageRightComponent >
+        </PageRightSmallComponent >
     )
 }

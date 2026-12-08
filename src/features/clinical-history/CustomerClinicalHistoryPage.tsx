@@ -71,7 +71,7 @@ export default function CustomerClinicalHistoryDashboard() {
   }, [id, treatmentId])
 
   return (
-    <div className="w-full p-3 space-y-3 dark:bg-slate-900">
+    <div className="w-full space-y-3 dark:bg-slate-900">
       {/* Header */}
       <Card className="flex flex-col p-4 md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-center gap-4">

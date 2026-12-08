@@ -5,13 +5,12 @@ import { useAuth } from "@/features/auth/presentation/useAuth";
 import { LoginForm } from "@/features/auth/presentation/LoginForm";
 import { useSettings } from "@/shared/hooks/useSettings";
 import { useAppLanguage } from "@/core/i18n/useAppLanguage";
-import type { AppLanguage } from "@/core/i18n/language-context";
 import { useTranslation } from "react-i18next";
 
 export default function LoginPage() {
   const { login, isAuthenticated } = useAuth();
   const { settings } = useSettings();
-  const { language, setLanguage } = useAppLanguage();
+  const { language, setLanguage, languages } = useAppLanguage();
   const { t } = useTranslation("auth");
   const navigate = useNavigate();
 
@@ -43,11 +42,12 @@ export default function LoginPage() {
               id="login-language"
               aria-label={t("language")}
               value={language}
-              onChange={(event) => setLanguage(event.target.value as AppLanguage)}
+              onChange={(event) => setLanguage(event.target.value)}
               className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
-              <option value="es">{t("language_es")}</option>
-              <option value="en">{t("language_en")}</option>
+              {languages.map((item) => (
+                <option key={item.code} value={item.code}>{item.nativeName}</option>
+              ))}
             </select>
           </div>
 
@@ -60,7 +60,7 @@ export default function LoginPage() {
                 <BriefcaseMedical className="size-7 text-white" />
               )}
             </div>
-            <h1 className="text-xl font-bold text-company-name dark:text-company-name-dark">
+            <h1 className="text-xl font-bold text-company-name">
               {settings.company.name}
             </h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">

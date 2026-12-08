@@ -59,7 +59,6 @@ export default function AppointmentTypeListPage() {
             <PaginatedDataTable
                 columns={headers}
                 pagination={data}
-                pages={pages}
                 onPageChange={setCurrentPage}
             >
                 {/* Cuerpo de la tabla */}

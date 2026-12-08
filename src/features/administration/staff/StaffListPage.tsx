@@ -58,7 +58,6 @@ export default function StaffListPage() {
             <PaginatedDataTable
                 columns={headers}
                 pagination={general.data}
-                pages={general.pages}
                 onPageChange={general.setCurrentPage}
             >
                 <div className="divide-y divide-slate-200 dark:divide-slate-600">

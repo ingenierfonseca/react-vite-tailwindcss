@@ -27,4 +27,10 @@ export const DoctorService = {
         );
         return data;
     },
+    info: async (id: number): Promise<DoctorInfoDTO> => {
+        const { data } = await api.get(
+            `${method}${id}/info`
+        );
+        return data;
+    },
 }

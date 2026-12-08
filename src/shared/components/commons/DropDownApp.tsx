@@ -23,7 +23,7 @@ export default function DropDownApp({title, data, value, onChange, disabled = fa
     };
 
     return (
-        <FormControl variant="outlined" disabled={disabled} required={required} className={className} size="small">
+        <FormControl variant="outlined" disabled={disabled} required={required} className={`${className}`} size="small">
             <Select
                 id={id ?? "demo-simple-select"}
                 value={value}

@@ -4,6 +4,7 @@ import { TextField } from "@mui/material";
 import dayjs from "dayjs";
 import { Check } from "lucide-react";
 import { useFormContext } from "react-hook-form";
+import ContractPrintButton from "../../contract/ContractPrintButton";
 
 interface ResumeTreatmentPlanProps {
 }
@@ -25,7 +26,10 @@ export default function ResumeTreatmentPlan({ }: ResumeTreatmentPlanProps) {
     
     return (
         <div className="p-4 flex flex-col">
-            <p className="text-2xl font-medium dark:text-slate-200">Resumen del plan</p>
+            <div className="flex items-center justify-between gap-4">
+                <p className="text-2xl font-medium dark:text-slate-200">Resumen del plan</p>
+                <ContractPrintButton />
+            </div>
 
             <div className="flex mt-3 gap-4">
                 <p className="flex-1 font-medium text-lg dark:text-slate-200">Tipo de tratamiento</p>

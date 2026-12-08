@@ -46,7 +46,7 @@ function formatDateHeader(d: Date): string {
 
 export function getStatusColor(statusId: number): string {
     switch (statusId) {
-        case AppointmentStatus.CONFIRMED: return "bg-green-100 border-green-300 text-green-800"
+        case AppointmentStatus.CONFIRMED: return "bg-emerald-100/50 border-emerald-300 text-emerald-800"
         case AppointmentStatus.PENDING: return "bg-amber-100 border-amber-300 text-amber-800"
         case AppointmentStatus.CANCELLED: return "bg-red-100 border-red-300 text-red-800"
         case AppointmentStatus.COMPLETED: return "bg-blue-100 border-blue-300 text-blue-800"

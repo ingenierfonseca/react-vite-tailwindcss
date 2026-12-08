@@ -40,7 +40,6 @@ export default function TreatmentPlanListPage() {
             <PaginatedDataTable
                 columns={headers}
                 pagination={data}
-                pages={pages}
                 onPageChange={setCurrentPage}
             >
                 <div className="divide-y divide-slate-200 dark:divide-slate-600">

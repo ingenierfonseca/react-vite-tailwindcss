@@ -1,5 +1,6 @@
 import type { CardModel } from "@/domain/card.type"
-import { ArrowDownRight, ArrowUpRight, Users } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import type { ReactElement } from "react"
 
 interface DashboardCardProps {
     stat: CardModel
@@ -41,16 +42,16 @@ interface DashboardCardV3Props {
     value: string
     description: string
     additionalInfo: string
-    icon: React.ElementType
+    icon: ReactElement
 }
 export function DashboardCardV3({ title, value, description, additionalInfo, icon }: DashboardCardV3Props) {
     return (
         <div className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-lg shadow-md dark:border-slate-700/50 hover:shadow-xl hover:shadow-slate-200/20 dark:hover:shadow-slate-900/20 transition-all duration-300 group">
-        <div className="h-1 rounded-t-2xl bg-linear-to-r from-primary via-primary/70 to-transparent" />
+        <div className="h-1 rounded-t-2xl bg-linear-to-r from-accent via-accent/70 to-transparent" />
         <div className="p-4">
             <div className="flex gap-3 items-center">
                 <div className="bg-secondary/20 p-2 rounded-lg">
-                    <Users className="text-secondary" size={20} />
+                    {icon}
                 </div>
                 <p className="text-[14px] font-bold">{title.toUpperCase()}</p>
             </div>
@@ -58,6 +59,32 @@ export function DashboardCardV3({ title, value, description, additionalInfo, ico
             <p className="text-xs">{description}</p>
             <div className="h-0.5 w-full my-2 border-t border-slate-200" />
             <p className="text-xs">{additionalInfo}</p>
+        </div>
+        </div>
+    )
+}
+
+interface DashboardCardV4Props {
+    title: string
+    value: string
+    description: string
+    icon: ReactElement
+    color: { bg: string; darkBg: string; text: string }
+}
+export function DashboardCardV4({ title, value, description, color, icon }: DashboardCardV4Props) {
+    return (
+        <div className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-lg shadow-md dark:border-slate-700/50 hover:shadow-xl hover:shadow-slate-200/20 dark:hover:shadow-slate-900/20 transition-all duration-300 group">
+        <div className="h-1 rounded-t-2xl bg-linear-to-r from-accent via-accent/70 to-transparent" />
+        <div className="p-4">
+            <div className={`flex gap-3 items-center`}>
+                <div className={`p-2 rounded-lg ${color.bg} ${color.darkBg} ${color.text}`}>
+                    {icon}
+                </div>
+                <p className="text-[14px] font-bold">{title.toUpperCase()}</p>
+            </div>
+            <p className="text-secondary font-bold text-2xl my-2">{value}</p>
+            <p className="text-xs">{description}</p>
+            <div className="h-0.5 w-full my-2 border-t border-slate-200" />
         </div>
         </div>
     )

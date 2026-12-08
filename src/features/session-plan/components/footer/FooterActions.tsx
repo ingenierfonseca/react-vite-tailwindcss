@@ -1,6 +1,6 @@
 import ConfirmDialog from "@/shared/components/alert-modal/ConfirmDialog";
 import { BackButtonApp, NextButtonApp, SaveButtonApp } from "@/shared/components/commons/AddButtonApp";
-import { TOTAL_STEPS } from "../../utils/sessionPlanHelpers";
+import { SAVE_STEP } from "../../utils/sessionPlanHelpers";
 
 interface FooterActionsProps {
     step: number;
@@ -13,13 +13,13 @@ interface FooterActionsProps {
 export default function FooterActions({ step, loading, onBack, onNext, onSubmit }: FooterActionsProps) {
     return (
         <div className="flex gap-3 ml-auto">
-            {step > 1 && step < TOTAL_STEPS && <BackButtonApp label="Volver" onclick={onBack} disabled={loading} loading={loading} />}
-            {step !== TOTAL_STEPS && <NextButtonApp
+            {step > 1 && step < SAVE_STEP && <BackButtonApp label="Volver" onclick={onBack} disabled={loading} loading={loading} />}
+            {step < SAVE_STEP && <NextButtonApp
                 label={"Continuar"}
                 disabled={loading}
                 onclick={onNext}
             />}
-            {step === TOTAL_STEPS &&
+            {step === SAVE_STEP &&
                 <ConfirmDialog
                     onConfirm={loading ? () => { } : onSubmit}
                     title="Registrar plan"

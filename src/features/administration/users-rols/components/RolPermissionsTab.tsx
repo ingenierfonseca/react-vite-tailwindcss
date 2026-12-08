@@ -12,7 +12,7 @@ export default function RolPermissionsTab() {
         roleData, setRoleCurrentPage,
         permData, setPermCurrentPage,
         rolePermissionsLoading, loadRolePermissions,
-        selectedRoleId, setSelectedRoleId
+        selectedRoleId, setSelectedRoleId, pageSize
     } = useRolePermissions();
 
     useEffect(() => {
@@ -93,6 +93,7 @@ export default function RolPermissionsTab() {
                         roleData && (
                             <PaginatedFoot
                                 sizeData={roleData.totalItems}
+                                pageSize={6}
                                 currentPage={roleData.currentPage}
                                 totalPages={roleData.totalPages}
                                 onPageChange={setRoleCurrentPage}
@@ -138,6 +139,7 @@ export default function RolPermissionsTab() {
                             <div className="mt-auto" >
                                 <PaginatedFoot
                                     sizeData={permData.totalItems}
+                                    pageSize={pageSize}
                                     currentPage={permData.currentPage}
                                     totalPages={permData.totalPages}
                                     onPageChange={setPermCurrentPage}

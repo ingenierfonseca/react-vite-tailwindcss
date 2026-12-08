@@ -16,6 +16,7 @@ export interface Staff {
     longitude?: number | null
     jobPositionId: number
     hireDate: string
+    isActive: boolean
 }
 
 export interface StaffInfo {
@@ -37,4 +38,5 @@ export interface StaffInfo {
     jobPositionId: number
     jobPositionName: string
     hireDate: string
+    isActive: boolean
 }

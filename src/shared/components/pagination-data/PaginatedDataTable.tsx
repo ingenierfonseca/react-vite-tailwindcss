@@ -1,22 +1,23 @@
 import type React from "react";
-import { ChevronLeft, ChevronRight, FilePlus2, ArrowUpDown } from "lucide-react";
+import { FilePlus2, ArrowUpDown } from "lucide-react";
 import EmptyData from "../commons/EmptyData";
 import type { PaginatedResponse } from "@/domain/paginatedResponse";
 import type { Header } from "@/domain/header.type";
 import PaginatedFoot from "./PaginatedFoot";
 import SearchApp from "../commons/SearchApp";
+import { ButtonApp } from "../commons/ButtonSaveApp";
+import DropDownApp from "../commons/DropDownApp";
+import type { DropDownAppModel } from "@/domain/dropdownapp.type";
 
 interface DataTableProps<T> {
   columns: Header[]
   pagination?: PaginatedResponse<T>
-  pages: number[]
   onPageChange: (page: number) => void
   children: React.ReactElement
 }
 export default function PaginatedDataTable<T>({
   columns,
   pagination,
-  pages,
   onPageChange,
   children
 }: DataTableProps<T>) {
@@ -49,40 +50,13 @@ export default function PaginatedDataTable<T>({
           {/* Paginación */}
           {pagination && (
             <PaginatedFoot
-              sizeData={pagination.pageSize}
+              sizeData={pagination.totalItems}
               currentPage={pagination.currentPage}
               totalPages={pagination.totalPages}
+              pageSize={pagination.pageSize}
               onPageChange={onPageChange}
             />
           )}
-          {/*pagination && (<div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-600">
-                        <span className="text-xs text-slate-400 dark:text-slate-400">
-                            Mostrando {Math.min(((pagination.data?.length) ?? 0), Number(pagination.pageSize) || 0)} de {Number(pagination.totalItems) || 0}
-                        </span>
-                        <div className="flex gap-2">
-                            <PaginationButton
-                                disabled={pagination.currentPage === 1}
-                                onClick={() => onPageChange(pagination.currentPage - 1)}
-                            >
-                                <ChevronLeft size={16} />
-                            </PaginationButton>
-                            {pages.map(page => (
-                                <PaginationButton
-                                    key={page}
-                                    onClick={() => onPageChange(page)}
-                                    active={page === pagination.currentPage}
-                                >
-                                    <span className="text-sm">{page}</span>
-                                </PaginationButton>
-                            ))}
-                            <PaginationButton
-                                disabled={pagination.currentPage === pagination.totalPages}
-                                onClick={() => onPageChange(pagination.currentPage + 1)}
-                            >
-                                <ChevronRight size={16} />
-                            </PaginationButton>
-                        </div>
-                    </div>)*/}
         </div>
       )}
     </>
@@ -131,6 +105,16 @@ export interface PaginatedDataTableProps<TData> {
   // Interacción de fila
   onRowClick?: (row: TData) => void;
   className?: string;
+
+  //
+  onClick?: () => void
+  bntLabel?: string
+  btnVisible?: boolean
+
+  // Búsqueda controlada desde el padre; si no se pasa onSearchChange, no se muestra el buscador
+  search?: string
+  onSearchChange?: (value: string) => void
+  searchLabel?: string
 }
 
 const alignmentClasses = {
@@ -139,6 +123,14 @@ const alignmentClasses = {
   right: "text-right",
 };
 
+const sizeOptions: DropDownAppModel[] = [
+  { id: 1, value: "5" },
+  { id: 2, value: "8" },
+  { id: 3, value: "10" },
+  { id: 4, value: "15" },
+  { id: 5, value: "20" }
+];
+
 export function PaginatedTable<TData>({
   data,
   columns,
@@ -146,7 +138,6 @@ export function PaginatedTable<TData>({
   pagination,
   onPageChange,
   onPageSizeChange,
-  pageSizeOptions = [10, 20, 50],
   sortBy = null,
   sortDirection = null,
   onSortChange,
@@ -155,13 +146,16 @@ export function PaginatedTable<TData>({
   errorMessage = "Ocurrió un error al cargar los datos.",
   emptyMessage = "No hay registros para mostrar.",
   onRowClick,
+  onClick,
+  bntLabel = "",
+  btnVisible = true,
+  search = "",
+  onSearchChange,
+  searchLabel = "Buscar",
   className = "",
 }: PaginatedDataTableProps<TData>) {
   const { page, pageSize, totalItems } = pagination;
   const totalPages = Math.max(1, pagination.totalPages ?? Math.ceil(totalItems / pageSize));
-
-  const startItem = totalItems === 0 ? 0 : (page - 1) * pageSize + 1;
-  const endItem = Math.min(totalItems, page * pageSize);
 
   const handleSort = (col: ColumnDef<TData>) => {
     if (!col.sortable || !onSortChange) return;
@@ -176,12 +170,34 @@ export function PaginatedTable<TData>({
 
   return (
     <div
-      className={`w-full border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 ${className}`}
+      className={`w-full flex flex-col border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 ${className}`}
     >
       {/* Contenedor scrollable horizontal para pantallas pequeñas */}
       <div className="overflow-x-auto">
-        <div className="p-3">
-          <SearchApp label="Nombre de usuario" value="" onChange={() => { }} />
+        <div className="flex p-3 gap-3">
+          {onSearchChange && (
+            <SearchApp label={searchLabel} value={search} onChange={onSearchChange} />
+          )}
+          <DropDownApp
+            id="client-gender"
+            ariaLabelledBy="client-gender-label"
+            title=""
+            data={sizeOptions}
+            value={sizeOptions.find((p) => p.value === pagination.pageSize?.toString())?.id ?? ""}
+            required
+            className="w-15"
+            onChange={(value) => {
+              const item = sizeOptions.find((item) => item.id === Number(value));
+              if (item) onPageSizeChange?.(Number(item.value));
+            }}
+          />
+
+          {btnVisible &&
+            <ButtonApp
+              label={bntLabel}
+              onClick={onClick!}
+              className="ml-auto"
+            />}
         </div>
         <table className="w-full border-collapse text-sm">
           <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
@@ -289,59 +305,14 @@ export function PaginatedTable<TData>({
         </table>
       </div>
 
-      {/* Footer de paginación */}
-      <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-400 sm:flex-row">
-        <div className="flex items-center gap-3">
-          <span>
-            Mostrando <strong>{startItem}</strong>–<strong>{endItem}</strong> de{" "}
-            <strong>{totalItems}</strong>
-          </span>
-
-          {onPageSizeChange && (
-            <label className="inline-flex items-center gap-1.5">
-              <span>Filas:</span>
-              <select
-                value={pageSize}
-                onChange={(e) => onPageSizeChange(Number(e.target.value))}
-                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700 focus:border-slate-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
-              >
-                {pageSizeOptions.map((size) => (
-                  <option key={size} value={size}>
-                    {size}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-        </div>
-
-        <nav aria-label="Paginación de tabla" className="flex items-center gap-1.5">
-          <button
-            type="button"
-            disabled={page <= 1 || isLoading}
-            onClick={() => onPageChange(page - 1)}
-            aria-label="Página anterior"
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-          >
-            <ChevronLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">Anterior</span>
-          </button>
-
-          <span className="px-2.5 py-1 font-medium text-slate-800 dark:text-slate-200">
-            Página {page} de {totalPages}
-          </span>
-
-          <button
-            type="button"
-            disabled={page >= totalPages || isLoading}
-            onClick={() => onPageChange(page + 1)}
-            aria-label="Página siguiente"
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-          >
-            <span className="hidden sm:inline">Siguiente</span>
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </nav>
+      <div className="mt-auto" >
+        <PaginatedFoot
+          sizeData={data.length}
+          currentPage={page}
+          totalPages={totalPages}
+          pageSize={pageSize}
+          onPageChange={onPageChange}
+        />
       </div>
     </div>
   );

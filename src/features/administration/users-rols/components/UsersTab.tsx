@@ -1,4 +1,3 @@
-import SearchApp from "@/shared/components/commons/SearchApp";
 import { useUsers } from "../hooks/useUsers";
 import { useAdminUserColumns } from "../hooks/useAdminUserColumns";
 import { PaginatedTable } from "@/shared/components/pagination-data/PaginatedDataTable";
@@ -9,15 +8,13 @@ interface UsersTabProps {
 }
 export default function UsersTab({openEdit}: UsersTabProps) {
     const {
-            openCreate,
-            load, data, item, openPopUp, setItem, setOpenPopUp,
-            currentPage, setCurrentPage, pages,
+            data, setSize,
+            currentPage, setCurrentPage, handleAssignmentSearch, search,
         } = useUsers();
 
     const columns = useAdminUserColumns({
         onEdit: (user) => {
-            setItem(user);
-            openCreate(true);
+            openEdit(user);
         },
     });
 
@@ -27,7 +24,7 @@ export default function UsersTab({openEdit}: UsersTabProps) {
                 <p className="pl-2 border-l-4 border-primary text-md text-black font-bold">
                     Todos los usuarios
                 </p>
-                <p className="text-sm mb-4">Mostrando {data?.pageSize} de {data?.totalItems} usuarios</p>
+                <p className="text-sm mb-4">Mostrando {data?.totalItems! > (data?.pageSize! *currentPage) ! ? 1   : data?.totalItems!} de {data?.totalItems} usuarios</p>
             </div>
 
             {data && <PaginatedTable
@@ -43,7 +40,12 @@ export default function UsersTab({openEdit}: UsersTabProps) {
                     totalItems: data?.totalItems ?? 0,
                     totalPages: data?.totalPages,
                 }}
-                onPageChange={setCurrentPage} />}
+                onPageChange={setCurrentPage}
+                onPageSizeChange={setSize}
+                searchLabel="Buscar usuario"
+                search={search}
+                onSearchChange={handleAssignmentSearch}
+                btnVisible={false} />}
         </div>
     )
 }

@@ -1,18 +1,20 @@
 import { createTheme, ThemeProvider } from '@mui/material/styles'
 import { useSettings } from '../../shared/hooks/useSettings'
-import { useMediaQuery } from '@mui/system';
+import { useThemeMode } from '../../core/theme/useThemeMode'
 import type {} from '@mui/x-date-pickers/themeAugmentation';
 
 
 export default function AppThemeProvider({ children }: { children: React.ReactNode }) {
     const { settings } = useSettings()
-    // 1. Detecta automáticamente si el sistema está en modo oscuro
-    const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
+    const { resolvedTheme } = useThemeMode();
 
-    const mode = prefersDarkMode ? 'dark' : 'light';
+    const mode = resolvedTheme;
+    const isDark = mode === 'dark';
     const inputBackground = mode === 'dark' ? '#1e293b' : '#f8fafc';
     const disabledInputBackground = mode === 'dark' ? '#252f3f' : '#f1f5f9';
-    const borderColor = settings.branding.borderColor || (mode === 'dark' ? '#444' : '#ccc');
+    const borderColor = isDark
+        ? settings.branding.borderColorDark || '#444'
+        : settings.branding.borderColor || '#ccc';
     const borderHoverColor = settings.branding.borderHover || '#666';
     const primaryColor = settings.branding.primaryColor || '#90caf9';
 

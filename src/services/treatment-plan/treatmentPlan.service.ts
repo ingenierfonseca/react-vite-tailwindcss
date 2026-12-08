@@ -1,11 +1,11 @@
 import type { PaginatedResponse } from "@/domain/paginatedResponse";
 import { ENDPOINTS } from "../../api/endpoints";
 import { createCatalogService } from "../../shared/base-service/baseCatalogService";
-import type { TreatmentPlan } from "./treatmentPlan.type";
+import type { TreatmentPlan, TreatmentPlanDto } from "./treatmentPlan.type";
 import api from "@/api/api";
 
 const method = ENDPOINTS.TREATMENTPLAN
-const baseService = createCatalogService<TreatmentPlan>(method);
+const baseService = createCatalogService<TreatmentPlan, TreatmentPlanDto, TreatmentPlanDto>(method);
 
 export const TreatmentPlanService =  {
     ...baseService,

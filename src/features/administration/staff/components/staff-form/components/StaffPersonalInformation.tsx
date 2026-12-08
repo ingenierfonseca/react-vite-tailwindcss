@@ -14,6 +14,7 @@ import { useImagePreview } from "@/shared/hooks/useImagePreview";
 import type { StaffLabels } from "../../../domain/StaffLabels";
 import type { JobPosition } from "@/features/general-catalogs/domain/entities/jobPosition.type";
 import { useDNITipe } from "@/shared/hooks/useDNIType";
+import { Checkbox } from "@mui/material";
 
 interface Props {
     staff: Staff;
@@ -294,7 +295,11 @@ export const StaffPersonalInformation = ({
                         }}
                     />
                 </div>
-            </div>
+                <div className="flex-1 flex flex-col">
+                    <span className="mb-1 text-sm text-slate-800 font-medium">{labels.status}</span>
+                    <Checkbox checked={staff.isActive} onChange={(e) => onChange({isActive: e.target.checked})} />
+                </div>
+            </div> 
         </fieldset>
     );
 };

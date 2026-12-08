@@ -4,19 +4,49 @@ import type { StaffSupervisionRepository } from "../domain/StaffSupervisionRepos
 import type { StaffSupervision, StaffSupervisionInfo } from "../domain/StaffSupervision";
 import { ENDPOINTS } from "@/api/endpoints";
 import api from "@/api/api";
-import type { StaffSupervisionAssignment, StaffSupervisionAssignmentInfo } from "../domain/StaffSupervisionAssignment";
+import type { AssignmentSort, StaffSupervisionAssignment, StaffSupervisionAssignmentInfo } from "../domain/StaffSupervisionAssignment";
+import type { AvailableStaff } from "../domain/AvailableStaff";
 
 const method = ENDPOINTS.SUPERVISION
 const baseService = createCatalogService<StaffSupervisionInfo, StaffSupervision, StaffSupervision>(method);
 
 const StaffSupervisionService = {
     ...baseService,
-    listAssignment: async (id: number, { page, search, size }: GetParams) => {
+    listAvailableSupervisors: async ({ page, search, size }: GetParams) => {
+        const params = new URLSearchParams({
+                pageNumber: String(page),
+                pageSize: String(size ?? 10),
+                search: search ?? ""
+            });
+
+        const { data } = await api.get(
+            `${method}available-supervisors?${params}`
+        );
+        return data;
+    },
+    listAvailableStaff: async (id: number, { page, search, size }: GetParams) => {
+        const params = new URLSearchParams({
+                pageNumber: String(page),
+                pageSize: String(size ?? 10),
+                search: search ?? ""
+            });
+
+        const { data } = await api.get(
+            `${method}${id}/available-staff?${params}`
+        );
+        return data;
+    },
+    listAssignment: async (id: number, { page, search, size }: GetParams, sort?: AssignmentSort) => {
         const params = new URLSearchParams({
                 pageNumber: String(page),
                 pageSize: String(size??15),
                 search: String(search)
             });
+
+        if (sort?.sortBy && sort.sortDirection) {
+            params.set("sortBy", sort.sortBy);
+            params.set("sortDirection", sort.sortDirection);
+        }
 
         const { data } = await api.get(
             `${method}${id}/assignment/?${params}`
@@ -59,9 +89,25 @@ export class StaffSupervisionRepositoryImpl implements StaffSupervisionRepositor
         }
     }
 
-    async listAssignment(id: number, { page, search, size }: GetParams): Promise<PaginatedResponse<StaffSupervisionAssignmentInfo>> {
+    async listAvailableSupervisors(params: GetParams): Promise<PaginatedResponse<AvailableStaff>> {
         try {
-            return await StaffSupervisionService.listAssignment(id, {page, search, size})
+            return await StaffSupervisionService.listAvailableSupervisors(params);
+        } catch {
+            throw new Error('No se pudo leer el staff disponible.');
+        }
+    }
+
+    async listAvailableStaff(id: number, params: GetParams): Promise<PaginatedResponse<AvailableStaff>> {
+        try {
+            return await StaffSupervisionService.listAvailableStaff(id, params);
+        } catch {
+            throw new Error('No se pudo leer el staff disponible.');
+        }
+    }
+
+    async listAssignment(id: number, { page, search, size }: GetParams, sort?: AssignmentSort): Promise<PaginatedResponse<StaffSupervisionAssignmentInfo>> {
+        try {
+            return await StaffSupervisionService.listAssignment(id, {page, search, size}, sort)
         } catch {
             throw new Error('No se pudieron leer los formularios guardados.')
         }

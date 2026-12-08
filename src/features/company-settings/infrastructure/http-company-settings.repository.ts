@@ -10,8 +10,7 @@ export interface HttpCompanySettingsEndpoints {
 }
 
 interface LogoUploadResponse {
-  url?: string;
-  logoUrl?: string;
+  url: string;
 }
 
 export function createHttpCompanySettingsRepository(
@@ -20,15 +19,13 @@ export function createHttpCompanySettingsRepository(
 ): CompanySettingsRepository {
   return {
     async get() {
-      const { data } = await http.get<CompanySettingsDto>(endpoints.get, { timeout: 5_000 });
-      return toCompanySettings(data ?? {});
+      const { data } = await http.get<CompanySettingsDto>(endpoints.get, { timeout: 10_000 });
+      return toCompanySettings(data);
     },
 
     async save(settings: CompanySettings) {
       const { data } = await http.put<CompanySettingsDto>(endpoints.save, fromCompanySettings(settings));
-      return data && Object.keys(data).length > 0
-        ? toCompanySettings({ ...fromCompanySettings(settings), ...data })
-        : settings;
+      return toCompanySettings(data);
     },
 
     async uploadLogo(file) {
@@ -37,9 +34,8 @@ export function createHttpCompanySettingsRepository(
       const { data } = await http.post<LogoUploadResponse>(endpoints.uploadLogo, formData, {
         headers: { "Content-Type": undefined },
       });
-      const logoUrl = data?.url ?? data?.logoUrl;
-      if (!logoUrl) throw new Error("El servidor no devolvió la URL del logo.");
-      return logoUrl;
+      if (!data?.url) throw new Error("El servidor no devolvió la URL del logo.");
+      return data.url;
     },
   };
 }

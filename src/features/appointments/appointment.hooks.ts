@@ -3,16 +3,9 @@ import { AppointmentService } from "../../services/appointment/appointment.servi
 import type { Appointment, AppointmentFilters, AppointmentInfoDto, AppointmentStats, CreateAppointmentPayload, UpdateAppointmentPayload } from "../general-catalogs/domain/entities/appointment.types";
 import { AppointmentStatus } from "../general-catalogs/domain/entities/appointment.types";
 import { toast } from "react-toastify";
+import { TRANSITIONS } from "./appointment-status.flow";
 
-const validTransitions: Record<number, number[]> = {
-    [AppointmentStatus.PENDING]: [AppointmentStatus.CONFIRMED, AppointmentStatus.CANCELLED, AppointmentStatus.RESCHEDULED],
-    [AppointmentStatus.CONFIRMED]: [AppointmentStatus.IN_PROGRESS, AppointmentStatus.CANCELLED, AppointmentStatus.NO_SHOW, AppointmentStatus.RESCHEDULED],
-    [AppointmentStatus.IN_PROGRESS]: [AppointmentStatus.COMPLETED, AppointmentStatus.CANCELLED, AppointmentStatus.NO_SHOW],
-    [AppointmentStatus.COMPLETED]: [],
-    [AppointmentStatus.CANCELLED]: [],
-    [AppointmentStatus.NO_SHOW]: [],
-    [AppointmentStatus.RESCHEDULED]: [AppointmentStatus.PENDING, AppointmentStatus.CANCELLED],
-}
+const validTransitions = TRANSITIONS
 
 export function useAppointmentStats(filters?: AppointmentFilters) {
     const [stats, setStats] = useState<AppointmentStats | null>(null);

@@ -12,6 +12,7 @@ import type { DropDownAppModel } from "../../../domain/dropdownapp.type"
 import type { AppointmentType } from "../../general-catalogs/domain/entities/appointmentType.type"
 import DropDownApp from "@/shared/components/commons/DropDownApp"
 import CalendarApp from "@/shared/components/commons/CalendarApp"
+import { toLocalDateKey } from "./schedule.layout"
 
 function addMinutes(time: string, mins: number): string {
     const [h, m] = time.split(":").map(Number)
@@ -42,7 +43,7 @@ export default function AddAppointmentModal({ isOpen, onClose, onSuccess }: AddA
     const [selectedChair, setSelectedChair] = useState("")
     const [appointmentTypesRaw, setAppointmentTypesRaw] = useState<AppointmentType[]>([])
     const [selectedAppointmentType, setSelectedAppointmentType] = useState("")
-    const [date, setDate] = useState(new Date().toISOString().split("T")[0])
+    const [date, setDate] = useState(toLocalDateKey(new Date()))
     const [startTime, setStartTime] = useState("09:00")
     const [notes, setNotes] = useState("")
 
@@ -65,7 +66,7 @@ export default function AddAppointmentModal({ isOpen, onClose, onSuccess }: AddA
         setSelectedDoctor("")
         setSelectedChair("")
         setSelectedAppointmentType("")
-        setDate(new Date().toISOString().split("T")[0])
+        setDate(toLocalDateKey(new Date()))
         setStartTime("09:00")
         setNotes("")
     }, [])

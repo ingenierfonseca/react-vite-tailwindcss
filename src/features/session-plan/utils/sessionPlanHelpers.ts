@@ -2,7 +2,9 @@ import type { SessionPlan, TreatmentPlan, TreatmentPlanItem } from "@/services/t
 import type { SessionPlanFormValues } from "../schemas/session-plan.schema";
 import dayjs from "dayjs";
 
-export const TOTAL_STEPS = 4;
+export const SAVE_STEP = 4;
+export const CONFIRMATION_STEP = 5;
+export const TOTAL_STEPS = CONFIRMATION_STEP;
 
 export const buildUpdatedPlan = (
     plan: SessionPlanFormValues["plan"],

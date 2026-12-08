@@ -92,19 +92,24 @@ export interface PageDrawerConfig {
 interface PageComponentBasicProps {
     title: string,
     description: string,
+    background?: string,
+    renderHeader?: React.ReactNode,
     renderMetrics?: React.ReactNode,
     drawer?: PageDrawerConfig,
     children: React.ReactNode,
 }
-export function PageComponentBasic({ title, description, renderMetrics, drawer, children }: PageComponentBasicProps) {
+export function PageComponentBasic({ title, description, background, renderHeader, renderMetrics, drawer, children }: PageComponentBasicProps) {
     return (
         <div>
-            <div>
-                <p className="text-black font-semibold">{title}</p>
-                <p className="text-sm">{description}</p>
+            <div className="flex">
+                <div>
+                    <p className="text-black font-semibold">{title}</p>
+                    <p className="text-sm">{description}</p>
+                </div>
+                {renderHeader}
             </div>
             {renderMetrics}
-            <div className="mt-4 rounded-xl bg-white dark:bg-slate-900">
+            <div className={`mt-4 rounded-xl ${background ? background : 'bg-white'} dark:bg-slate-900`}>
                 {children}
 
                 {drawer?.active && (

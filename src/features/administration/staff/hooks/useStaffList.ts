@@ -19,7 +19,8 @@ const createEmptyStaff = (): Staff => ({
     departmentId: 0,
     cityId:0,
     jobPositionId: 0,
-    hireDate: ""
+    hireDate: "",
+    isActive: true
 });
 
 type PanelState =

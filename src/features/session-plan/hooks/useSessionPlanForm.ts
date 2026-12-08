@@ -1,17 +1,25 @@
+import { useState } from "react";
 import type { Customer } from "@/services/customer/customer.type";
 import { useSessionPlanStepper } from "./useSessionPlanStepper";
 import { useSessionPlanSubmit } from "./useSessionPlanSubmit";
 import { useSessionPlan } from "./useSessionPlan";
+import { CONFIRMATION_STEP } from "../utils/sessionPlanHelpers";
+import type { SavedSessionPlan } from "../types/saveSessionPlanResult";
 
 export const useSessionPlanForm = (customer: Customer) => {
     const form = useSessionPlan(customer);
     const stepper = useSessionPlanStepper(form!.form);
-    const submit = useSessionPlanSubmit(form!.form);
+    const [savedPlan, setSavedPlan] = useState<SavedSessionPlan | null>(null);
+    const submit = useSessionPlanSubmit(form!.form, (plan) => {
+        setSavedPlan(plan);
+        stepper.goTo(CONFIRMATION_STEP);
+    });
 
     return {
         form,
         loading: submit.loading,
         ...stepper,
+        savedPlan,
         onSubmit: submit.onSubmit,
     };
 };

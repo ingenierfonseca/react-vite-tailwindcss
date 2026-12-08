@@ -4,7 +4,7 @@ interface AvatarInfoProps {
     avatar?: string | null;
     firstName: string;
     lastName?: string;
-    title: string;
+    title?: string;
     subTitle?: string;
     className?: string;
     onClick?: () => void;
@@ -72,6 +72,28 @@ export function AvatarInfoSmall({ avatar, firstName, title, className, onClick }
             <div className="flex-1 min-w-0 text-left">
                 <p className="text-sm font-semibold px-2 text-black hover:text-primary dark:text-slate-200 truncate">{firstName}</p>
                 <p className="px-2 text-xs text-slate-600 dark:text-slate-400 truncate">{title}</p>
+            </div>
+        </button>
+    )
+}
+
+export function AvatarInfoXS({ avatar, firstName, className, onClick }: AvatarInfoProps) {
+    return (
+        <button
+            className={`flex my-2 items-center ${onClick ? 'cursor-pointer' : ''} ${className || ""}`}
+            onClick={onClick}
+        >
+            <div className="shrink-0">
+            {avatar && !avatar.includes('null') ? (
+                <img src={avatar} className="w-10 h-10 rounded-full" />
+            ) : (
+                <div className="w-7 h-7 rounded-full p-1.5 bg-slate-200 dark:bg-slate-300 flex items-center justify-center border border-primary">
+                    <User className="w-7 h-7 text-slate-500" />
+                </div>
+            )}
+            </div>
+            <div className="flex-1 min-w-0 text-left">
+                <p className="text-xs font-semibold px-2 text-black hover:text-primary dark:text-slate-200 truncate">{firstName}</p>
             </div>
         </button>
     )

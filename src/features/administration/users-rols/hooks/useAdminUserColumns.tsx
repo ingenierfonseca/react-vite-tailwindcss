@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Edit2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { PermissionAction, PermissionResource } from "@/domain/permission.enum";
 import type { AdminUser } from "@/domain/adminUser.type";
 import type { ColumnDef } from "@/shared/components/pagination-data/PaginatedDataTable";
@@ -7,6 +7,7 @@ import { AvatarInfoMd } from "@/shared/components/commons/AvatarInfo";
 import BadgeApp from "@/shared/components/commons/BadgeApp";
 import { usePermissions } from "@/shared/hooks/usePermissions";
 import type { RowAction } from "@/domain/RowAction";
+import { EditIconButtonApp } from "@/shared/components/commons/ButtonSaveApp";
 
 interface UseAdminUserColumnsParams {
     onEdit: (user: AdminUser) => void;
@@ -15,11 +16,11 @@ interface UseAdminUserColumnsParams {
 
 const RESOURCE = PermissionResource.Users;
 export function useAdminUserColumns({ onEdit, onDelete }: UseAdminUserColumnsParams) {
-    const [openRowKey, setOpenRowKey] = useState<string | number | null>(null);
+    const [openRowKey] = useState<string | number | null>(null);
     const { can } = usePermissions();
 
     return useMemo<ColumnDef<AdminUser>[]>(() => {
-        const actions: RowAction<AdminUser>[] = [
+        /*const actions: RowAction<AdminUser>[] = [
             {
                 id: "edit",
                 label: "Editar Usuario",
@@ -40,6 +41,16 @@ export function useAdminUserColumns({ onEdit, onDelete }: UseAdminUserColumnsPar
             });
         }*/
 
+        const action: RowAction<AdminUser> =
+        {
+            id: "delete",
+            label: "Eliminar Staff",
+            icon: <Trash2 size={18} />,
+            variant: "danger",
+            hidden: () => !can(PermissionAction.Update, RESOURCE),
+            onClick: onEdit!,
+        };
+
         return [
             {
                 id: "user",
@@ -51,7 +62,7 @@ export function useAdminUserColumns({ onEdit, onDelete }: UseAdminUserColumnsPar
                         firstName={item.username}
                         lastName={item.username}
                         title={item.email}
-                        onClick={() => {}}
+                        onClick={() => { }}
                     />
                 ),
             },
@@ -89,7 +100,11 @@ export function useAdminUserColumns({ onEdit, onDelete }: UseAdminUserColumnsPar
                 header: "Acciones",
                 align: "right",
                 cell: (item) => (
-                    <div></div>
+                    <>
+                        {can(PermissionAction.Delete, RESOURCE) && (
+                            <EditIconButtonApp onClick={() => action.onClick(item)} />
+                        )}
+                    </>
                 ),
             },
         ];

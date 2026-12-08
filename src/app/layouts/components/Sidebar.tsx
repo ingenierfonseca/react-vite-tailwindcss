@@ -70,7 +70,7 @@ function Sidebar({ collapsed, isMobileMenuOpen, isDesktop, onToggle }: SidebarPr
             ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"}
             md:relative md:translate-x-0
             ${collapsed ? "md:w-19" : "md:w-60"}
-            bg-sidebar dark:bg-slate-900/80
+            bg-sidebar
             backdrop-blur-xl border-r border-slate-200/50 dark:border-slate-700/50
             `}
         >
@@ -94,10 +94,10 @@ function Sidebar({ collapsed, isMobileMenuOpen, isDesktop, onToggle }: SidebarPr
                         aria-hidden={collapsed && isDesktop}
                         className={`min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-100 motion-reduce:transition-none ${collapsed && isDesktop ? "max-w-0 opacity-0" : "max-w-36 opacity-100"}`}
                     >
-                        <h3 className="max-w-36 truncate text-xl font-bold text-company-name dark:text-company-name-dark">
+                        <h3 className="max-w-36 truncate text-xl font-bold text-company-name">
                             {settings.company.name}
                         </h3>
-                        <p className="text-xs text-company-name dark:text-company-name-dark">
+                        <p className="text-xs text-company-name">
                             Panel de administración
                         </p>
                     </div>
@@ -114,19 +114,19 @@ function Sidebar({ collapsed, isMobileMenuOpen, isDesktop, onToggle }: SidebarPr
                                 expandedItems={expandedItems}
                                 setExpandedItems={setExpandedItems} />
                             {item!.submenu && expandedItems.has(item!.id) && (
-                                <div className={`flex flex-col`}>
+                                <div className={`flex flex-col bg-submenu`}>
                                     {item!.submenu.map((submenuItem) => {
-                                        return <button key={submenuItem.id} className={`flex gap-2 ${(!collapsed || !isDesktop) ? 'px-3' : 'px-2.5'} cursor-pointer hover:bg-sidebar-item/20 dark:hover:bg-slate-800/50`}
+                                        return <button key={submenuItem.id} className={`flex gap-2 ${(!collapsed || !isDesktop) ? 'px-3' : 'px-2.5'} cursor-pointer hover:bg-submenu-hover`}
                                             onClick={() => navigate(submenuItem.path || "/")}>
                                             <div className="flex flex-col justify-center items-center">
-                                                <div className="h-4 w-0.5 bg-sidebar-item"></div>
+                                                <div className="h-4 w-0.5 bg-submenu-line"></div>
                                                 <div className={`h-4 w-4 rounded-full
-                                                    ${location.pathname.includes(submenuItem.path!) ? "bg-sidebar-item" : "border-2 border-sidebar-text"}`}>
+                                                    ${location.pathname.includes(submenuItem.path!) ? "bg-submenu-node-active" : "border-2 border-submenu-node"}`}>
                                                 </div>
-                                                <div className="h-4 w-0.5 bg-sidebar-item"></div>
+                                                <div className="h-4 w-0.5 bg-submenu-line"></div>
                                             </div>
                                             {(!collapsed || !isDesktop) && (
-                                            <span className={`mt-3 text-sm ${location.pathname.includes(submenuItem.path!) ? "text-sidebar-item" : "text-slate-400"}`}
+                                            <span className={`mt-3 text-sm ${location.pathname.includes(submenuItem.path!) ? "text-submenu-text-active" : "text-submenu-text"}`}
                                             >{submenuItem.label}</span>)}
                                         </button>
                                     })}

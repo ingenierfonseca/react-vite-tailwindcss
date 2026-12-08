@@ -43,7 +43,7 @@ export default function UsersRolsPage() {
                             value={dashboard.value}
                             description={dashboard.description}
                             additionalInfo={dashboard.additionalInfo}
-                            icon={Users} />
+                            icon={<Users className="text-secondary" size={20} />} />
                     )
                     )}
                 </div>

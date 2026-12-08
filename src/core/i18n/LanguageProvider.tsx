@@ -12,26 +12,43 @@ import "dayjs/locale/en";
 import { TerminologyProvider } from "@/app/provider/TerminologyProvider";
 import i18n from "./index";
 import {
-  LANGUAGE_SETTINGS,
+  DEFAULT_LANGUAGE,
   LANGUAGE_STORAGE_KEY,
   LanguageContext,
   type AppLanguage,
 } from "./language-context";
+import type { LanguageDto } from "./language.types";
+import { getBaseLanguage } from "./language-utils";
 import { useAppLanguage } from "./useAppLanguage";
+import { useLanguages } from "./useLanguages";
 
-function getInitialLanguage(): AppLanguage {
+const EMPTY_LANGUAGES: LanguageDto[] = [];
+
+function getStoredLanguage(): AppLanguage | null {
   try {
-    return localStorage.getItem(LANGUAGE_STORAGE_KEY) === "en" ? "en" : "es";
+    return localStorage.getItem(LANGUAGE_STORAGE_KEY);
   } catch {
-    return "es";
+    return null;
   }
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<AppLanguage>(getInitialLanguage);
+  const [storedLanguage, setStoredLanguage] = useState<AppLanguage | null>(getStoredLanguage);
+  const { data, isLoading, isError, refetch } = useLanguages();
+  const languages = data ?? EMPTY_LANGUAGES;
+
+  const language = useMemo<AppLanguage>(() => {
+    if (languages.length === 0) return storedLanguage ?? DEFAULT_LANGUAGE;
+
+    if (storedLanguage && languages.some((item) => item.code === storedLanguage)) {
+      return storedLanguage;
+    }
+
+    return (languages.find((item) => item.isDefault) ?? languages[0]).code;
+  }, [languages, storedLanguage]);
 
   const setLanguage = useCallback((nextLanguage: AppLanguage) => {
-    setLanguageState(nextLanguage);
+    setStoredLanguage(nextLanguage);
     try {
       localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
     } catch {
@@ -40,12 +57,21 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const settings = LANGUAGE_SETTINGS[language];
-    document.documentElement.lang = settings.htmlLang;
-    void i18n.changeLanguage(language);
+    document.documentElement.lang = language;
+    void i18n.changeLanguage(getBaseLanguage(language));
   }, [language]);
 
-  const value = useMemo(() => ({ language, setLanguage }), [language, setLanguage]);
+  const value = useMemo(
+    () => ({
+      language,
+      setLanguage,
+      languages,
+      isLoading,
+      isError,
+      retry: () => void refetch(),
+    }),
+    [language, setLanguage, languages, isLoading, isError, refetch]
+  );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
@@ -53,14 +79,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 /** Bridges the selected UI language into MUI and the terminology API provider. */
 export function LanguageRuntimeProvider({ children }: { children: ReactNode }) {
   const { language } = useAppLanguage();
-  const settings = LANGUAGE_SETTINGS[language];
 
   return (
     <LocalizationProvider
       dateAdapter={AdapterDayjs}
-      adapterLocale={settings.datePickerLocale}
+      adapterLocale={getBaseLanguage(language)}
     >
-      <TerminologyProvider languageCode={settings.terminologyCode}>
+      <TerminologyProvider languageCode={language}>
         {children}
       </TerminologyProvider>
     </LocalizationProvider>

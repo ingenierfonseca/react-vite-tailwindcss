@@ -8,15 +8,24 @@ import { usePermissions } from "@/shared/hooks/usePermissions";
 import type { RowAction } from "@/domain/RowAction";
 import type { StaffSupervisionAssignmentInfo } from "../../supervisor/domain/StaffSupervisionAssignment";
 import { EditIconButtonApp } from "@/shared/components/commons/ButtonSaveApp";
+import { ASSETS_URLS } from "@/config/constants";
+import { SupervisionScopeType } from "../../supervisor/domain/StaffSupervision";
 
 interface UseStaffAssignedColumnsParams {
+    scope: SupervisionScopeType
     onDelete?: (staff: StaffSupervisionAssignmentInfo) => void;
 }
 
 const RESOURCE = PermissionResource.Staff;
-export function useStaffAssignedColumns({ onDelete }: UseStaffAssignedColumnsParams) {
+export function useStaffAssignedColumns({ scope, onDelete }: UseStaffAssignedColumnsParams) {
     //const [openRowKey, setOpenRowKey] = useState<string | number | null>(null);
     const { can } = usePermissions();
+
+    const avatarUrl = (supervisor: StaffSupervisionAssignmentInfo) => (
+            supervisor.avatar && !supervisor.avatar.includes("null")
+                ? `${ASSETS_URLS.staffAvatars}${supervisor.avatar}`
+                : undefined
+        );
 
     return useMemo<ColumnDef<StaffSupervisionAssignmentInfo>[]>(() => {
         const action: RowAction<StaffSupervisionAssignmentInfo> =
@@ -36,10 +45,10 @@ export function useStaffAssignedColumns({ onDelete }: UseStaffAssignedColumnsPar
                 sortable: true,
                 cell: (item) => (
                     <AvatarInfoMd
-                        avatar={null}
+                        avatar={avatarUrl(item)}
                         firstName={item.firstName}
                         lastName={item.lastName}
-                        title={item.id.toString()}
+                        title={item.dni}
                         onClick={() => {}}
                     />
                 ),
@@ -47,14 +56,21 @@ export function useStaffAssignedColumns({ onDelete }: UseStaffAssignedColumnsPar
             {
                 id: "roles",
                 header: "Roles",
-                sortable: true,
-                cell: () => <BadgeApp label="Administrador" variant="neutral" />,
+                cell: (item) => (
+                    item.roles.length > 0
+                        ? <div className="flex flex-wrap gap-1">
+                            {item.roles.map((role) => (
+                                <BadgeApp key={role} label={role} variant="neutral" />
+                            ))}
+                        </div>
+                        : <span>—</span>
+                ),
             },
             {
                 id: "position",
                 header: "Puesto",
                 sortable: true,
-                cell: () => <span>IT</span>,
+                cell: (item) => <span>{item.jobPosition}</span>,
             },
             {
                 id: "status",
@@ -62,8 +78,8 @@ export function useStaffAssignedColumns({ onDelete }: UseStaffAssignedColumnsPar
                 sortable: true,
                 cell: (item) => (
                     <BadgeApp
-                        label={item.jobPosition ? "Activo" : "Inactivo"}
-                        variant="success"
+                        label={item.isActive ? "Activo" : "Inactivo"}
+                        variant={item.isActive ? "success" : "danger"}
                     />
                 ),
             },
@@ -79,7 +95,7 @@ export function useStaffAssignedColumns({ onDelete }: UseStaffAssignedColumnsPar
                 align: "right",
                 cell: (item) => (
                     <>
-                        {can(PermissionAction.Delete, RESOURCE) && (
+                        {can(PermissionAction.Delete, RESOURCE) && (scope == SupervisionScopeType.BranchSelectedStaff ) && (
                             <EditIconButtonApp onClick={() => action.onClick(item)} />
                         )}
                     </>

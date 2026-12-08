@@ -27,7 +27,6 @@ export function SlideOverPanel({
     }, [open, onClose]);
 
     const className = "dark:bg-slate-800";
-    const widthClassName = "md:w-7/12 md:max-w-none";
 
     return (
         <div className="pointer-events-none fixed inset-0 z-50" role="presentation">

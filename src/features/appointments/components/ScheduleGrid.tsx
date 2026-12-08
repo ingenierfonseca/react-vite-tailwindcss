@@ -1,44 +1,35 @@
-import { Loader2 } from "lucide-react"
+import { Loader2, Timer } from "lucide-react"
 import type { AppointmentInfoDto } from "../../general-catalogs/domain/entities/appointment.types"
-import { TIME_SLOTS, getStatusColor } from "./appointment.utils"
+import { getStatusColor } from "./appointment.utils"
+import {
+    hourMarks,
+    isInProgress,
+    layoutColumn,
+    minutesToLabel,
+    minutesToTop,
+    nowMinutes,
+    toLocalDateKey,
+    workdayHeight,
+    type Workday,
+} from "./schedule.layout"
+
+export interface ScheduleColumn {
+    id: number
+    name: string
+}
 
 interface ScheduleGridProps {
     days: Date[]
-    appointmentsBySlot: Map<string, AppointmentInfoDto[]>
+    appointments: AppointmentInfoDto[]
+    columns: ScheduleColumn[]
+    columnOf: (appointment: AppointmentInfoDto) => number
+    workday: Workday
+    now: Date
     loading: boolean
     onAppointmentClick?: (appointment: AppointmentInfoDto) => void
 }
 
-function timeToMinutes(time: string): number {
-    const [h, m] = time.split(":").map(Number)
-    return h * 60 + m
-}
-
-function findSlot(time: string): string {
-    const min = timeToMinutes(time)
-    for (const slot of TIME_SLOTS) {
-        const s = timeToMinutes(slot)
-        if (min >= s && min < s + 60) return slot
-    }
-    return TIME_SLOTS[0]
-}
-
-function calcRowSpan(startTime: string, endTime: string, slot: string): number {
-    if (startTime !== slot) return 1
-    const endMin = timeToMinutes(endTime)
-    let started = false
-    let count = 0
-    for (const s of TIME_SLOTS) {
-        if (s === slot) started = true
-        if (!started) continue
-        const sm = timeToMinutes(s)
-        if (sm < endMin) count++
-        else break
-    }
-    return Math.max(1, count)
-}
-
-export default function ScheduleGrid({ days, appointmentsBySlot, loading, onAppointmentClick }: ScheduleGridProps) {
+export default function ScheduleGrid({ days, appointments, columns, columnOf, workday, now, loading, onAppointmentClick }: ScheduleGridProps) {
     if (loading) {
         return (
             <div className="flex items-center justify-center p-12">
@@ -47,151 +38,152 @@ export default function ScheduleGrid({ days, appointmentsBySlot, loading, onAppo
         )
     }
 
-    const chairIds = new Set<number>()
-    const chairNames = new Map<number, string>()
-    for (const appts of appointmentsBySlot.values()) {
-        for (const a of appts) {
-            chairIds.add(a.resourceId)
-            chairNames.set(a.resourceId, a.resourceName)
-        }
-    }
-    const chairs = chairIds.size > 0
-        ? Array.from(chairIds).map(id => ({ id, name: chairNames.get(id) ?? `Silla ${id}` }))
-        : [{ id: 1, name: "Silla 1" }, { id: 2, name: "Silla 2" }]
-
-    type CellAction = { skip: boolean; appointment?: AppointmentInfoDto; rowSpan?: number }
-
-    const slotMappedAppts = new Map<string, AppointmentInfoDto[]>()
-    for (const appts of appointmentsBySlot.values()) {
-        for (const a of appts) {
-            const slot = findSlot(a.startTime)
-            const k = `${a.date}_${slot}`
-            if (!slotMappedAppts.has(k)) slotMappedAppts.set(k, [])
-            slotMappedAppts.get(k)!.push(a)
-        }
+    if (columns.length === 0) {
+        return (
+            <div className="p-12 text-center text-sm text-slate-500">
+                No hay columnas para mostrar. Registra doctores o recursos para ver la agenda.
+            </div>
+        )
     }
 
-    const cellMap = new Map<string, CellAction>()
+    const height = workdayHeight(workday)
+    const marks = hourMarks(workday)
+    const todayKey = toLocalDateKey(now)
+    const currentTop = nowMinutes(now) >= workday.startMinutes && nowMinutes(now) <= workday.endMinutes
+        ? minutesToTop(nowMinutes(now), workday)
+        : null
 
-    for (let dayIdx = 0; dayIdx < days.length; dayIdx++) {
-        const dateStr = days[dayIdx].toISOString().split("T")[0]
-        const activeUntil: Map<number, number> = new Map()
-
-        for (let slotIdx = 0; slotIdx < TIME_SLOTS.length; slotIdx++) {
-            const time = TIME_SLOTS[slotIdx]
-
-            for (const chair of chairs) {
-                const key = `${dateStr}_${chair.id}_${slotIdx}`
-                const activeEnd = activeUntil.get(chair.id) ?? -1
-
-                if (slotIdx <= activeEnd) {
-                    cellMap.set(key, { skip: true })
-                    continue
-                }
-
-                const lookupKey = `${dateStr}_${time}`
-                const cellAppts = (slotMappedAppts.get(lookupKey) ?? [])
-                    .filter(a => a.resourceId === chair.id)
-
-                if (cellAppts.length === 0) {
-                    cellMap.set(key, { skip: false })
-                    continue
-                }
-
-                const appt = cellAppts[0]
-                const rowSpan = calcRowSpan(appt.startTime, appt.endTime, time)
-
-                if (rowSpan > 1) {
-                    activeUntil.set(chair.id, slotIdx + rowSpan - 1)
-                }
-
-                cellMap.set(key, { skip: false, appointment: appt, rowSpan })
-            }
-        }
+    const cellMap = new Map<string, AppointmentInfoDto[]>()
+    for (const appointment of appointments) {
+        const key = `${appointment.date}_${columnOf(appointment)}`
+        if (!cellMap.has(key)) cellMap.set(key, [])
+        cellMap.get(key)!.push(appointment)
     }
 
     return (
-        <table className="table-fixed w-full min-w-150 border-collapse">
-            <thead>
-                <tr>
-                    <th className="sticky left-0 z-10 bg-white dark:bg-slate-800 border-b border-r border-slate-200 dark:border-slate-700 p-2" />
-                    {days.map((day) => (
-                        <th key={day.toISOString()} colSpan={chairs.length}
-                            className="border-b border-slate-200 dark:border-slate-700 p-2 text-center"
-                        >
-                            <span className="font-semibold text-slate-500 dark:text-slate-400">
-                                {day.toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" })}
-                            </span>
-                        </th>
-                    ))}
-                </tr>
-                <tr>
-                    <th className="sticky left-0 z-10 bg-white dark:bg-slate-800 border-b border-r border-slate-200 dark:border-slate-700 text-center font-medium text-slate-500 dark:text-slate-400" >
-                        Hora
-                    </th>
-                    {days.map((day) =>
-                        chairs.map((chair) => (
-                            <th key={`${day.toISOString()}_${chair.id}`}
-                                className="border-b border-r border-slate-200 dark:border-slate-700 p-3 text-center font-medium text-slate-500 dark:text-slate-400"
+        <div className="overflow-x-auto">
+            <div className="inline-flex min-w-full">
+                <div className="w-20 shrink-0 sticky left-0 z-30 bg-surface-muted dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700">
+                    <div className="h-12 flex items-center justify-center border-b border-slate-200 dark:border-slate-700 text-slate-400">
+                        <Timer size={16} />
+                    </div>
+                    <div className="relative" style={{ height }}>
+                        {marks.map((minutes) => (
+                            <span
+                                key={minutes}
+                                className="absolute right-2 -translate-y-1/2 text-xs text-slate-400"
+                                style={{ top: minutesToTop(minutes, workday) }}
                             >
-                                {chair.name}
-                            </th>
-                        ))
-                    )}
-                </tr>
-            </thead>
-            <tbody>
-                {TIME_SLOTS.map((time, slotIdx) => {
-                    const cells: React.ReactNode[] = []
+                                {minutesToLabel(minutes)}
+                            </span>
+                        ))}
+                        {currentTop !== null && (
+                            <div
+                                className="absolute right-1 -translate-y-1/2 translate-x-1/2 flex items-center justify-center rounded-full bg-red-200  p-1"
+                                style={{ top: currentTop-5 }}
+                            >
+                                <span className="h-2 w-2 rounded-full bg-red-500"/>
+                            </div>
+                        )}
+                    </div>
+                </div>
 
-                    cells.push(
-                        <td key="time"
-                            className="sticky left-0 z-10 bg-white dark:bg-slate-800 border-b border-r border-slate-200 dark:border-slate-700 p-3 text-sm text-slate-400 text-center"
-                        >
-                            <div className="min-h-15 flex items-center justify-center">{time}</div>
-                        </td>
-                    )
+                {days.map((day) => {
+                    const dateKey = toLocalDateKey(day)
+                    const isToday = dateKey === todayKey
 
-                    for (let dayIdx = 0; dayIdx < days.length; dayIdx++) {
-                        const dateStr = days[dayIdx].toISOString().split("T")[0]
-                        for (const chair of chairs) {
-                            const key = `${dateStr}_${chair.id}_${slotIdx}`
-                            const cell = cellMap.get(key)
-
-                            if (cell?.skip) continue
-
-                            const cellKey = `${dateStr}_${chair.id}_${time}`
-
-                            if (cell?.appointment) {
-                                const appt = cell.appointment
-                                cells.push(
-                                    <td key={appt.id} rowSpan={cell.rowSpan}
-                                        className="border-b border-r border-slate-100 dark:border-slate-700/50 p-1 align-top"
-                                    >
-                                        <div
-                                            className={`p-3 rounded-lg border text-sm leading-tight cursor-pointer hover:shadow-md transition ${getStatusColor(appt.statusId)}`}
-                                            title={`${appt.patientName} - ${appt.doctorName}`}
-                                            onClick={() => onAppointmentClick?.(appt)}
-                                        >
-                                            <p className="font-semibold truncate">{appt.patientName}</p>
-                                            <p className="truncate">{appt.typeName}</p>
-                                            <p className="truncate opacity-75">{appt.doctorName}</p>
-                                        </div>
-                                    </td>
-                                )
-                            } else {
-                                cells.push(
-                                    <td key={cellKey}
-                                        className="border-b border-r border-slate-100 dark:border-slate-700/50 p-1 align-top min-h-15 h-15"
+                    return (
+                        <div key={dateKey} className="relative flex-1 flex border-l border-slate-200 dark:border-slate-700">
+                            <div className="absolute inset-x-0 top-12 pointer-events-none" style={{ height }}>
+                                {marks.map((minutes) => (
+                                    <div
+                                        key={minutes}
+                                        className="absolute inset-x-0 border-t border-slate-100 dark:border-slate-700/60"
+                                        style={{ top: minutesToTop(minutes, workday) }}
                                     />
-                                )
-                            }
-                        }
-                    }
+                                ))}
+                            </div>
 
-                    return <tr key={time}>{cells}</tr>
+                            {isToday && currentTop !== null && (
+                                <div
+                                    className="absolute inset-x-0 z-20 pointer-events-none"
+                                    style={{ top: 48 + currentTop }}
+                                >
+                                    <span
+                                        className="absolute right-0 -translate-y-1/1 rounded bg-red-500 px-1 text-[10px] font-semibold text-white"
+                                    >
+                                        {minutesToLabel(nowMinutes(now))}
+                                    </span>
+                                    <div className="h-0.5 w-full bg-red-500 shadow-[0_0_4px_rgba(239,68,68,0.6)]" />
+                                </div>
+                            )}
+
+                            <div className="flex-1 flex flex-col">
+                                <div
+                                    className="h-12 flex-1 flex items-center border-b border-slate-200 dark:border-slate-700 bg-surface-muted dark:bg-slate-800 px-2 text-xs font-semibold text-slate-600 dark:text-slate-300"
+                                    
+                                >
+                                    <span className={isToday ? "text-primary" : ""}>
+                                        {day.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" })}
+                                    </span>
+                                </div>
+
+                                <div className="flex">
+                                    {columns.map((column) => {
+                                        const positioned = layoutColumn(
+                                            cellMap.get(`${dateKey}_${column.id}`) ?? [],
+                                            workday,
+                                        )
+
+                                        return (
+                                            <div
+                                                key={column.id}
+                                                className="flex-1 relative border-r border-slate-100 dark:border-slate-700/50"
+                                                style={{ height }}
+                                            >
+                                                {positioned.map(({ appointment, top, height: blockHeight, lane, laneCount, outsideWorkday }) => {
+                                                    const inProgress = isToday && isInProgress(appointment, dateKey, now)
+                                                    const widthPercent = 100 / laneCount
+
+                                                    return (
+                                                        <button
+                                                            key={appointment.id}
+                                                            type="button"
+                                                            onClick={() => onAppointmentClick?.(appointment)}
+                                                            title={`${appointment.patientName} · ${appointment.startTime}–${appointment.endTime} · ${appointment.doctorName}`}
+                                                            className={`absolute overflow-hidden rounded-lg border-2 p-1.5 text-left text-xs leading-tight shadow-sm transition hover:shadow-md
+                                                                ${getStatusColor(appointment.statusId)}
+                                                                ${inProgress ? "ring-2 ring-red-500 ring-offset-1" : ""}
+                                                                ${outsideWorkday ? "border-dashed" : ""}`}
+                                                            style={{
+                                                                top,
+                                                                height: blockHeight - 2,
+                                                                left: `calc(${lane * widthPercent}% + 2px)`,
+                                                                width: `calc(${widthPercent}% - 4px)`,
+                                                            }}
+                                                        >
+                                                            <p className="truncate font-semibold">{appointment.patientName}</p>
+                                                            {blockHeight >= 44 && (
+                                                                <p className="truncate opacity-80">{appointment.startTime}–{appointment.endTime} · {appointment.typeName}</p>
+                                                            )}
+                                                            {blockHeight >= 64 && (
+                                                                <p className="truncate opacity-70">{appointment.doctorName}</p>
+                                                            )}
+                                                            {inProgress && (
+                                                                <span className="absolute right-1 top-1 rounded bg-red-500 px-1 text-[9px] font-bold text-white">En curso</span>
+                                                            )}
+                                                        </button>
+                                                    )
+                                                })}
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+                    )
                 })}
-            </tbody>
-        </table>
+            </div>
+        </div>
     )
 }

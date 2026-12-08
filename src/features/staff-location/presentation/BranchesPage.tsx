@@ -13,7 +13,6 @@ import type {
   CreateBranch,
   StaffAssignment,
 } from "../domain/staff-location.types";
-import { Checkbox } from "@mui/material";
 
 const inputClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary dark:border-slate-700 dark:bg-slate-950";
 const blankBranch: CreateBranch = { code: "", name: "", address: "", city: "" };
@@ -163,10 +162,6 @@ export default function BranchesPage() {
                 <div className="flex-1">
                   <p className="text-sm font-medium">{employee.name}</p>
                   <p className="text-xs text-slate-500">{employee.staffType} · {employee.hasLogin ? "Usuario vinculado" : "Sin usuario vinculado"}</p>
-                </div>
-                <div>
-                  <Checkbox checked={employee.isSupervisor} onChange={(event) => setAssignmentDrafts((current) => ({ ...current, isSupervisor: event.target.checked }))}/>
-                  Es Supervisor
                 </div>
                 <select aria-label={`Sucursal para ${employee.name}`} value={assignmentDrafts[employee.staffId] ?? ""} onChange={(event) => setAssignmentDrafts((current) => ({ ...current, [employee.staffId]: event.target.value }))} className={inputClass}>
                   <option value="">Selecciona una sucursal</option>

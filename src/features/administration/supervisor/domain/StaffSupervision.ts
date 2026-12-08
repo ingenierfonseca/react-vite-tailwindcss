@@ -1,7 +1,7 @@
 export const SupervisionScopeType = {
   Global: 1,
   Branch: 2,
-  SelectedStaff: 3,
+  BranchSelectedStaff: 3,
 } as const;
 
 export type SupervisionScopeType =
@@ -28,5 +28,5 @@ export interface StaffSupervisionInfo {
 export const SupervisionScopeLabel: Record<SupervisionScopeType, string> = {
   [SupervisionScopeType.Global]: "Global",
   [SupervisionScopeType.Branch]: "Branch",
-  [SupervisionScopeType.SelectedStaff]: "Personalize",
+  [SupervisionScopeType.BranchSelectedStaff]: "BranchSelectedStaff",
 };

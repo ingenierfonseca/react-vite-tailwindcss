@@ -7,7 +7,7 @@ interface StatCardProps {
 
 export default function StatCard({ icon, label, value, color }: StatCardProps) {
     return (
-        <div className="flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div className="flex items-center gap-3 p-4 bg-surface dark:bg-slate-800 rounded-xl border-t-4 border-accent dark:border-slate-700 shadow-sm">
             <div className={`p-2.5 rounded-xl ${color}`}>
                 {icon}
             </div>

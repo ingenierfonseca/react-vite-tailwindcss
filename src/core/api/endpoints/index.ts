@@ -6,8 +6,10 @@ import { SETTINGS_ENDPOINTS } from "./settings";
 import { CREDIT_ENDPOINTS } from "./credit";
 import { STAFF_LOCATION_ENDPOINTS } from "./staff-location";
 import { TERMINOLOGY_ENDPOINTS } from "./terminology";
+import { LANGUAGE_ENDPOINTS } from "./language";
 
 export { AUTH_ENDPOINTS } from "./auth";
+export { LANGUAGE_ENDPOINTS } from "./language";
 export { CATALOG_ENDPOINTS } from "../../../features/general-catalogs/infrastructure/config/catalogEndpoints";
 export { CLINICAL_ENDPOINTS } from "./clinical";
 export { OPERATIONS_ENDPOINTS } from "./operations";
@@ -27,5 +29,6 @@ export const ENDPOINTS = {
   ...STAFF_LOCATION_ENDPOINTS,
   CREDIT: CREDIT_ENDPOINTS,
   STAFF_LOCATION: STAFF_LOCATION_ENDPOINTS,
-  TERMINOLOGY: TERMINOLOGY_ENDPOINTS
+  TERMINOLOGY: TERMINOLOGY_ENDPOINTS,
+  LANGUAGE: LANGUAGE_ENDPOINTS
 } as const;

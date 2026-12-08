@@ -15,6 +15,20 @@ export interface TreatmentPlan {
     currency: Currency
 }
 
+export interface TreatmentPlanDto {
+    id: number
+    title: string
+    description: string
+    categoryId: number
+    currencyId: number
+    complexity: string
+    estimatedDurationMonths: number
+    basePrice: number
+    version: number
+    isActive: boolean
+    items: TreatmentPlanItem[]
+}
+
 export interface TreatmentPlanItem {
     id: number
     teplateId: number

@@ -18,7 +18,7 @@ export default function ButtonSaveApp({ label, children, onClick, loading, class
             disabled={disabled || loading}
             className={`${className}
                 flex items-center justify-center gap-2 disabled:opacity-50
-                bg-primary p-2 text-white font-normal rounded-lg
+                bg-primary px-3 py-2 text-sm text-white font-medium rounded-lg
                 ${loading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-primary/90 hover:text-white/70 cursor-pointer'}
             `}
         >
@@ -91,7 +91,7 @@ export function CancelButtonApp({ label, onClick, disabled = false }: ButtonSave
             type="button"
             disabled={disabled}
             onClick={onClick}
-            className="flex-1 flex items-center justify-center gap-2 rounded-lg border border-primary font-medium p-2 cursor-pointer hover:bg-slate-50"
+            className="flex items-center justify-center gap-2 rounded-lg border border-primary text-sm font-medium px-3 py-2 cursor-pointer hover:bg-slate-50"
         >
             <X />
             {label}

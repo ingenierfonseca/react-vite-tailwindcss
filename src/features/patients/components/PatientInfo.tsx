@@ -82,7 +82,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                                     key={treatment.id}
                                     className={can(PermissionAction.View, PermissionResource.PatientsTreatmentPlans) ? "cursor-pointer dark:hover:bg-slate-700 hover:bg-slate-50" : ""}
                                     title={treatment.name}
-                                    subTitle=""
+                                    subTitle={`${treatment.status}`}
                                     content={treatment.comments}
                                     date={formatDateToMMDameDDYYYY(treatment.startDate)}
                                     onClick={() => can(PermissionAction.View, PermissionResource.PatientsTreatmentPlans) && navigate(`/patients/${patientId}/treatment-plan/${treatment.id}`)}
@@ -103,7 +103,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                                 <ItemList
                                     key={consultation.id}
                                     className={can(PermissionAction.View, PermissionResource.ConsultationHistory) ? "cursor-pointer dark:hover:bg-slate-700 hover:bg-slate-50" : ""}
-                                    title=""
+                                    title={""}
                                     subTitle=""
                                     content={consultation.reasonForVisit}
                                     date={formatDateToMMDameDDYYYY(consultation.date)}
@@ -129,7 +129,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                                 selectedClient()
                                 onStartConsultation()
                             }}>
-                            Iniciar Consulta
+                            {consultationHistory && consultationHistory.length > 0 ? 'Nueva Consulta' : 'Iniciar Consulta'}
                         </button>
                     )}
                     {can(PermissionAction.Update, PermissionResource.Patients) && (

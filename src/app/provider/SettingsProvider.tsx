@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { companySettingsModule } from "@/app/composition/company-settings";
 import { createDefaultCompanySettings, type CompanySettings } from "@/features/company-settings/domain/company-settings";
+import { resolveThemeVariables } from "@/features/company-settings/domain/brand-palette";
 import { SettingsContext } from "@/shared/hooks/useSettings";
+import { useThemeMode } from "@/core/theme/useThemeMode";
 
 interface SettingsProviderProps {
   children: ReactNode;
@@ -12,6 +14,7 @@ function messageFromError(error: unknown) {
 }
 
 export function SettingsProvider({ children }: SettingsProviderProps) {
+  const { resolvedTheme } = useThemeMode();
   const [settings, setSettings] = useState<CompanySettings>(createDefaultCompanySettings);
   const [persistedSettings, setPersistedSettings] = useState<CompanySettings>(createDefaultCompanySettings);
   const [loading, setLoading] = useState(true);
@@ -43,36 +46,23 @@ export function SettingsProvider({ children }: SettingsProviderProps) {
   }, [reloadSettings]);
 
   useLayoutEffect(() => {
-    const { branding } = settings;
     const root = document.documentElement;
-    const variables: Record<string, string> = {
-      "--color-primary-dynamic": branding.primaryColor,
-      "--color-primary-dark-dynamic": branding.primaryDarkColor,
-      "--color-secondary-dynamic": branding.secondaryColor,
-      "--color-border-dynamic": branding.borderColor,
-      "--color-border-hover-dynamic": branding.borderHover,
-      "--color-sidebar-dynamic": branding.sidebarBackground,
-      "--color-sidebar-item-dynamic": branding.sidebarItemBackground,
-      "--color-sidebar-text-dynamic": branding.sidebarText,
-      "--color-sidebar-text-active-dynamic": branding.sidebarActiveText,
-      "--color-company-name-dynamic": branding.companyNameColor,
-      "--color-company-name-dark-dynamic": branding.companyNameColorDark,
-      "--color-company-logo-background-dynamic": branding.logoBackgroundColor,
-    };
-    Object.entries(variables).forEach(([name, value]) => root.style.setProperty(name, value));
+    Object.entries(resolveThemeVariables(settings.branding, resolvedTheme)).forEach(([name, value]) => {
+      root.style.setProperty(name, value);
+    });
 
     let favicon = document.querySelector<HTMLLinkElement>('link[rel~="icon"]');
-    if (branding.faviconUrl) {
+    if (settings.branding.faviconUrl) {
       if (!favicon) {
         favicon = document.createElement("link");
         favicon.rel = "icon";
         document.head.appendChild(favicon);
       }
-      favicon.href = branding.faviconUrl;
+      favicon.href = settings.branding.faviconUrl;
     } else {
       favicon?.remove();
     }
-  }, [settings]);
+  }, [settings, resolvedTheme]);
 
   const previewSettings = useCallback((nextSettings: CompanySettings) => {
     setSettings(nextSettings);

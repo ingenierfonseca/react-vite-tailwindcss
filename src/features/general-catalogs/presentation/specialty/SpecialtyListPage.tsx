@@ -19,7 +19,7 @@ export default function SpecialtyListPage() {
     const {
         isOpenCreateOrEdit, isOpenTransitionRight, openCreate,
         load, data, item, openPopUp, setItem, setOpenPopUp,
-        setCurrentPage, pages, resetItem
+        setCurrentPage, resetItem
     } = useSpecialties();
 
     if (!can(PermissionAction.View, RESOURCE)) {
@@ -37,7 +37,6 @@ export default function SpecialtyListPage() {
             <PaginatedDataTable
                 columns={headers}
                 pagination={data}
-                pages={pages}
                 onPageChange={setCurrentPage}
             >
                 <div className="divide-y divide-slate-200 dark:divide-slate-600">

@@ -22,6 +22,10 @@ export const useSessionPlanStepper = (
         setStep(prev => Math.max(prev - 1, 1));
     };
 
+    const goTo = (target: number) => {
+        setStep(target);
+    };
+
     const validateCurrentStep = async () => {
         const config = STEPS[step as keyof typeof STEPS];
         if (!config) return true;
@@ -53,5 +57,6 @@ export const useSessionPlanStepper = (
         step,
         next,
         back,
+        goTo,
     };
 };

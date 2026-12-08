@@ -1,4 +1,5 @@
 import { X } from 'lucide-react';
+import { createPortal } from 'react-dom';
 
 interface ModalInvoiceProps {
     isOpen: boolean;
@@ -10,7 +11,7 @@ interface ModalInvoiceProps {
 export default function ModalInvoice({ title, isOpen, onClose, children }: ModalInvoiceProps) {
     if (!isOpen) return null;
 
-    return (
+    return createPortal(
         <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
             {/* 1. Overlay (Fondo oscuro con desenfoque) */}
             <div
@@ -38,6 +39,7 @@ export default function ModalInvoice({ title, isOpen, onClose, children }: Modal
                     {children}
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body,
     );
 }

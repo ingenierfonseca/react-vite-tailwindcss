@@ -5,18 +5,13 @@ interface PaginatedFootProps {
     sizeData: number,
     currentPage: number,
     totalPages: number,
+    pageSize: number,
     onPageChange: (page: number) => void,
 }
-export default function PaginatedFoot({ sizeData, currentPage, totalPages, onPageChange }: PaginatedFootProps) {
-    const itemsPerPage = 15;
-
-    // El primer elemento de la página actual
-    // Ejemplo: Página 1 -> (1-1)*15 + 1 = 1 | Página 2 -> (2-1)*15 + 1 = 16
-    const from = sizeData === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1;
-
-    // El último elemento de la página actual
-    // Usamos Math.min para no pasarnos del total real (sizeData)
-    const to = Math.min(currentPage * itemsPerPage, sizeData);
+export default function PaginatedFoot({ sizeData, currentPage, totalPages, pageSize, onPageChange }: PaginatedFootProps) {
+    const from = sizeData === 0 ? 0 : (currentPage - 1) * pageSize + 1;
+    const to = Math.min(currentPage * pageSize, sizeData);
+    
     const getVisiblePages = () => {
         const pages: (number | string)[] = [];
         const sideNeighbors = 1; // Ajusta esto si quieres más números alrededor del centro
@@ -65,8 +60,8 @@ export default function PaginatedFoot({ sizeData, currentPage, totalPages, onPag
 
     return (
         <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-600">
-            <span className="text-xs text-slate-400 dark:text-sidebar-item">
-                Mostrando del {from} al {to} de {sizeData} registros
+            <span className="text-xs text-slate-600 dark:text-sidebar-item">
+                Mostrando del <strong>{from}</strong> al <strong>{to}</strong> de <strong>{sizeData}</strong> registros
             </span>
             <div className="flex gap-2">
                 <PaginationButton

@@ -14,11 +14,29 @@ export interface LocationSelection {
   source: "ManualMap" | "BrowserGps" | null;
 }
 
+export type LocationPickerLabels = Pick<ClientLabels,
+  | "location_title"
+  | "optional"
+  | "location_instructions"
+  | "locating"
+  | "use_current_location"
+  | "remove_point"
+  | "no_point_selected"
+  | "select_location_aria"
+  | "tiles_unavailable"
+  | "geolocation_unsupported"
+  | "geolocation_permission_denied"
+  | "geolocation_failed"
+  | "approximate_accuracy"
+  | "manual_accuracy"
+  | "accuracy_not_recorded"
+>;
+
 interface LocationPickerMapBaseProps {
   latitude?: number | null;
   longitude?: number | null;
   accuracyMeters?: number | null;
-  labels: ClientLabels;
+  labels: LocationPickerLabels;
 }
 
 type LocationPickerMapProps = LocationPickerMapBaseProps & (

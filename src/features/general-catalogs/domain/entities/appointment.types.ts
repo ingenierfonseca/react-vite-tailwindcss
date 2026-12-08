@@ -95,7 +95,10 @@ export interface AppointmentInfoDto {
     date: string;
     startTime: string;
     endTime: string;
+    patientDNI: string;
+    patientAvatar: string;
     patientName: string;
+    patientPhone: string;
     doctorName: string;
     resourceName: string;
     typeName: string;

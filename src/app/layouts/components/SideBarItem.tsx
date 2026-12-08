@@ -57,7 +57,7 @@ export default function SideBarItem({ item, collapsed, isDesktop, expandedItems,
             className={`flex h-10.5 w-full items-center justify-between overflow-hidden rounded-xl p-2
             cursor-pointer transition-colors duration-200 active:scale-95 ${isActive ?
             "bg-sidebar-item shadow-lg shadow-primary/25" :
-            "hover:bg-primary/20 dark:hover:bg-slate-800/50"
+            "hover:bg-sidebar-item-hover"
             }`}
             onClick={() => {
                 const newExpanded = new Set(expandedItems)

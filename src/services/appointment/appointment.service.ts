@@ -35,6 +35,11 @@ export const AppointmentService = {
         return data;
     },
 
+    changeStatus: async (id: number, payload: { statusId: number; cancellationReason?: string }) => {
+        const { data } = await api.patch(`${method}${id}/status`, payload);
+        return data;
+    },
+
     getChairs: async () => {
         const { data } = await api.get(`${method}chairs`);
         return data as { id: number; name: string }[];

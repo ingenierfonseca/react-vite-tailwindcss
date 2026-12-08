@@ -37,6 +37,7 @@ export function useStaffLabels() {
     gender: t("gender"),
     job_position: t("job_position"),
     hire_date: t("hire_date"),
+    status: t("status"),
     drop_your_image_here: t("drop_your_image_here", { entity }),
     entity_name: t("entity_name", { entity }),
     entity_last_name: t("entity_last_name", { entity }),
