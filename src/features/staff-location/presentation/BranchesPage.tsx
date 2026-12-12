@@ -14,7 +14,7 @@ import type {
   StaffAssignment,
 } from "../domain/staff-location.types";
 
-const inputClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary dark:border-slate-700 dark:bg-slate-950";
+const inputClass = "rounded-lg border-border bg-white px-3 py-2 text-sm outline-none focus:border-primary  dark:bg-slate-950";
 const blankBranch: CreateBranch = { code: "", name: "", address: "", city: "" };
 
 export default function BranchesPage() {
@@ -131,62 +131,62 @@ export default function BranchesPage() {
     <PageComponent title="Sucursales" description="Organiza el personal por sede para filtrar el monitoreo de ubicación." textButton="Nueva sucursal" onclick={() => { setError(null); setBranchDraft(blankBranch); setFormOpen(true); }} showButton={canManage}>
       {error && <div role="alert" className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800">{error}</div>}
 
-      {loading ? <p className="py-10 text-center text-sm text-slate-500">Cargando sucursales…</p> : branches.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center dark:border-slate-700">
+      {loading ? <p className="py-10 text-center text-sm text-ink-muted">Cargando sucursales…</p> : branches.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-border px-6 py-12 text-center ">
           <Building2 className="mx-auto mb-3 size-8 text-primary" />
           <h2 className="font-semibold">No hay sucursales configuradas</h2>
-          <p className="mt-1 text-sm text-slate-500">Crea las sedes reales y asigna cada empleado; no se asignarán empleados automáticamente.</p>
-          {canManage && <button type="button" onClick={() => setFormOpen(true)} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white"><Plus className="size-4" />Crear primera sucursal</button>}
+          <p className="mt-1 text-sm text-ink-muted">Crea las sedes reales y asigna cada empleado; no se asignarán empleados automáticamente.</p>
+          {canManage && <button type="button" onClick={() => setFormOpen(true)} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-ink"><Plus className="size-4" />Crear primera sucursal</button>}
         </div>
       ) : (
         <div className="space-y-5 mt-3">
           <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {branches.map((branch) => <article key={branch.id} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-              <div className="flex items-start justify-between gap-3"><div className="grid size-10 place-items-center rounded-lg bg-primary/10 text-primary"><Building2 className="size-5" /></div><span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">{branch.code}</span></div>
-              <h2 className="mt-3 font-semibold">{branch.name}</h2>
-              <p className="mt-1 flex items-center gap-1 text-xs text-slate-500"><MapPin className="size-3" />{[branch.address, branch.city].filter(Boolean).join(" · ") || "Dirección no registrada"}</p>
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500"><Users className="size-3.5" />{branch.staffCount} personas asignadas</p>
+            {branches.map((branch) => <article key={branch.id} className="rounded-xl border-border bg-surface-muted p-4  ">
+              <div className="flex items-start justify-between gap-3"><div className="grid size-10 place-items-center rounded-lg bg-primary/10 text-primary dark:bg-primary dark:text-primary-foreground"><Building2 className="size-5" /></div><span className="rounded-full bg-surface px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink">{branch.code}</span></div>
+              <h2 className="mt-3 font-semibold text-ink">{branch.name}</h2>
+              <p className="mt-1 flex items-center gap-1 text-xs text-ink-muted"><MapPin className="size-3" />{[branch.address, branch.city].filter(Boolean).join(" · ") || "Dirección no registrada"}</p>
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-muted"><Users className="size-3.5" />{branch.staffCount} personas asignadas</p>
             </article>)}
           </section>
 
           {canManage && 
-          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <header className="border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-              <h2 className="font-semibold">Asignación de personal</h2>
-              <p className="mt-0.5 text-xs text-slate-500">Solo las personas con usuario vinculado reportarán ubicación.</p>
+          <section className="overflow-hidden rounded-xl border-border bg-surface-muted">
+            <header className="border-b border-border px-4 py-3 ">
+              <h2 className="font-semibold text-ink">Asignación de personal</h2>
+              <p className="mt-0.5 text-xs text-ink-muted">Solo las personas con usuario vinculado reportarán ubicación.</p>
             </header>
             {staff.length === 0 
-            ? <p className="p-4 text-sm text-slate-500">No hay personal activo.</p> 
+            ? <p className="p-4 text-sm text-ink-muted">No hay personal activo.</p> 
             : <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {staff.map((employee) => <div key={employee.staffId} className="flex gap-2 px-4 py-3">
                 <div className="flex-1">
-                  <p className="text-sm font-medium">{employee.name}</p>
-                  <p className="text-xs text-slate-500">{employee.staffType} · {employee.hasLogin ? "Usuario vinculado" : "Sin usuario vinculado"}</p>
+                  <p className="text-sm text-ink font-medium">{employee.name}</p>
+                  <p className="text-xs text-ink-muted">{employee.staffType} · {employee.hasLogin ? "Usuario vinculado" : "Sin usuario vinculado"}</p>
                 </div>
                 <select aria-label={`Sucursal para ${employee.name}`} value={assignmentDrafts[employee.staffId] ?? ""} onChange={(event) => setAssignmentDrafts((current) => ({ ...current, [employee.staffId]: event.target.value }))} className={inputClass}>
                   <option value="">Selecciona una sucursal</option>
                   {branches.filter((branch) => branch.isActive).map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
                 </select>
                 <button type="button" onClick={() => void assign(employee)} 
-                  disabled={!assignmentDrafts[employee.staffId] || assignmentDrafts[employee.staffId] === employee.isSupervisor || savingStaffId === employee.staffId} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"><Save className="size-3.5" />{savingStaffId === employee.staffId ? "Guardando" : "Asignar"}</button>
+                  disabled={!assignmentDrafts[employee.staffId] || assignmentDrafts[employee.staffId] === employee.isSupervisor || savingStaffId === employee.staffId} className="inline-flex items-center justify-center gap-1.5 rounded-lg border-border px-3 py-2 text-xs font-semibold text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-40"><Save className="size-3.5" />{savingStaffId === employee.staffId ? "Guardando" : "Asignar"}</button>
               </div>)}
             </div>}
           </section>}
 
-          {canManage && <section className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <header className="border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-              <h2 className="font-semibold">Equipos de supervisión</h2>
-              <p className="mt-0.5 text-xs text-slate-500">Cada usuario puede pertenecer a un equipo supervisor de su sucursal.</p>
+          {canManage && <section className="overflow-hidden rounded-xl border-border bg-surface-muted  ">
+            <header className="border-b border-border px-4 py-3 ">
+              <h2 className="font-semibold text-ink">Equipos de supervisión</h2>
+              <p className="mt-0.5 text-xs text-ink-muted">Cada usuario puede pertenecer a un equipo supervisor de su sucursal.</p>
             </header>
             {branches.map((branch) => {
               const branchAssignments = supervisorAssignments[branch.id];
               return (
-                <div key={branch.id} className="border-b border-slate-100 p-4 last:border-b-0 dark:border-slate-800">
-                  <h3 className="mb-3 text-sm font-semibold">{branch.name}</h3>
+                <div key={branch.id} className="border-b border-border p-4 last:border-b-0 ">
+                  <h3 className="mb-3 text-sm text-ink font-semibold">{branch.name}</h3>
                   {!branchAssignments ? (
-                    <p className="text-sm text-slate-500">Cargando equipos…</p>
+                    <p className="text-sm text-ink-muted">Cargando equipos…</p>
                   ) : branchAssignments.supervisors.length === 0 ? (
-                    <p className="text-sm text-slate-500">No hay usuarios con el rol Supervisor en esta sucursal.</p>
+                    <p className="text-sm text-ink-muted">No hay usuarios con el rol Supervisor en esta sucursal.</p>
                   ) : (
                     <div className="space-y-4">
                       {branchAssignments.teams.map((team) => {
@@ -199,17 +199,17 @@ export default function BranchesPage() {
                         ));
 
                         return (
-                          <div key={team.supervisorUserId} className="grid gap-2 rounded-lg border border-slate-200 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(220px,1.4fr)_auto] sm:items-center dark:border-slate-700">
+                          <div key={team.supervisorUserId} className="grid gap-2 rounded-lg border-border p-3 sm:grid-cols-[minmax(0,1fr)_minmax(220px,1.4fr)_auto] sm:items-center ">
                             <div>
                               <p className="text-sm font-medium">{team.supervisorName}</p>
-                              <p className="text-xs text-slate-500">Supervisor</p>
+                              <p className="text-xs text-ink-muted">Supervisor</p>
                             </div>
-                            <fieldset className="max-h-40 min-w-0 space-y-1 overflow-y-auto rounded-lg border border-slate-300 p-2 dark:border-slate-700">
+                            <fieldset className="max-h-40 min-w-0 space-y-1 overflow-y-auto rounded-lg border-border p-2 ">
                               <legend className="sr-only">Usuarios asignados a {team.supervisorName}</legend>
                               {availableUsers.length === 0 ? (
-                                <p className="px-1 py-2 text-xs text-slate-500">No hay usuarios disponibles en esta sucursal.</p>
+                                <p className="px-1 py-2 text-xs text-ink-muted">No hay usuarios disponibles en esta sucursal.</p>
                               ) : availableUsers.map((user) => (
-                                <label key={user.userId} className="flex cursor-pointer items-center gap-2 rounded px-1 py-1 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">
+                                <label key={user.userId} className="flex cursor-pointer items-center gap-2 rounded px-1 py-1 text-sm hover:bg-surface-muted">
                                   <input
                                     type="checkbox"
                                     checked={selectedUserIds.includes(user.userId)}
@@ -231,7 +231,7 @@ export default function BranchesPage() {
                                     className="accent-primary"
                                   />
                                   <span className="min-w-0 truncate">{user.name}</span>
-                                  <span className="ml-auto shrink-0 text-xs text-slate-500">{user.staffType}</span>
+                                  <span className="ml-auto shrink-0 text-xs text-ink-muted">{user.staffType}</span>
                                 </label>
                               ))}
                             </fieldset>

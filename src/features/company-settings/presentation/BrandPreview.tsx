@@ -14,20 +14,20 @@ export function BrandPreview({ settings }: { settings: CompanySettings }) {
   const themeStyle = resolveThemeVariables(branding, mode) as CSSProperties;
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-700">
+    <section className="overflow-hidden rounded-2xl border-border bg-white shadow-sm  ">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4 ">
         <div>
-          <h2 className="font-semibold text-slate-900 dark:text-white">Vista previa</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Así se verá la identidad visual en la aplicación.</p>
+          <h2 className="font-semibold text-ink ">Vista previa</h2>
+          <p className="text-sm text-ink-muted">Así se verá la identidad visual en la aplicación.</p>
         </div>
-        <div role="group" aria-label="Modo de la vista previa" className="flex rounded-lg border border-slate-200 p-1 dark:border-slate-700">
+        <div role="group" aria-label="Modo de la vista previa" className="flex rounded-lg border-border p-1 ">
           {MODE_OPTIONS.map(({ value, label, icon: Icon }) => (
             <button
               key={value}
               type="button"
               aria-pressed={mode === value}
               onClick={() => setMode(value)}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold ${mode === value ? "bg-primary text-primary-foreground" : "text-slate-600 dark:text-slate-300"}`}
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold ${mode === value ? "bg-primary text-primary-foreground" : "text-ink-muted"}`}
             >
               <Icon className="size-3.5" />
               {label}

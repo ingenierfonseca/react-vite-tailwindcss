@@ -155,7 +155,7 @@ export default function AppointmentCreate({ itemParam, setIsOpen, refetch }: App
             />
             <FormControlLabel
                 label="Confirmar Cita"
-                className="flex-1 dark:text-slate-400"
+                className="flex-1 text-ink-muted"
                 disabled={isReadOnly}
                 control={
                     <Checkbox className="dark:text-primary-dark!"

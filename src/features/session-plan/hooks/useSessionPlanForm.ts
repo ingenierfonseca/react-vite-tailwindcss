@@ -10,6 +10,7 @@ export const useSessionPlanForm = (customer: Customer) => {
     const form = useSessionPlan(customer);
     const stepper = useSessionPlanStepper(form!.form);
     const [savedPlan, setSavedPlan] = useState<SavedSessionPlan | null>(null);
+
     const submit = useSessionPlanSubmit(form!.form, (plan) => {
         setSavedPlan(plan);
         stepper.goTo(CONFIRMATION_STEP);
@@ -20,6 +21,6 @@ export const useSessionPlanForm = (customer: Customer) => {
         loading: submit.loading,
         ...stepper,
         savedPlan,
-        onSubmit: submit.onSubmit,
+        onSubmit: submit.onSubmit
     };
 };

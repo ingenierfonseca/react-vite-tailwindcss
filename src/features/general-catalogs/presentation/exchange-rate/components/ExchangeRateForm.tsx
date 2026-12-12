@@ -67,7 +67,7 @@ export default function ExchangeRateForm({ itemParam, setIsOpen, reload }: Excha
                             label="Activo"
                             slotProps={{
                                 typography: {
-                                    className: "dark:text-white!"
+                                    className: "!"
                                 }
                             }} />
                     </div>

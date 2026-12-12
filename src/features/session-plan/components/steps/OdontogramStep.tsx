@@ -50,12 +50,12 @@ export default function OdontogramStep() {
     return (
         <div className="w-full min-w-full shrink-0 basis-full p-1">
             <Card className="w-full p-4">
-                <p className="text-2xl dark:text-slate-200 mb-4">Odontograma</p>
-                <p className="text-slate-600 dark:text-slate-400 mb-4">
+                <p className="text-2xl  mb-4">Odontograma</p>
+                <p className="text-ink-muted mb-4">
                     Selecciona una condición y haz clic en las superficies del diente para marcar el diagnóstico.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-2 mb-6 p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <div className="flex flex-wrap items-center gap-2 mb-6 p-3 bg-surface-muted rounded-xl">
                     {conditions.map((condition) => (
                         <button key={condition} type="button"
                             onClick={() => setSelectedCondition(condition)}
@@ -66,8 +66,8 @@ export default function OdontogramStep() {
                                 }`}
                         >
                             <div className="w-4 h-4 rounded" style={{ backgroundColor: getColorForCondition(condition) }} />
-                            <span className="text-xs font-medium text-slate-700 dark:text-slate-200 capitalize">{condition}</span>
-                            <span className="text-xs text-slate-400 ml-0.5">({conditionCounts[condition]})</span>
+                            <span className="text-xs font-medium text-ink  capitalize">{condition}</span>
+                            <span className="text-xs text-ink-muted ml-0.5">({conditionCounts[condition]})</span>
                         </button>
                     ))}
                     <button type="button" onClick={clearAll}
@@ -117,7 +117,7 @@ function Tooth({ id, type, surfaces, onClickSurface, rotate }: ToothProps) {
                 <img src={imgFile} className={`w-full ${rotate ? "rotate-180" : ""}`} alt={`tooth-${id}`} />
             </div>
             {rotate && <ToothDiagram surfaces={surfaces} onClickSurface={onClickSurface} />}
-            <div className="text-center text-xs text-slate-500 font-medium">{id}</div>
+            <div className="text-center text-xs text-ink-muted font-medium">{id}</div>
         </div>
     );
 }

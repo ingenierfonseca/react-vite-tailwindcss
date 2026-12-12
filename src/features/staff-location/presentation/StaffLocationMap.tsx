@@ -194,10 +194,10 @@ export function StaffLocationMap({
   }, [clock, locationsWithCoordinates, onSelect, selectedUserId]);
 
   return (
-    <div className="relative h-[56vh] min-h-97.5 overflow-hidden rounded-xl border border-slate-200 bg-[#e8edf0] dark:border-slate-700 dark:bg-slate-800 lg:h-[calc(100vh-235px)] lg:min-h-140">
+    <div className="relative h-[56vh] min-h-97.5 overflow-hidden rounded-xl bg-surface-muted border border-border lg:h-[calc(100vh-235px)] lg:min-h-140">
       <div ref={containerRef} className="h-full w-full" aria-label="Mapa de ubicación del personal" />
-      <div className="staff-location-legend absolute bottom-4 left-4 z-500 rounded-lg border border-white/70 bg-white/95 p-3 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/95" aria-label="Leyenda de estados">
-        <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Estado del personal</p>
+      <div className="staff-location-legend absolute bottom-4 left-4 z-500 rounded-lg border border-white/70 bg-white/95 p-3 shadow-lg backdrop-blur  /95" aria-label="Leyenda de estados">
+        <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-ink-muted">Estado del personal</p>
         <div className="space-y-1.5">
           <LegendItem color="online" label="En línea" />
           <LegendItem color="alert" label="Alerta" />
@@ -216,5 +216,5 @@ export function StaffLocationMap({
 }
 
 function LegendItem({ color, label }: { color: string; label: string }) {
-  return <div className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200"><span className={`staff-location-legend__dot staff-location-legend__dot--${color}`} /><span>{label}</span></div>;
+  return <div className="flex items-center gap-2 text-xs text-ink"><span className={`staff-location-legend__dot staff-location-legend__dot--${color}`} /><span>{label}</span></div>;
 }

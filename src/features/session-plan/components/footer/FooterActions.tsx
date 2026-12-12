@@ -13,7 +13,7 @@ interface FooterActionsProps {
 export default function FooterActions({ step, loading, onBack, onNext, onSubmit }: FooterActionsProps) {
     return (
         <div className="flex gap-3 ml-auto">
-            {step > 1 && step < SAVE_STEP && <BackButtonApp label="Volver" onclick={onBack} disabled={loading} loading={loading} />}
+            {step > 1 && step <= SAVE_STEP && <BackButtonApp label="Volver" onclick={onBack} disabled={loading} loading={loading} />}
             {step < SAVE_STEP && <NextButtonApp
                 label={"Continuar"}
                 disabled={loading}

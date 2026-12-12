@@ -38,7 +38,7 @@ export default function ThreatmentPlanModal({
                 setTreatmentPlan(undefined)
             }}>
             <div className="space-y-4">
-                <fieldset className="grid p-2 gap-2 border border-slate-200 dark:border-slate-700">
+                <fieldset className="grid p-2 gap-2 rounded-lg border border-border">
                     <PaginatedAutocomplete
                         label="Plan de Tratamiento"
                         value={search}
@@ -59,7 +59,7 @@ export default function ThreatmentPlanModal({
                                     <FormControlLabel
                                         key={item.id}
                                         label={`${item.order} ${item.name}`}
-                                        className="dark:text-slate-400"
+                                        className="text-ink-muted"
                                         control={
                                             <Checkbox className="dark:text-primary-dark!"
                                                 defaultValue={item.id}
@@ -69,7 +69,7 @@ export default function ThreatmentPlanModal({
                                     />
                                 ))}
                     </FormGroup>
-                    <span className={`flex-1 px-2 text-sm md:text-lg dark:text-slate-200`}>Total: {treatmentPlan?.currency?.symbol} {formatNumber(treatmentPlan?.basePrice ?? 0)}</span>
+                    <span className={`flex-1 px-2 text-md text-ink font-semibold`}>Total: {treatmentPlan?.currency?.symbol} {formatNumber(treatmentPlan?.basePrice ?? 0)}</span>
                 </fieldset>
             </div>
         </Modal>

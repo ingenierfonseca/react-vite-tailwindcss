@@ -26,13 +26,11 @@ export function SlideOverPanel({
         return () => document.removeEventListener("keydown", handleKeyDown);
     }, [open, onClose]);
 
-    const className = "dark:bg-slate-800";
-
     return (
         <div className="pointer-events-none fixed inset-0 z-50" role="presentation">
             <div
-                className={`pointer-events-auto fixed right-0 top-0 z-10 overflow-y-auto bg-white shadow-2xl transition-transform duration-500 ease-in-out dark:bg-slate-900 
-                    ${""} ${className} ${
+                className={`pointer-events-auto fixed right-0 top-0 z-10 overflow-y-auto bg-surface shadow-2xl transition-transform duration-500 ease-in-out  
+                ${
                     open ? "translate-x-0" : "translate-x-full"
                 }`}
                 role="dialog"

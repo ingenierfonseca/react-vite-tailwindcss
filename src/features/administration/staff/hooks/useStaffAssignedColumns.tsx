@@ -70,7 +70,7 @@ export function useStaffAssignedColumns({ scope, onDelete }: UseStaffAssignedCol
                 id: "position",
                 header: "Puesto",
                 sortable: true,
-                cell: (item) => <span>{item.jobPosition}</span>,
+                cell: (item) => <span className="text-ink-muted">{item.jobPosition}</span>,
             },
             {
                 id: "status",
@@ -87,7 +87,7 @@ export function useStaffAssignedColumns({ scope, onDelete }: UseStaffAssignedCol
                 id: "lastactive",
                 header: "Ultima vez activo",
                 className: "min-w-40",
-                cell: () => <span>Hoy, 08:50</span>,
+                cell: () => <span className="text-ink-muted">Hoy, 08:50</span>,
             },
             {
                 id: "actions",

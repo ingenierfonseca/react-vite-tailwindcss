@@ -20,15 +20,15 @@ export default function ModalInvoice({ title, isOpen, onClose, children }: Modal
             />
 
             {/* 2. Contenedor del Modal */}
-            <div className="relative w-3xl bg-white dark:bg-slate-900 rounded shadow-2xl dark:border dark:border-slate-700/50 overflow-hidden animate-in zoom-in-95 duration-200">
+            <div className="relative w-3xl bg-white  rounded shadow-2xl dark:border /50 overflow-hidden animate-in zoom-in-95 duration-200">
                 {/* Cabecera */}
-                <div className="flex items-center justify-between pt-12 pb-1 px-6 bg-primary dark:bg-slate-900 dark:border-b dark:border-slate-800">
+                <div className="flex items-center justify-between pt-12 pb-1 px-6 bg-primary  dark:border-b ">
                     <h3 className="text-xl font-bold text-white">
                         {title}
                     </h3>
                     <button
                         onClick={onClose}
-                        className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
+                        className="p-2 text-ink hover:text-ink-muted hover:bg-surface-muted rounded-full transition-colors"
                     >
                         <X size={20} />
                     </button>

@@ -33,16 +33,16 @@ export default function PaginatedDataTable<T>({
       ) : (
         <div className="w-full mt-4 overflow-hidden">
           {/* Encabezados */}
-          <div className="flex bg-slate-50 dark:bg-slate-700/50 py-2 px-4 gap-2">
+          <div className="flex bg-surface/70 py-2 px-4 gap-2">
             {columns.map((col) => (
               <div
                 key={col.header}
-                className={`${col.className} text-sm font-semibold text-slate-700 dark:text-slate-100`}
+                className={`${col.className} text-sm font-semibold text-ink`}
               >
                 {col.header}
               </div>
             ))}
-            <div className="flex-1 text-right">Acciones</div>
+            <div className="flex-1 text-right text-ink-muted">Acciones</div>
           </div>
 
           {children}
@@ -170,7 +170,7 @@ export function PaginatedTable<TData>({
 
   return (
     <div
-      className={`w-full flex flex-col border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 ${className}`}
+      className={`w-full flex flex-col bg-surface shadow-sm ${className}`}
     >
       {/* Contenedor scrollable horizontal para pantallas pequeñas */}
       <div className="overflow-x-auto">
@@ -200,7 +200,7 @@ export function PaginatedTable<TData>({
             />}
         </div>
         <table className="w-full border-collapse text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
+          <thead className="border-b border-border bg-surface/80 text-xs font-semibold uppercase tracking-wider text-ink">
             <tr>
               {columns.map((col) => {
                 const isSorted = sortBy === col.id && sortDirection !== null;
@@ -216,7 +216,7 @@ export function PaginatedTable<TData>({
                       <button
                         type="button"
                         onClick={() => handleSort(col)}
-                        className={`inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider transition-colors hover:text-slate-900 dark:hover:text-white ${col.align === "right" ? "flex-row-reverse" : ""
+                        className={`inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider transition-colors hover:text-ink dark:hover:text-white ${col.align === "right" ? "flex-row-reverse" : ""
                           }`}
                       >
                         <span>{col.header}</span>
@@ -264,7 +264,7 @@ export function PaginatedTable<TData>({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400"
+                  className="px-4 py-10 text-center text-sm text-ink-muted"
                 >
                   {emptyMessage}
                 </td>
@@ -278,7 +278,7 @@ export function PaginatedTable<TData>({
                 <tr
                   key={getRowId(row, rowIndex)}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
-                  className={`transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50 ${onRowClick ? "cursor-pointer" : ""
+                  className={`transition-colors hover:bg-surface-muted ${onRowClick ? "cursor-pointer" : ""
                     }`}
                 >
                   {columns.map((col) => {
@@ -292,7 +292,7 @@ export function PaginatedTable<TData>({
                     return (
                       <td
                         key={col.id}
-                        className={`px-4 py-3 text-slate-700 dark:text-slate-200 ${alignClass} ${col.className ?? ""
+                        className={`px-4 py-3 text-ink-muted  ${alignClass} ${col.className ?? ""
                           }`}
                       >
                         {content}

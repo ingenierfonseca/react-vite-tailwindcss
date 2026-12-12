@@ -96,7 +96,7 @@ export default function UserForm({ itemParam, onClose, reload }: UserFormProps) 
 
                         {!isEditing && (
                             <div className="flex-1">
-                                <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                                <p className="text-sm font-semibold text-ink mb-1">
                                     Contraseña temporal
                                 </p>
                                 <div className="flex gap-2 items-center">
@@ -104,15 +104,15 @@ export default function UserForm({ itemParam, onClose, reload }: UserFormProps) 
                                         type="text"
                                         readOnly
                                         value={password}
-                                        className="flex-1 border border-slate-300 dark:border-slate-600 rounded px-3 py-2 bg-slate-100 dark:bg-slate-800 text-sm dark:text-slate-200"
+                                        className="flex-1 rounded px-3 py-2 bg-surface-muted border border-border text-sm "
                                     />
                                     <button
                                         type="button"
                                         onClick={resetPassword}
-                                        className="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                                        className="p-2 rounded-md bg-surface-muted hover:bg-surface cursor-pointer"
                                         title="Regenerar contraseña"
                                     >
-                                        <RefreshCw size={18} className="text-slate-500" />
+                                        <RefreshCw size={18} className="text-ink-muted" />
                                     </button>
                                 </div>
                             </div>
@@ -123,14 +123,14 @@ export default function UserForm({ itemParam, onClose, reload }: UserFormProps) 
 
                     <div className="flex gap-3">
                         <div className="flex-1 flex flex-col gap-3">
-                            <div className="flex gap-3 text-black text-lg font-semibold items-center">
+                            <div className="flex gap-3 text-ink text-lg font-semibold items-center">
                                 <MonitorSmartphone className="text-primary" size={28} />
                                 Plataformas habilitadas
                             </div>
                             <div className="flex items-center p-2 space-x-2 rounded-lg border-2 border-slate-200">
                                 <Monitor className="bg-slate-200 p-2 rounded-lg" size={40} />
                                 <div>
-                                    <p className="text-md text-black font-medium">Aplicación Web</p>
+                                    <p className="text-md text-ink font-medium">Aplicación Web</p>
                                     <p className="text-xs">Acceso desde navegador</p>
                                 </div>
                                 <Switch
@@ -142,7 +142,7 @@ export default function UserForm({ itemParam, onClose, reload }: UserFormProps) 
 
                                 <Smartphone className="bg-slate-200 p-2 rounded-lg" size={40} />
                                 <div>
-                                    <p className="text-md text-black font-medium">Aplicación Mobile</p>
+                                    <p className="text-md text-ink font-medium">Aplicación Mobile</p>
                                     <p className="text-xs">Acceso desde dispositivos móviles</p>
                                 </div>
                                 <Switch
@@ -152,7 +152,7 @@ export default function UserForm({ itemParam, onClose, reload }: UserFormProps) 
                             </div>
                         </div>
                         <div className="flex-1 flex flex-col gap-3">
-                            <div className="flex gap-3 text-black text-lg font-semibold items-center">
+                            <div className="flex gap-3 text-ink text-lg font-semibold items-center">
                                 <ShieldCheck className="text-primary" size={28} />
                                 Roles
                             </div>
@@ -176,7 +176,7 @@ export default function UserForm({ itemParam, onClose, reload }: UserFormProps) 
                     </div>
 
                     <div>
-                        <div className="flex mb-3 gap-3 text-black text-lg font-semibold items-center">
+                        <div className="flex mb-3 gap-3 text-ink text-lg font-semibold items-center">
                             <LockKeyholeOpen className="text-primary" size={28} />
                             Estado del usuario
                         </div>
@@ -215,18 +215,18 @@ interface AvatarInfoCardProps {
 }
 export function AvatarInfoCard({ avatar, staff }: AvatarInfoCardProps) {
     return (
-        <div className="min-w-0 text-left bg-slate-50 p-4 rounded-lg border-t-4 border-primary cursor-pointer">
+        <div className="min-w-0 text-left bg-surface-muted p-4 rounded-lg border-t-4 border-primary dark:border-primary-dark cursor-pointer">
             <span className="flex min-w-0 items-center gap-3">
                 {avatar ? (
                     <img src={avatar} alt="" className="size-15 shrink-0 rounded-full object-cover" />
                 ) : (
-                    <span aria-hidden="true" className="flex size-15 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xl font-semibold text-black dark:bg-slate-800 dark:text-slate-300">
+                    <span aria-hidden="true" className="flex size-15 shrink-0 items-center justify-center rounded-full bg-surface text-xl font-semibold text-ink">
                         {staff.firstName.charAt(0)}{staff.lastName!.charAt(0)}
                     </span>
                 )}
                 <span className="min-w-0">
-                    <span className="block truncate text-xl text-black font-medium leading-none">{staff.firstName} {staff.lastName}</span>
-                    <span className="mt-1 block truncate text-md text-slate-500 leading-none">
+                    <span className="block truncate text-xl text-ink font-medium leading-none">{staff.firstName} {staff.lastName}</span>
+                    <span className="mt-1 block truncate text-md text-ink-muted leading-none">
                         {staff.dni}
                     </span>
                 </span>

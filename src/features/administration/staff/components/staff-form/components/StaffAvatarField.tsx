@@ -33,7 +33,7 @@ export const StaffAvatarField = ({
                         className="h-60 w-full rounded-lg object-cover"
                     />
                 ) : (
-                    <div className="flex flex-col items-center bg-slate-50 border-2 border-dashed border-secondary/60 p-5 py-22">
+                    <div className="flex flex-col items-center bg-surface-muted rounded-lg border-2 border-dashed border-primary dark:border-primary-dark p-5 py-22">
                         <div className="h-10 w-10 bg-primary"
                             style={{
                             maskImage: "url('/src/assets/icons/upload.png')",
@@ -45,8 +45,8 @@ export const StaffAvatarField = ({
                             WebkitMaskPosition: "center",
                             WebkitMaskSize: "contain",
                         }} />
-                        <span className="text-sm font-semibold text-black dark:text-white">{labels.drop_your_image_here}</span>
-                        <span className="text-xs">{labels.image_information}</span>
+                        <span className="text-sm font-semibold text-ink ">{labels.drop_your_image_here}</span>
+                        <span className="text-xs text-ink-muted">{labels.image_information}</span>
                     </div>
                 )}
             </button>

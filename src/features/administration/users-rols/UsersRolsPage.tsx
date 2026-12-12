@@ -43,14 +43,14 @@ export default function UsersRolsPage() {
                             value={dashboard.value}
                             description={dashboard.description}
                             additionalInfo={dashboard.additionalInfo}
-                            icon={<Users className="text-secondary" size={20} />} />
+                            icon={<Users className="text-secondary dark:text-secondary-foreground" size={20} />} />
                     )
                     )}
                 </div>
             }
         >
             <div className="flex px-4 py-2">
-                <div className="flex gap-2 w-fit h-fit p-1  rounded-lg bg-slate-200">
+                <div className="flex gap-2 w-fit h-fit p-1  rounded-lg bg-surface-muted">
                     <ButtonTab
                         label="Usuarios"
                         count={2}
@@ -100,10 +100,10 @@ function ButtonTab({ label, count, active, onClick }: ButtonTabProps) {
     return (
         <button onClick={onClick}
             className={`flex gap-3 py-1 px-2 items-center rounded-lg 
-            ${active ? "bg-white" : "hover:bg-slate-50"} text-sm text-secondary font-medium cursor-pointer`}>
+            ${active ? "bg-surface" : "hover:bg-surface/50"} text-sm text-secondary dark:text-ink font-medium cursor-pointer`}>
             {label}
             <span className={`w-4 h-4 leading-none flex items-center justify-center 
-                ${active ? "bg-secondary text-white" : "bg-slate-200"}  text-[13px]  rounded-full`}>
+                ${active ? "bg-secondary text-secondary-foreground" : "bg-surface-muted"}  text-[13px]  rounded-full`}>
                 {count}
             </span>
         </button>

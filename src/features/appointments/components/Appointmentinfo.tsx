@@ -155,25 +155,25 @@ export default function AppointmentInfo({ itemParam, setIsOpen, refetch, onOpenE
 
             <div className="flex py-2 text-sm justify-between border-b border-border mt-3">
                 <p>Tipo de cita</p>
-                <p className="text-sm text-black font-semibold"><BadgeApp label={itemParam?.typeName ?? ""} /></p>
+                <p className="text-sm text-ink font-semibold"><BadgeApp label={itemParam?.typeName ?? ""} /></p>
             </div>
             <div className="flex py-2 text-sm justify-between border-b border-border">
                 <p>Médico</p>
-                <p className="text-sm text-black font-semibold">{itemParam?.doctorName}</p>
+                <p className="text-sm text-ink font-semibold">{itemParam?.doctorName}</p>
             </div>
             <div className="flex py-2 text-sm justify-between border-b border-border">
                 <p>Recurso</p>
-                <p className="text-sm text-black font-semibold">{itemParam?.resourceName}</p>
+                <p className="text-sm text-ink font-semibold">{itemParam?.resourceName}</p>
             </div>
             <div className="flex py-2 text-sm justify-between border-b border-border">
                 <p>Cuándo</p>
-                <p className="text-sm text-black font-semibold">
+                <p className="text-sm text-ink font-semibold">
                     {itemParam?.date ? `${formatDateToDayShortMonth(itemParam.date)} - ${itemParam.startTime ?? ""}` : "—"}
                 </p>
             </div>
             <div className="flex py-2 text-sm justify-between border-b border-border">
                 <p>Duración</p>
-                <p className="text-sm text-black font-semibold">{duration !== null ? `${duration} min` : "—"}</p>
+                <p className="text-sm text-ink font-semibold">{duration !== null ? `${duration} min` : "—"}</p>
             </div>
 
             <div className="flex flex-col gap-4 mt-4">
@@ -218,7 +218,7 @@ export default function AppointmentInfo({ itemParam, setIsOpen, refetch, onOpenE
             </div>
 
             {terminal ? (
-                <p className="mt-4 text-sm text-slate-500">Cita finalizada: solo lectura.</p>
+                <p className="mt-4 text-sm text-ink-muted">Cita finalizada: solo lectura.</p>
             ) : (
                 <div className="mt-4 flex flex-col gap-3">
                     {cancelMode ? (

@@ -12,8 +12,8 @@ export default function ColorField({
 }: ColorFieldProps) {
     const validHex = /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(value);
     return (
-        <div className="flex flex-col gap-1 rounded-xl p-3 dark:border-slate-700">
-            <label className="block text-xs font-medium text-slate-500 dark:text-slate-400">{label}</label>
+        <div className="flex flex-col gap-1 rounded-xl p-3 ">
+            <label className="block text-xs font-medium text-ink-muted">{label}</label>
             <div className="flex gap-3">
                 <input
                     type="color"
@@ -30,7 +30,7 @@ export default function ColorField({
                         maxLength={7}
                         disabled={disabled}
                         onChange={(event) => onChange(event.target.value)}
-                        className="w-full rounded-md border border-slate-200 bg-transparent px-2 py-1.5 text-sm uppercase outline-none focus:border-primary dark:border-slate-700"
+                        className="w-full rounded-md border-border bg-transparent px-2 py-1.5 text-sm uppercase outline-none focus:border-primary "
                     />
                 </div>
             </div>

@@ -21,7 +21,7 @@ const variantStyles: Record<BadgeVariant, { container: string; dot: string }> = 
         dot: "bg-amber-600 dark:bg-amber-400",
     },
     neutral: {
-        container: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+        container: "bg-slate-100 text-ink bg-surface-muted",
         dot: "bg-slate-500 dark:bg-slate-400",
     },
 };

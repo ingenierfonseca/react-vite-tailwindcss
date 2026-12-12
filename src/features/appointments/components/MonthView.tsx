@@ -31,26 +31,26 @@ export default function MonthView({ cursor, appointments, onDateClick, onAppoint
         <div className="p-4">
             <div className="grid grid-cols-7 mb-2">
                 {["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"].map((d) => (
-                    <div key={d} className="text-center text-xs font-semibold text-slate-400 py-1">{d}</div>
+                    <div key={d} className="text-center text-xs font-semibold text-ink-muted py-1">{d}</div>
                 ))}
             </div>
-            <div className="grid grid-cols-7 gap-px bg-slate-200 dark:bg-slate-700 rounded-lg overflow-hidden">
+            <div className="grid grid-cols-7 gap-px bg-surface-muted rounded-lg overflow-hidden">
                 {cells.map((day, i) => {
-                    if (day === null) return <div key={`e-${i}`} className="bg-slate-50 dark:bg-slate-800/50 min-h-20" />
+                    if (day === null) return <div key={`e-${i}`} className="bg-surface-muted min-h-20" />
                     const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
                     const dayAppts = appointmentsByDate.get(dateStr) ?? []
                     return (
                         <button
                             key={dateStr}
                             onClick={() => onDateClick(new Date(year, month, day))}
-                            className="bg-white dark:bg-slate-800 min-h-20 p-1.5 text-left hover:bg-slate-50 dark:hover:bg-slate-700/50 transition"
+                            className="bg-surface min-h-25 p-1.5 text-left hover:bg-surface-muted transition"
                         >
-                            <span className="font-semibold text-xs text-slate-600 dark:text-slate-300">{day}</span>
+                            <span className="font-semibold text-xs text-ink-muted">{day}</span>
                             <div className="mt-1 space-y-0.5">
                                 {dayAppts.length > 0 && (
-                                    <span className="text-lg text-black font-medium">
+                                    <span className="text-lg text-ink font-medium">
                                         {dayAppts.length}
-                                        <span className="ml-2 text-[10px] text-slate-400">Visitas</span>
+                                        <span className="ml-2 text-[10px] text-ink-muted">Visitas</span>
                                         {(() => {
                                             const cancelledCount = dayAppts.filter((appt) => appt.statusId === AppointmentStatus.CANCELLED || appt.statusId === AppointmentStatus.NO_SHOW).length;
 
@@ -70,7 +70,7 @@ export default function MonthView({ cursor, appointments, onDateClick, onAppoint
                                         />
                                     ))}
                                     {dayAppts.length > 3 && (
-                                        <span className="text-[11px] text-slate-400">+{dayAppts.length - 3}</span>
+                                        <span className="text-[11px] text-ink-muted">+{dayAppts.length - 3}</span>
                                     )}
                                 </div>
                             </div>
@@ -102,7 +102,7 @@ export function MonthViewMD({ cursor, appointments, onDateClick }: MonthViewProp
         <div className="p-4 bg-surface rounded-lg">
             <div className="flex items-center mb-2">
                 <div>
-                    <p className="font-bold text-sm text-black">{capitalize(formatMonthFromDate(cursor))} {year}</p>
+                    <p className="font-bold text-sm text-ink">{capitalize(formatMonthFromDate(cursor))} {year}</p>
                     <p className="text-xs">Densidad de reservas</p>
                 </div>
                 <div className="flex ml-auto">
@@ -112,7 +112,7 @@ export function MonthViewMD({ cursor, appointments, onDateClick }: MonthViewProp
             </div>
             <div className="grid grid-cols-7 mb-2">
                 {["D", "L", "M", "M", "J", "V", "S"].map((d) => (
-                    <div key={d} className="text-center text-xs font-semibold text-slate-400 py-1">{d}</div>
+                    <div key={d} className="text-center text-xs font-semibold text-ink-muted py-1">{d}</div>
                 ))}
             </div>
             <div className="grid grid-cols-7 rounded-lg overflow-hidden">
@@ -124,7 +124,7 @@ export function MonthViewMD({ cursor, appointments, onDateClick }: MonthViewProp
                         <button
                             key={dateStr}
                             onClick={() => onDateClick(new Date(year, month, day))}
-                            className={`${cursor.getDate() == day ? 'bg-primary text-primary-foreground' : 'bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700/50'} min-h-10 p-1.5 text-center rounded-lg transition text-xs cursor-pointer`}
+                            className={`${cursor.getDate() == day ? 'bg-primary text-primary-foreground' : 'bg-surface hover:bg-surface-muted dark:hover:bg-slate-700/50'} min-h-10 p-1.5 text-center rounded-lg transition text-xs cursor-pointer`}
                         >
                             <span className="font-semibold">{day}</span>
                             <div className={`h-1 ${dayAppts.length > 0 ? cursor.getDate() == day ? 'bg-primary-foreground' : 'bg-primary' : ''}`}/>

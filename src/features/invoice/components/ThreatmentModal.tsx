@@ -41,11 +41,11 @@ export default function ThreatmentModal({
                 }
             }}>
             <div className="space-y-4">
-                <p className="text-slate-500 dark:text-slate-400 text-sm">
+                <p className="text-ink-muted text-sm">
                     Completa los datos del tratamiento
                 </p>
                 {invoiceItem &&
-                    <fieldset className="grid p-2 gap-2 border border-slate-200 dark:border-slate-700">
+                    <fieldset className="grid p-2 gap-2 border-border">
                         <PaginatedAutocomplete
                             label="Tratamiento"
                             value={search}
@@ -70,7 +70,7 @@ export default function ThreatmentModal({
                         <NumberInputApp title="Cantidad" value={invoiceItem.quantity} className="md:flex-1 px-2 text-sm" min={1} onChange={(val) => onChangeItem("quantity", val)} shrink={true} />
                         <TextField title="Precio" value={invoiceItem.unitPrice.toFixed(2)} className="md:flex-1 px-2 text-sm" onChange={(val) => onChangeItem("unitPrice", val)} disabled={true} />
                         <NumberInputApp title="Descuento" value={invoiceItem.discount} className="md:flex-1 px-2 text-sm" min={1} onChange={(val) => onChangeItem("discount", val)} shrink={true} />
-                        <span className={`flex-1 px-2 text-sm md:text-lg dark:text-slate-200`}>Total:{currency?.symbol}{calculateLineTotal(invoiceItem)}</span>
+                        <span className={`flex-1 px-2 text-sm md:text-lg `}>Total:{currency?.symbol}{calculateLineTotal(invoiceItem)}</span>
                     </fieldset>
                 }
             </div>

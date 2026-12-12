@@ -3,14 +3,12 @@ import type { Client } from "../domain/client";
 import { useCreateClient } from "./hooks/useCreateClient";
 import PageComponent from "@/shared/components/commons/PageComponent";
 import DashboardCard from "@/shared/components/dashboard/DashboardCard";
-import { Edit, User } from "lucide-react";
 import { useClients } from "./hooks/useClients";
 import ClientCreate from "./components/create-client/ClientCreate";
 import { calculateAgeFromString } from "@/shared/utils/date.util";
 import ClientProfile from "./components/ClientProfile";
 import type { ClientQueries } from "./types";
 import type { ClientModule } from "../application/create-client-module";
-import SearchApp from "@/shared/components/commons/SearchApp";
 import { AvatarInfoMd } from "@/shared/components/commons/AvatarInfo";
 import { EditIconButtonApp } from "@/shared/components/commons/ButtonSaveApp";
 
@@ -85,7 +83,7 @@ export function ClientsPage({
                     iconColor: "text-primary",
                     textColor: "text-blue-500",
                     color: "from-blue-400 to-blue-600",
-                    icon: User
+                    icon: 'User'
                   }} />
               </div>
             )
@@ -93,20 +91,20 @@ export function ClientsPage({
       }
       >
 
-      <section aria-busy={state.loading} className="overflow-hidden mt-4 rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-        {state.loading && <div className="px-4 py-3 text-sm text-slate-500">{labels.loading}</div>}
+      <section aria-busy={state.loading} className="overflow-hidden mt-4 rounded-xl bg-surface  ">
+        {state.loading && <div className="px-4 py-3 text-sm text-ink-muted">{labels.loading}</div>}
         {state.loadError && <div role="alert" className="p-4 text-sm text-red-600">{state.loadError}</div>}
         {!state.loading && !state.loadError && !state.result?.data.length && (
-          <p className="p-5 text-sm text-slate-500">{labels.empty}</p>
+          <p className="p-5 text-sm text-ink-muted">{labels.empty}</p>
         )}
         {!!state.result?.data.length && (
           <>
-            <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-4 border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-950 md:grid">
+            <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-4 border-b border-border bg-surface/50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-muted md:grid">
               <span>{labels.profile}</span><span>{labels.emailColumn}</span><span>{labels.phoneColumn}</span><span />
             </div>
-            <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+            <ul className="divide-y divide-border">
               {state.result.data.map((client) => (
-                <li key={client.id} className="grid gap-3 px-4 py-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-4 hover:bg-slate-100">
+                <li key={client.id} className="grid gap-3 px-4 py-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-4 hover:bg-surface/50">
                   <AvatarInfoMd
                     title={`${labels.id_short}: ${client.dni} · ${calculateAgeFromString(client.birthDate)} ${Number(calculateAgeFromString(client.birthDate)) === 1 ? labels.age_one : labels.age_other}`}
                     firstName={client.firstName}
@@ -117,8 +115,8 @@ export function ClientsPage({
                       actions.showPanel({ type: "profile", client })
                     }}
                   />
-                  <span className="truncate text-sm text-slate-500">{client.email || "—"}</span>
-                  <span className="text-sm text-slate-500">{client.phone || "—"}</span>
+                  <span className="truncate text-sm text-ink-muted">{client.email || "—"}</span>
+                  <span className="text-sm text-ink-muted">{client.phone || "—"}</span>
                   <span className="flex justify-end">
                     {permissions.canEdit && (
                       <EditIconButtonApp onClick={() => actions.openEdit(client)} />
@@ -130,11 +128,11 @@ export function ClientsPage({
           </>
         )}
         {pagination.totalPages > 1 && (
-          <footer className="flex items-center justify-between border-t border-slate-200 px-4 py-3 dark:border-slate-800">
+          <footer className="flex items-center justify-between border-tborder-borderpx-4 py-3 ">
             <button type="button" disabled={state.page <= 1 || state.loading} onClick={() => { actions.setLoading(true); actions.setPage((value) => value - 1); }} className="rounded-md border px-3 py-1.5 text-sm disabled:opacity-40">
               {labels.previous}
             </button>
-            <span className="text-sm text-slate-500">{state.page} / {pagination.totalPages}</span>
+            <span className="text-sm text-ink-muted">{state.page} / {pagination.totalPages}</span>
             <button type="button" disabled={state.page >= pagination.totalPages || state.loading} onClick={() => { actions.setLoading(true); actions.setPage((value) => value + 1); }} className="rounded-md border px-3 py-1.5 text-sm disabled:opacity-40">
               {labels.next}
             </button>
@@ -145,9 +143,8 @@ export function ClientsPage({
       {state.panel && (
         <div className="pointer-events-none fixed inset-0 z-50" role="presentation">
           <div
-            className={`pointer-events-auto fixed right-0 top-0 z-10 h-full w-full overflow-y-auto bg-white shadow-2xl transition-transform duration-500 ease-in-out dark:bg-slate-900 
-              ${state.panelWidthClassName ?? "md:max-w-2xl"} 
-              ${state.panelClassName ?? ""} 
+            className={`pointer-events-auto fixed right-0 top-0 z-10 h-full w-full overflow-y-auto bg-surface shadow-2xl transition-transform duration-500 ease-in-out  
+              ${state.panelWidthClassName ?? "md:max-w-2xl"}
               ${state.panelVisible ? "translate-x-0" : "translate-x-full"}`}
               role="dialog"
               aria-modal="true"

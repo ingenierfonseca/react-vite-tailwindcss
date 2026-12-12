@@ -213,6 +213,7 @@ export default function AppointmentList() {
         <PageComponentBasic
             title="Agenda de Citas"
             description="Gestiona las citas de tus pacientes"
+            background="surface"
             renderHeader={
                 <div className="ml-auto">
                     <ButtonApp
@@ -232,7 +233,7 @@ export default function AppointmentList() {
             <div className="flex flex-col bg-canvas">
                 <div className="flex gap-4 items-start">
                     <aside className="w-72 shrink-0 flex flex-col gap-3">
-                        <AgendaMiniCalendar selectedDate={cursor} onSelectDate={handleSelectDate} />
+                        <AgendaMiniCalendar selectedDate={cursor} appointments={visibleAppointments} onSelectDate={handleSelectDate} />
                         <AgendaFilters
                             doctors={doctorOptions.map((doctor) => ({ ...doctor, count: doctorCounts.get(doctor.id) ?? 0 }))}
                             isDoctorVisible={isDoctorVisible}
@@ -247,16 +248,16 @@ export default function AppointmentList() {
                         />
                     </aside>
 
-                    <div className="flex-1 min-w-0 bg-surface dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
-                        <div className="flex flex-wrap items-center gap-3 p-4 border-b border-slate-200 dark:border-slate-700">
-                            <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-0.5">
+                    <div className="flex-1 min-w-0 bg-surface rounded-2xl shadow-sm border border-border">
+                        <div className="flex flex-wrap items-center gap-3 p-4 border-b border-border">
+                            <div className="flex bg-surface-muted rounded-lg p-0.5">
                                 {(["day", "week", "month"] as ViewMode[]).map((m) => (
                                     <button
                                         key={m}
                                         onClick={() => setView(m)}
                                         className={`px-4 py-2 text-xs font-semibold rounded-xl transition ${view === m
-                                            ? "bg-primary text-white dark:bg-slate-600 shadow-sm"
-                                            : "text-slate-800 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                                            ? "bg-primary text-primary-foreground dark:bg-primary-dark shadow-sm"
+                                            : "text-ink-muted hover:text-ink"
                                             }`}
                                     >
                                         {m === "day" ? "Día" : m === "week" ? "Semana" : "Mes"}
@@ -265,14 +266,14 @@ export default function AppointmentList() {
                             </div>
 
                             {view !== "month" && (
-                                <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-0.5">
+                                <div className="flex bg-surface-muted rounded-lg p-0.5">
                                     {(["doctor", "resource"] as GroupBy[]).map((option) => (
                                         <button
                                             key={option}
                                             onClick={() => setGroupBy(option)}
                                             className={`px-3 py-2 text-xs font-semibold rounded-xl transition ${groupBy === option
-                                                ? "bg-secondary text-secondary-foreground shadow-sm"
-                                                : "text-slate-600 dark:text-slate-300"
+                                                ? "bg-secondary text-secondary-foreground dark:bg-primary-dark shadow-sm"
+                                                : "text-ink-muted"
                                                 }`}
                                         >
                                             {option === "doctor" ? "Por doctor" : "Por recurso"}
@@ -282,13 +283,13 @@ export default function AppointmentList() {
                             )}
 
                             <div className="flex items-center gap-2 ml-auto">
-                                <button onClick={() => navigate(-1)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition">
+                                <button onClick={() => navigate(-1)} className="p-1.5 rounded-lg hover:bg-surface text-ink-muted transition">
                                     <ChevronLeft size={18} />
                                 </button>
-                                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 min-w-45 text-center">
+                                <span className="text-sm font-semibold text-ink  min-w-45 text-center">
                                     {formatCursorLabel(view, cursor)}
                                 </span>
-                                <button onClick={() => navigate(1)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition">
+                                <button onClick={() => navigate(1)} className="p-1.5 rounded-lg hover:bg-surface text-ink-muted transition">
                                     <ChevronRight size={18} />
                                 </button>
                             </div>
@@ -322,7 +323,7 @@ export default function AppointmentList() {
             </div>
 
             <div
-                className={`fixed top-0 right-0 h-full md:w-120 bg-white dark:bg-slate-800 shadow-2xl z-50 
+                className={`fixed top-0 right-0 h-full md:w-120 bg-surface shadow-2xl z-50 
                                 transform transition-transform duration-500 ease-in-out 
                                 ${openTransition ? 'translate-x-0' : 'translate-x-full'
                     }`}

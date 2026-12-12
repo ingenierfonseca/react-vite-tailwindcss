@@ -9,16 +9,16 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-const inputDefault = "w-full px-3 py-2 appearance-none border border-slate-300 bg-white/80"
+const inputDefault = "w-full px-3 py-2 appearance-none border-border bg-white/80"
 export const theme = {
   // Estilos para Botones
   button: {
-    base: "text-white px-4 py-2 bg-grey-300 border border-slate-300 text-black cursor-pointer",
+    base: "text-white px-4 py-2 bg-grey-300 border-border text-black cursor-pointer",
     variant: {
       primary: "bg-blue-800 text-white",
-      secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700",
-      outline: "border border-slate-200 dark:border-slate-700 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300",
-      ghost: "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800",
+      secondary: "bg-slate-100 text-ink hover:bg-slate-200 dark:bg-slate-800  dark:hover:bg-slate-700",
+      outline: "border-border bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800 text-ink-muted dark:text-slate-300",
+      ghost: "text-ink-muted dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800",
       danger: "bg-red-500 text-white hover:bg-red-600 shadow-lg shadow-red-500/20",
     }
   },
@@ -27,9 +27,9 @@ export const theme = {
 
   // Estilos para Dropdowns / Menús flotantes (Glassmorphism)
   dropdown: {
-    content: `${inputDefault}`,// dark:border-slate-700/50 bg-white/80 dark:bg-slate-900/80
+    content: `${inputDefault}`,// /50 bg-white/80 /80
     item: "flex cursor-pointer select-none items-center px-3 py-2 text-sm text-black outline-none hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors",
-    label: "px-3 py-2 text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500",
+    label: "px-3 py-2 text-xs font-black uppercase tracking-widest text-slate-400 dark:text-ink-muted",
     separator: "my-1 h-px bg-slate-200/50 dark:bg-slate-700/50"
   },
   calendar: {

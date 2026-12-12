@@ -27,7 +27,7 @@ export default function RegionCurrency({ draft, canEdit, visible, catalogs, upda
 
     if (!catalogs) {
         return (
-            <div hidden={!visible} className="flex-1 p-3 text-sm text-slate-500">
+            <div hidden={!visible} className="flex-1 p-3 text-sm text-ink-muted">
                 Cargando catálogos...
             </div>
         );
@@ -69,12 +69,12 @@ export default function RegionCurrency({ draft, canEdit, visible, catalogs, upda
     };
 
     return (
-        <div hidden={!visible} className="flex-1 flex flex-col p-3 gap-4 bg-white rounded-lg">
-            <div className="flex flex-col gap-1 pb-4 border-b border-slate-200">
-                <div className="px-2 border-l-4 border-accent text-sm font-bold flex items-center gap-2">
+        <div hidden={!visible} className="flex-1 flex flex-col p-3 gap-4 bg-surface rounded-lg border border-border">
+            <div className="flex flex-col gap-1 pb-4 border-b border-border">
+                <div className="px-2 border-l-4 border-accent text-sm text-ink font-bold flex items-center gap-2">
                     <Globe className="size-4" /> Región y moneda
                 </div>
-                <p className="text-xs">
+                <p className="text-xs text-ink-muted">
                     Formatos y valores por defecto que usará la aplicación en fechas, horas, montos y calendario.
                 </p>
             </div>
@@ -104,7 +104,7 @@ export default function RegionCurrency({ draft, canEdit, visible, catalogs, upda
             </section>
 
             <section>
-                <p className="text-black text-sm font-bold mb-3">Año financiero</p>
+                <p className="text-ink text-sm font-bold mb-3">Año financiero</p>
                 <div className="grid gap-4 sm:grid-cols-2">
                     <DropDownApp
                         title="Mes de inicio"
@@ -133,7 +133,7 @@ export default function RegionCurrency({ draft, canEdit, visible, catalogs, upda
             </section>
 
             <section>
-                <p className="text-black text-sm font-bold mb-3">Jornada laboral</p>
+                <p className="text-ink text-sm font-bold mb-3">Jornada laboral</p>
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Días laborables">
                     {catalogs.weekDays.map((day) => {
                         const selected = region.workingDayIds.includes(day.id);
@@ -144,7 +144,7 @@ export default function RegionCurrency({ draft, canEdit, visible, catalogs, upda
                                 disabled={!canEdit}
                                 aria-pressed={selected}
                                 onClick={() => toggleWorkingDay(day.id)}
-                                className={`rounded-lg border px-3 h-8 text-xs font-bold disabled:opacity-50 ${selected ? "border-primary bg-primary/10 text-primary" : "border-slate-300 bg-white dark:border-slate-700"}`}
+                                className={`rounded-lg border px-3 h-8 text-xs font-bold disabled:opacity-50 ${selected ? "border-primary bg-primary/10 text-primary dark:bg-primary dark:text-primary-foreground" : "border-border bg-surface"}`}
                             >
                                 {day.name}
                             </button>

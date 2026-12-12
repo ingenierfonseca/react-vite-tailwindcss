@@ -6,7 +6,7 @@ import type { SessionPlanFormValues } from "../../schemas/session-plan.schema";
 import type { SavedSessionPlan } from "../../types/saveSessionPlanResult";
 import ContractPrintButton from "../../contract/ContractPrintButton";
 
-const SECONDARY_BUTTON = "flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800";
+const SECONDARY_BUTTON = "flex items-center gap-2 rounded-lg border-borderpx-4 py-2 text-sm font-medium text-ink hover:bg-surface-muted";
 const PRIMARY_BUTTON = "flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 disabled:opacity-50";
 
 interface SavedPlanStepProps {
@@ -25,12 +25,12 @@ export default function SavedPlanStep({ saved, onClose }: SavedPlanStepProps) {
                 <div className="rounded-full bg-green-400/10 p-4 text-green-600">
                     <CircleCheck className="size-12" />
                 </div>
-                <p className="text-2xl font-medium dark:text-slate-200">Plan guardado correctamente</p>
-                <p className="text-lg dark:text-slate-400">
+                <p className="text-2xl font-medium ">Plan guardado correctamente</p>
+                <p className="text-lg text-ink-muted">
                     El plan de tratamiento {planName ? `"${planName}" ` : ""}se registró para el paciente.
                 </p>
                 {saved && (
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <p className="text-sm text-ink-muted">
                         Plan Nº {saved.planId} · Consulta Nº {saved.sessionId}
                     </p>
                 )}

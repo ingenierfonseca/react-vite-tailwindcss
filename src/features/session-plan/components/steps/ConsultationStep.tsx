@@ -18,7 +18,7 @@ export default function ConsultationStep() {
     return (
         <div className="w-full min-w-full shrink-0 basis-full p-1">
             <Card className="w-full p-4">
-                <p className="text-2xl dark:text-slate-200 mb-4">Información de la consulta</p>
+                <p className="text-2xl  mb-4">Información de la consulta</p>
 
                 <div className="flex flex-col md:flex-row gap-3 mb-4">
                     <Controller
@@ -46,8 +46,8 @@ export default function ConsultationStep() {
                             <PaginatedAutocomplete
                                 label="Especialidad"
                                 value={session ? session.consultationSpecialtyId : 0}
-                                onChange={(value) => {
-                                    field.onChange(value);
+                                onChange={(value) => {console.log("value", value)
+                                    field.onChange(value??0);
                                     setValue("session.doctorId", 0);
                                 }}
                                 fetchData={ServiceService.get}
@@ -66,7 +66,7 @@ export default function ConsultationStep() {
                                 key={`doctor-${session.consultationSpecialtyId}`}
                                 label="Doctor(a)"
                                 value={session ? session.doctorId : 0}
-                                onChange={(value) => field.onChange(value)}
+                                onChange={(value) => field.onChange(value??0)}
                                 fetchData={async (params) => {
                                     return DoctorService.get({ ...params, specialtyId: session.consultationSpecialtyId || undefined });
                                 }}
@@ -82,7 +82,7 @@ export default function ConsultationStep() {
                             <PaginatedAutocomplete
                                 label="Tipo de consulta"
                                 value={session ? session.consultationTypeId : 0}
-                                onChange={(value) =>field.onChange(value)}
+                                onChange={(value) =>field.onChange(value??0)}
                                 fetchData={ConsultationTypeService.get}
                                 getValue={(item) => item.id}
                                 getLabel={(item) => item.name}

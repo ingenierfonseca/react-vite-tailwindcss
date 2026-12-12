@@ -39,20 +39,20 @@ export default function ClientLocationInformation(props: ClientLocationInformati
         <dl className="grid gap-3 sm:grid-cols-3">
           {client.departmentName && (
             <div>
-              <dt className="text-xs font-medium text-slate-500">{labels.department}</dt>
-              <dd className="text-sm text-slate-900 dark:text-slate-100">{client.departmentName}</dd>
+              <dt className="text-xs font-medium text-ink-muted">{labels.department}</dt>
+              <dd className="text-sm text-ink ">{client.departmentName}</dd>
             </div>
           )}
           {client.cityName && (
             <div>
-              <dt className="text-xs font-medium text-slate-500">{labels.city}</dt>
-              <dd className="text-sm text-slate-900 dark:text-slate-100">{client.cityName}</dd>
+              <dt className="text-xs font-medium text-ink-muted">{labels.city}</dt>
+              <dd className="text-sm text-ink ">{client.cityName}</dd>
             </div>
           )}
           {client.address && (
             <div>
-              <dt className="text-xs font-medium text-slate-500">{labels.address}</dt>
-              <dd className="text-sm text-slate-900 dark:text-slate-100">{client.address}</dd>
+              <dt className="text-xs font-medium text-ink-muted">{labels.address}</dt>
+              <dd className="text-sm text-ink ">{client.address}</dd>
             </div>
           )}
         </dl>
@@ -60,10 +60,10 @@ export default function ClientLocationInformation(props: ClientLocationInformati
 
       {mode === "readOnly" && !hasCoordinates ? (
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <h3 className="text-sm font-semibold text-ink ">
             {labels.location_title}
           </h3>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-ink-muted">
             {hasLocationDetails ? labels.no_coordinates_available : labels.no_location_registered}
           </p>
         </div>

@@ -54,7 +54,7 @@ export default function SelectFile({onFileSelect, onReset}: SelectFileProps) {
                 relative flex flex-col items-center mt-2 p-8 rounded-xl border-2 border-dashed transition-all duration-200
                 ${isDragging
                     ? "border-blue-500 bg-blue-50 dark:bg-slate-800 scale-[1.02]"
-                    : "border-slate-300 dark:border-slate-700 dark:bg-slate-900 hover:border-slate-400"}
+                    : "border-border   hover:border-slate-400"}
                 ${fileName ? "border-green-500/50 bg-green-50/10" : ""}
                 cursor-pointer
             `}
@@ -69,11 +69,11 @@ export default function SelectFile({onFileSelect, onReset}: SelectFileProps) {
 
             {!fileName ? (
                 <>
-                    <Upload className={`${isDragging ? "text-blue-500" : "text-slate-400"} transition-colors`} size={48} />
-                    <p className="mt-4 font-bold text-slate-700 dark:text-slate-200 text-center">
+                    <Upload className={`${isDragging ? "text-blue-500" : "text-ink-muted"} transition-colors`} size={48} />
+                    <p className="mt-4 font-bold text-ink  text-center">
                         Arrastra tu archivo aquí
                     </p>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <p className="text-sm text-ink-muted">
                         o haz click para seleccionar
                     </p>
                 </>
@@ -93,11 +93,11 @@ export default function SelectFile({onFileSelect, onReset}: SelectFileProps) {
                             <X size={18} />
                         </button>
                     </div>
-                    <p className="text-xs text-slate-500 mt-2">Archivo listo para procesar</p>
+                    <p className="text-xs text-ink-muted mt-2">Archivo listo para procesar</p>
                 </div>
             )}
 
-            <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Formatos: .xlsx, .csv
             </p>
         </div>

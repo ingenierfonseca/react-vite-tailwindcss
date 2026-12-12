@@ -36,7 +36,7 @@ export default function ProgressComponent({ size, sizeText, value, label }: { si
             sx={{
                 fontSize: sizeText
             }}
-            className="text-black! font-bold! dark:text-slate-200!"
+            className="text-ink! font-bold! !"
             variant="caption" component="div" color="text.secondary">
           {`${Math.round(value)}%`}
         </Typography>
@@ -44,7 +44,7 @@ export default function ProgressComponent({ size, sizeText, value, label }: { si
             sx={{
                 fontSize: 12
             }}
-            className="text-black! font-bold! dark:text-slate-200!"
+            className="text-ink! font-bold! !"
             variant="caption" component="div" color="text.secondary">
           {label}
         </Typography>

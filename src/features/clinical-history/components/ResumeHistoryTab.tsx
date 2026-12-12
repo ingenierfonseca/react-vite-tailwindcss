@@ -77,7 +77,7 @@ export default function ResumeHistoryTab({ treatment, customerId, reloadNexAppoi
     if (!treatment) {
         return (
             <div className="flex flex-col gap-4 p-4">
-                <p className="text-center text-slate-500 dark:text-slate-400">
+                <p className="text-center text-ink-muted">
                     No hay información disponible
                 </p>
             </div>
@@ -89,10 +89,10 @@ export default function ResumeHistoryTab({ treatment, customerId, reloadNexAppoi
             <div className="flex flex-wrap gap-4 w-full">
                 {loading ? (
                     <>
-                        <div className="flex-[1_1_450px] min-w-0 border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <div className="flex-[1_1_450px] min-w-0 border-border rounded-xl">
                             <TreatmentProgressSkeleton />
                         </div>
-                        <div className="flex-[2_1_900px] min-w-0 border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <div className="flex-[2_1_900px] min-w-0 border-border rounded-xl">
                             <TreatmentEvolutionSkeleton />
                         </div>
                     </>
@@ -107,13 +107,13 @@ export default function ResumeHistoryTab({ treatment, customerId, reloadNexAppoi
             <div className="grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] gap-4">
                 {loading ? (
                     <>
-                        <div className="border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <div className="border-border rounded-xl">
                             <NextAppointmentSkeleton />
                         </div>
-                        <div className="border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <div className="border-border rounded-xl">
                             <TreatmentPlanSkeleton />
                         </div>
-                        <div className="border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <div className="border-border rounded-xl">
                             <PaymentHistorySkeleton />
                         </div>
                     </>
@@ -129,10 +129,10 @@ export default function ResumeHistoryTab({ treatment, customerId, reloadNexAppoi
             <div className="grid grid-cols-[repeat(auto-fit,minmax(380px,1fr))] gap-4">
                 {loading ? (
                     <>
-                        <div className="border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <div className="border-border rounded-xl">
                             <SkeletonNotesLoader />
                         </div>
-                        {/*<div className="border border-slate-200 dark:border-slate-700 rounded-xl">
+                        {/*<div className="border-border rounded-xl">
                             <IndicatorsSkeleton />
                         </div>*/}
                     </>

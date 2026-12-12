@@ -32,7 +32,6 @@ export default function StaffListPage() {
         showPanel,
         closePanel,
         panel,
-        panelClassName,
         panelWidthClassName,
         panelVisible
     } = useStaffList();
@@ -60,9 +59,9 @@ export default function StaffListPage() {
                 pagination={general.data}
                 onPageChange={general.setCurrentPage}
             >
-                <div className="divide-y divide-slate-200 dark:divide-slate-600">
+                <div className="divide-y divide-border">
                     {!!general.data && general.data.data.length && general.data.data.map((staff) => (
-                        <div key={staff!.id} className="flex px-4 py-2 items-center hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                        <div key={staff!.id} className="flex px-4 py-2 items-center hover:bg-surface-muted/50 transition-colors">
                             <AvatarInfoSmall
                                 title={`${labels.id_short}: ${staff!.dni}`}
                                 firstName={`${staff!.firstName} ${staff!.lastName}`}
@@ -72,16 +71,16 @@ export default function StaffListPage() {
                                     showPanel({ type: "profile" })
                                 }}
                             />
-                            <span className="flex-[0.5] text-sm text-slate-600 dark:text-slate-400">
+                            <span className="flex-[0.5] text-sm text-ink">
                                 {calculateAgeFromString(staff!.birthDate)}
                             </span>
-                            <span className="flex-[0.5] text-sm text-slate-600 dark:text-slate-400">
+                            <span className="flex-[0.5] text-sm text-ink">
                                 {staff!.gender}
                             </span>
-                            <span className="flex-[0.5] text-sm text-slate-600 dark:text-slate-400">
+                            <span className="flex-[0.5] text-sm text-ink">
                                 {staff!.phone}
                             </span>
-                            <span className="flex-1 text-sm text-slate-600 dark:text-slate-400">
+                            <span className="flex-1 text-sm text-ink">
                                 {staff!.email}
                             </span>
                             <div className="flex-1 flex justify-end">
@@ -97,9 +96,8 @@ export default function StaffListPage() {
             {panel && (
                 <div className="pointer-events-none fixed inset-0 z-50" role="presentation">
                     <div
-                        className={`pointer-events-auto fixed right-0 top-0 z-10 h-full w-full overflow-y-auto bg-white shadow-2xl transition-transform duration-500 ease-in-out dark:bg-slate-900 
-                          ${panelWidthClassName ?? "md:max-w-2xl"} 
-                          ${panelClassName ?? ""} 
+                        className={`pointer-events-auto fixed right-0 top-0 z-10 h-full w-full overflow-y-auto bg-surface shadow-2xl transition-transform duration-500 ease-in-out  
+                          ${panelWidthClassName ?? "md:max-w-2xl"}
                           ${panelVisible ? "translate-x-0" : "translate-x-full"}`}
                         role="dialog"
                         aria-modal="true"

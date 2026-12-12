@@ -42,7 +42,7 @@ export default function ClientProfile({ client, labels, renderAdittionalInfo, on
                     )}
                     <div className="client-profile-details">
                         <div>
-                            <p className="client-profile-details-name mb-8 text-2xl font-medium text-black dark:text-white">
+                            <p className="client-profile-details-name mb-8 text-2xl font-medium text-ink">
                                 {client.firstName} {client.lastName}
                             </p>
                             <CustomerItemInfo

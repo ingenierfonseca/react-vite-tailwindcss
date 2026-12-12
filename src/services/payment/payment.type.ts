@@ -19,6 +19,21 @@ export interface PaymentDTO {
     paymentTypeName: string
 }
 
+export interface CustomerPayment {
+    id: number
+    dni: string
+    firstName: string
+    lastName: string
+    age: number
+    number: string
+    dueDate: string
+    status: string
+    currencySymbol: string
+    total: number
+    pendingBalance: number
+    paymentTypeName: string
+}
+
 export interface RequestPayment {
     currencyId: number
     amount: number

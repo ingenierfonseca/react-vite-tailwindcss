@@ -33,6 +33,7 @@ import StaffListPage from "@/features/administration/staff/StaffListPage";
 import UsersRolesPage from "@/features/administration/users-rols/UsersRolsPage";
 import { CustomerClientsPage } from "@/app/composition/CustomerClientsPage";
 import SupervisorPage from "@/features/administration/supervisor/SupervisorPage";
+import DentistAdminDashboard from "@/features/dashboards/presentation/DentistAdminDashboard";
 
 export const routesConfig = [
   {
@@ -40,6 +41,12 @@ export const routesConfig = [
     title: "Dashboard",
     description: "Resumen financiero · Noviembre 2026",
     element: <DashboardPage />,
+  },
+  {
+    path: "/dashboard-clinic",
+    title: "Dashboard",
+    description: "",
+    element: <DentistAdminDashboard />,
   },
   {
     path: "/appointments",

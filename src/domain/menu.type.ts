@@ -1,4 +1,4 @@
-import { BarChart3, BarChartHorizontalIcon, Calendar, LayoutDashboard, MapPinnedIcon, Palette, Receipt, Settings, Upload, Users, Wallet, type LucideProps } from "lucide-react";
+import { BarChartHorizontalIcon, Calendar, LayoutDashboard, MapPinnedIcon, Palette, Receipt, Settings, Upload, Users, Wallet, type LucideProps } from "lucide-react";
 import { PermissionResource } from "./permission.enum";
 
 export interface SubMenuAppModel {
@@ -24,9 +24,11 @@ export function getMenuData() {
         {
             id: "dashboard",
             icon: LayoutDashboard,
-            label: "Dashboard",
-            path: "/dashboard",
-            badge: "New"
+            label: "Dashboards",
+            submenu: [
+                //{ id: "dashboard-admin", label: "Dashboard", path: "/dashboard", resource: PermissionResource.Dashboard },
+                { id: "dashboard-dentist", label: "Desempeño clínico", path: "/dashboard-clinic", resource: PermissionResource.Dashboard },
+            ],
         },
         {
             id: "appointments",

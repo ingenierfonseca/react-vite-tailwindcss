@@ -58,20 +58,20 @@ export default function Branding({ draft, canEdit, hidden, logoSelection, update
         const fields = BRAND_COLOR_FIELDS.filter((field) => field.group === group.id);
 
         return (
-          <section key={group.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <section key={group.id} className="rounded-lg border border-border bg-surface p-5 shadow-sm ">
             <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-start gap-3">
                 <span className="rounded-xl bg-primary/10 p-2 text-primary"><Palette className="size-5" /></span>
                 <div>
-                  <h2 className="font-semibold text-slate-900 dark:text-white">{group.label}</h2>
-                  <p className="text-sm text-slate-500">{group.description}</p>
+                  <h2 className="font-semibold text-ink ">{group.label}</h2>
+                  <p className="text-sm text-ink-muted">{group.description}</p>
                 </div>
               </div>
               <button
                 type="button"
                 disabled={!canEdit}
                 onClick={() => restoreGroup(group.id)}
-                className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="flex items-center gap-1.5 rounded-lg border bg-surface border-border px-3 py-1.5 text-xs text-ink-muted font-semibold hover:bg-surface-muted disabled:opacity-50"
               >
                 <RotateCcw className="size-3.5" /> Restaurar
               </button>

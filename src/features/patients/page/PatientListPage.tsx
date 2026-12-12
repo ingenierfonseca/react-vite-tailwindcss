@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
-import { User } from "lucide-react";
 import DashboardCard from "@/shared/components/dashboard/DashboardCard";
 import { CustomerClientsPage } from "@/app/composition/CustomerClientsPage";
 import ClinicalAssessment from "@/features/session-plan/ClinicalAssessment";
@@ -12,13 +11,11 @@ import PatientInfo from "../components/PatientInfo";
 import DashboardCardII from "@/shared/components/dashboard/DashboardCardII";
 
 export const usePatients= () => {
-  const panelClassName = "dark:bg-slate-800";
   const panelWidthClassName = "md:w-7/12 md:max-w-none";
   const [panelVisible, setPanelVisible] = useState(false);
 
   return {
     state: {
-      panelClassName,
       panelWidthClassName,
       panelVisible
     },
@@ -32,13 +29,17 @@ export default function PatientListPage() {
   const [dashboardData, setDashboardData] = useState<CustomerDashboard[]>([]);
   const [selectedPatient, setSelectedPatient] = useState<Customer | null>(null);
   const {state, actions} = usePatients()
-  
+  const [assessmentKey, setAssessmentKey] = useState(0);
 
   useEffect(() => {
     CustomerService.getDashboard()
       .then((data: CustomerDashboard[]) => setDashboardData(data))
       .catch(() => setDashboardData([]));
   }, []);
+
+  const handleNewConsultation = () => {
+    setAssessmentKey((prev) => prev + 1);
+  };
 
   if (!can(PermissionAction.View, PermissionResource.Patients)) {
     return <Navigate to="/not-found" replace />;
@@ -62,7 +63,7 @@ export default function PatientListPage() {
                   iconColor: "text-primary",
                   textColor: "text-blue-500",
                   color: "from-blue-400 to-blue-600",
-                  icon: User,
+                  icon: 'User',
                 }}
               />
             ))}
@@ -74,7 +75,10 @@ export default function PatientListPage() {
             patientId={client.id} 
             getProfile={getProfile} 
             onClose={onClose}
-            onStartConsultation={() => actions.setPanelVisible(true)} 
+            onStartConsultation={() => {
+              handleNewConsultation()
+              actions.setPanelVisible(true)
+            }}
             selectedClient={() => setSelectedPatient(client)} />
         )}
         onCloseAdditionalRender={() => actions.setPanelVisible(false)}
@@ -82,9 +86,8 @@ export default function PatientListPage() {
       </CustomerClientsPage>
       <div className="pointer-events-none fixed inset-0 z-50" role="presentation">
           <div
-            className={`pointer-events-auto fixed right-0 top-0 z-10 h-full w-full overflow-y-auto bg-white shadow-2xl transition-transform duration-500 ease-in-out dark:bg-slate-900 
+            className={`pointer-events-auto fixed right-0 top-0 z-10 h-full w-full overflow-y-auto bg-surface shadow-2xl transition-transform duration-500 ease-in-out  
               ${state.panelWidthClassName ?? "md:max-w-2xl"} 
-              ${state.panelClassName ?? ""} 
               ${state.panelVisible ? "translate-x-0" : "translate-x-full"}`}
               role="dialog"
               aria-modal="true"
@@ -92,7 +95,7 @@ export default function PatientListPage() {
               inert={!state.panelVisible}
           >
             {selectedPatient &&
-          <ClinicalAssessment customer={selectedPatient!} onClose={() => actions.setPanelVisible(false)} />}
+          <ClinicalAssessment key={`${selectedPatient.id}-${assessmentKey}`} customer={selectedPatient!} onClose={() => actions.setPanelVisible(false)} />}
         </div>
       </div>
     </>

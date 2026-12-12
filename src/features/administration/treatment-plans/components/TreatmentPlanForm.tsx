@@ -95,9 +95,9 @@ export default function TreatmentPlanForm({ itemParam, setIsOpen, reload }: Trea
                             shrink={true} min={1} onChange={(value) => setItem({ ...item, estimatedDurationMonths: value })} />
                     </div>
 
-                    <div className="border border-slate-200 dark:border-slate-600 rounded-lg p-4">
-                        <p className="text-lg font-semibold dark:text-slate-200 mb-3">Items del Plan</p>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mb-3">
+                    <div className="border-border rounded-lg p-4">
+                        <p className="text-lg text-ink font-semibold  mb-3">Items del Plan</p>
+                        <p className="text-sm text-ink-muted mb-3">
                             Los items representan los procedimientos incluidos en este plan. Puedes reordenarlos con las flechas.
                         </p>
 
@@ -105,19 +105,19 @@ export default function TreatmentPlanForm({ itemParam, setIsOpen, reload }: Trea
                             <div className="space-y-2 mb-4">
                                 {item.items.map((it, index) => (
                                     <div key={index}
-                                        className="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-700/50 rounded-lg border border-slate-200 dark:border-slate-600">
-                                        <span className="text-xs text-slate-400 w-6 font-mono">{index + 1}.</span>
-                                        <span className="flex-1 text-sm dark:text-slate-200">{it.name}</span>
+                                        className="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-700/50 rounded-lg border-border">
+                                        <span className="text-xs text-ink-muted w-6 font-mono">{index + 1}.</span>
+                                        <span className="flex-1 text-sm ">{it.name}</span>
                                         <div className="flex gap-1">
                                             <button type="button" onClick={() => moveItemUp(index)}
                                                 disabled={index === 0}
                                                 className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
-                                                <ArrowUp size={16} className="text-slate-600 dark:text-slate-400" />
+                                                <ArrowUp size={16} className="text-ink-muted" />
                                             </button>
                                             <button type="button" onClick={() => moveItemDown(index)}
                                                 disabled={index === item.items.length - 1}
                                                 className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
-                                                <ArrowDown size={16} className="text-slate-600 dark:text-slate-400" />
+                                                <ArrowDown size={16} className="text-ink-muted" />
                                             </button>
                                             <button type="button" onClick={() => removeItem(index)}
                                                 className="p-1 rounded hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors">
@@ -136,7 +136,7 @@ export default function TreatmentPlanForm({ itemParam, setIsOpen, reload }: Trea
                                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleAddItem(); } }}
                                 slotProps={{
                                     input: {
-                                        inputProps: { className: "dark:text-white" }
+                                        inputProps: { className: "" }
                                     }
                                 }}
                             />

@@ -71,7 +71,7 @@ function Sidebar({ collapsed, isMobileMenuOpen, isDesktop, onToggle }: SidebarPr
             md:relative md:translate-x-0
             ${collapsed ? "md:w-19" : "md:w-60"}
             bg-sidebar
-            backdrop-blur-xl border-r border-slate-200/50 dark:border-slate-700/50
+            backdrop-blur-xl border-r border-border
             `}
         >
             <button className="sidebar-toogle-menu absolute top-9 -right-3.5 p-1 rounded-full z-1000 text-sidebar-text
@@ -80,7 +80,7 @@ function Sidebar({ collapsed, isMobileMenuOpen, isDesktop, onToggle }: SidebarPr
                     {collapsed && <ChevronRight className="w-5 h-5" strokeWidth={4} />}
                     {!collapsed && <ChevronLeft className="w-5 h-5" strokeWidth={4} />}
             </button>
-            <div className="border-b border-slate-200/50 px-4 py-6 dark:border-slate-700/50">
+            <div className="border-b border-border px-4 py-6 /50">
                 <div className={`flex h-10 items-center ${collapsed && isDesktop ? "justify-center" : "gap-3"}`}>
                     <div className={`${collapsed && isDesktop ? "w-10" : "w-15"} flex h-10 shrink-0 items-center justify-center overflow-hidden bg-company-logo-background rounded-lg shadow-lg`}>
                         {settings.branding.logoUrl ? (
@@ -120,13 +120,13 @@ function Sidebar({ collapsed, isMobileMenuOpen, isDesktop, onToggle }: SidebarPr
                                             onClick={() => navigate(submenuItem.path || "/")}>
                                             <div className="flex flex-col justify-center items-center">
                                                 <div className="h-4 w-0.5 bg-submenu-line"></div>
-                                                <div className={`h-4 w-4 rounded-full
-                                                    ${location.pathname.includes(submenuItem.path!) ? "bg-submenu-node-active" : "border-2 border-submenu-node"}`}>
+                                                <div className={`h-2 w-2 rounded-full
+                                                    ${location.pathname === submenuItem.path! ? "bg-submenu-node-active" : "border-2 border-submenu-node"}`}>
                                                 </div>
                                                 <div className="h-4 w-0.5 bg-submenu-line"></div>
                                             </div>
                                             {(!collapsed || !isDesktop) && (
-                                            <span className={`mt-3 text-sm ${location.pathname.includes(submenuItem.path!) ? "text-submenu-text-active" : "text-submenu-text"}`}
+                                            <span className={`mt-2 text-sm ${location.pathname === submenuItem.path! ? "text-submenu-text-active" : "text-submenu-text"}`}
                                             >{submenuItem.label}</span>)}
                                         </button>
                                     })}
@@ -137,8 +137,8 @@ function Sidebar({ collapsed, isMobileMenuOpen, isDesktop, onToggle }: SidebarPr
                 })}
             </nav>
 
-            <div className="border-t border-slate-200/50 px-4 py-4 dark:border-slate-700/50">
-                <div className={`flex h-14 items-center gap-3 rounded-xl p-2 bg-slate-50 dark:bg-slate-800/50 ${collapsed && isDesktop ? "justify-center" : ""}`}>
+            <div className="border-t border-border px-4 py-4 /50">
+                <div className={`flex h-14 items-center gap-3 rounded-xl p-2 bg-surface-muted ${collapsed && isDesktop ? "justify-center" : ""}`}>
                     <Avatar size="sm">
                         <AvatarImage src={`${ASSETS_URLS.staffAvatars}${user?.avatar}`} alt={user?.userName || "Usuario"} />
                         <AvatarFallback className="text-xs bg-primary/10 text-primary">
@@ -149,17 +149,17 @@ function Sidebar({ collapsed, isMobileMenuOpen, isDesktop, onToggle }: SidebarPr
                         aria-hidden={collapsed && isDesktop}
                         className={`min-w-0 flex-1 overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-100 motion-reduce:transition-none ${collapsed && isDesktop ? "max-w-0 opacity-0" : "max-w-40 opacity-100"}`}
                     >
-                        <p className="text-sm font-medium text-slate-800 dark:text-white truncate">
+                        <p className="text-sm font-medium text-ink  truncate">
                             {user?.userName || "Usuario"}
                         </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        <p className="text-xs text-ink-muted truncate">
                             {user?.roles?.[0] || "Sin rol"}
                         </p>
                     </div>
                     {(!collapsed || !isDesktop) && (
                         <button
                             onClick={handleLogout}
-                            className="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
+                            className="p-2 rounded-lg text-ink-muted hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
                             title="Cerrar sesión"
                         >
                             <LogOut className="size-4" />

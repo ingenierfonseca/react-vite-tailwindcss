@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useParams } from "react-router";
-import PageComponent from "@/shared/components/commons/PageComponent";
+import { PageComponentBasic } from "@/shared/components/commons/PageComponent";
 import StepComponent from "../components/StepComponent";
 import { ArrowRight, Check, Clock, Download, File, Grid, Info, Loader2, XCircle } from "lucide-react";
 import type { Header } from "../../../domain/header.type";
@@ -51,15 +51,15 @@ export default function ClinicalHistoryBulkUploadPage() {
   };
 
   return (
-    <PageComponent
+    <PageComponentBasic
       title="Importar Historial Clínico"
       description={`Carga el historial clínico del paciente desde un archivo Excel${customerName ? ` — ${customerName}` : ''}`}
-      textButton="Guia de Importacion"
-      onclick={() => { alert("Nuevo") }}
-      secondaryButton={<SecondaryButton className={""} />}
+      renderHeader={
+        <SecondaryButton className={"ml-auto"} />
+      }
     >
       {/* Step indicator */}
-      <div className="flex mt-5 px-6 py-3 border border-slate-300 dark:border-slate-700 dark:bg-slate-800/50">
+      <div className="flex mt-5 px-6 py-3 bg-surface-muted border border-border">
         <StepComponent stepActive={stepActive} stepNumber={1} title="Subir archivo" subTitle="Selecciona tu archivo" />
         <StepComponent stepActive={stepActive} stepNumber={2} title="Vista previa" subTitle="Revisa los datos" />
         <StepComponent stepActive={stepActive} stepNumber={3} title="Configurar e Importar" subTitle="Define opciones e importa" />
@@ -67,22 +67,22 @@ export default function ClinicalHistoryBulkUploadPage() {
 
       <div className="mt-4 flex flex-col md:flex-row gap-3">
         {/* Step 1 - File upload */}
-        <div className="w-full md:max-w-100 shrink-0 p-6 border border-slate-300 h-fit dark:border-slate-700 dark:bg-slate-800/50">
-          <p className="text-black dark:text-slate-200 font-bold">1. Subir archivo</p>
-          <p className="text-xs dark:text-slate-400">Selecciona o arrastra el archivo con el historial clínico del paciente</p>
+        <div className="w-full md:max-w-100 shrink-0 h-fit p-6 bg-surface-muted border border-border">
+          <p className="text-ink  font-bold">1. Subir archivo</p>
+          <p className="text-xs text-ink-muted">Selecciona o arrastra el archivo con el historial clínico del paciente</p>
           <SelectFile onFileSelect={handleFileUpload} onReset={resetData} />
-          <div className="flex gap-3 p-2 mt-3 rounded-lg dark:bg-slate-900">
+          <div className="flex gap-3 p-2 mt-3 rounded-lg ">
             <div className="flex-1">
-              <div className="flex gap-1 items-center dark:text-slate-400"><File size={20} /><span className="text-[12px]">Tamaño máximo</span></div>
-              <p className="ml-6 text-xs dark:text-slate-400">2 MB</p>
+              <div className="flex gap-1 items-center text-ink-muted"><File size={20} /><span className="text-[12px]">Tamaño máximo</span></div>
+              <p className="ml-6 text-xs text-ink-muted">2 MB</p>
             </div>
             <div className="flex-1">
-              <div className="flex items-center gap-1 dark:text-slate-400"><Grid size={20} /><span className="text-[13px]">Formato</span></div>
-              <p className="text-[12px] dark:text-slate-400">Excel(.xlsx) o CSV</p>
+              <div className="flex items-center gap-1 text-ink-muted"><Grid size={20} /><span className="text-[13px]">Formato</span></div>
+              <p className="text-[12px] text-ink-muted">Excel(.xlsx) o CSV</p>
             </div>
             <div className="flex-1">
-              <div className="flex items-center gap-1 dark:text-slate-400"><Info size={20} /><span className="text-[13px]">Codificación</span></div>
-              <p className="text-[12px] dark:text-slate-400">UTF-8 recomendado</p>
+              <div className="flex items-center gap-1 text-ink-muted"><Info size={20} /><span className="text-[13px]">Codificación</span></div>
+              <p className="text-[12px] text-ink-muted">UTF-8 recomendado</p>
             </div>
           </div>
           <SecondaryButton className="mt-3 justify-center" />
@@ -90,11 +90,11 @@ export default function ClinicalHistoryBulkUploadPage() {
 
         {/* Step 2 - Preview */}
         {stepActive > 1 && <div className="flex-2 flex flex-col gap-3">
-          <div className="p-3 border border-slate-300 dark:border-slate-700 dark:bg-slate-800/50">
+          <div className="p-3 bg-surface-muted border border-border">
             <div className="flex">
               <div>
-                <p className="text-black dark:text-slate-200 font-bold">2. Vista del archivo</p>
-                <p className="text-xs dark:text-slate-400">Revisar los datos antes de importar</p>
+                <p className="text-ink  font-bold">2. Vista del archivo</p>
+                <p className="text-xs text-ink-muted">Revisar los datos antes de importar</p>
               </div>
               {fileName.length !== 0 && <div className="flex items-center gap-2 ml-auto">
                 <span className="text-sm text-green-400 font-bold dark:font-normal">{fileName}</span>
@@ -103,15 +103,15 @@ export default function ClinicalHistoryBulkUploadPage() {
             </div>
 
             {/* Header row */}
-            <div className="flex mt-3 px-2 py-1.5 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700">
+            <div className="flex mt-3 px-2 py-1.5 bg-surface-muted border border-border">
               {headers.map((item) => (
-                <div key={item.header} className={`${item.className} text-sm text-black font-semibold dark:text-slate-300`}>{item.header}</div>
+                <div key={item.header} className={`${item.className} text-sm text-ink font-semibold`}>{item.header}</div>
               ))}
             </div>
 
             {/* Data rows */}
             {currentItems.map((row, index) => (
-              <div key={index} className="flex px-2 py-1.5 dark:bg-slate-900 text-sm text-black dark:text-slate-200 border border-slate-100 dark:border-slate-700">
+              <div key={index} className="flex px-2 py-1.5  text-sm text-ink  border border-border ">
                 <div className="w-30">{row.Fecha}</div>
                 <div className="flex-1 font-semibold truncate">{row.MotivoConsulta}</div>
                 <div className="flex-1 truncate">{row.NotasClinicas || '---'}</div>
@@ -122,7 +122,7 @@ export default function ClinicalHistoryBulkUploadPage() {
               </div>
             ))}
 
-            <PaginatedFoot sizeData={previewData.length} totalPages={totalPages} currentPage={currentPage} onPageChange={(page) => handleChangePage(page)} />
+            <PaginatedFoot pageSize={1} sizeData={previewData.length} totalPages={totalPages} currentPage={currentPage} onPageChange={(page) => handleChangePage(page)} />
 
             {stepActive === 2 && <button onClick={validateData} className="ml-auto mt-3 bg-primary text-white rounded-lg p-2.5 cursor-pointer">Validar datos</button>}
           </div>
@@ -130,10 +130,10 @@ export default function ClinicalHistoryBulkUploadPage() {
       </div>
 
       {/* Step 3 - Validation summary & import */}
-      {stepActive > 2 && <div className="mt-3 p-3 border border-slate-300 dark:border-slate-700 dark:bg-slate-800/50">
-        <p className="text-black dark:text-slate-200 font-bold">3. Importacion</p>
-        <p className="text-black dark:text-slate-200 font-bold">Resumen de validacion</p>
-        <p className="text-xs dark:text-slate-400">Total de registros en el archivo: {previewData.length} </p>
+      {stepActive > 2 && <div className="mt-3 p-3 bg-surface-muted border border-border">
+        <p className="text-ink  font-bold">3. Importacion</p>
+        <p className="text-ink  font-bold">Resumen de validacion</p>
+        <p className="text-xs text-ink-muted">Total de registros en el archivo: {previewData.length} </p>
 
         <div className="flex gap-3 mt-3">
           <ErrorCard value={errorResume!.ok}     status="valido"    title="Validos"       description="Listos para importar" />
@@ -152,9 +152,9 @@ export default function ClinicalHistoryBulkUploadPage() {
       {/* Importing overlay */}
       {isImporting && createPortal(
         <div className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="flex flex-col items-center gap-3 p-8 rounded-2xl bg-white dark:bg-slate-800 shadow-2xl">
+          <div className="flex flex-col items-center gap-3 p-8 rounded-2xl bg-surface shadow-2xl">
             <Loader2 className="animate-spin text-primary" size={40} />
-            <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">Importando historial clínico...</p>
+            <p className="text-sm font-semibold text-ink">Importando historial clínico...</p>
           </div>
         </div>,
         document.body
@@ -164,8 +164,8 @@ export default function ClinicalHistoryBulkUploadPage() {
       {showSummary && importResult && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-300" onClick={handleCloseSummary} />
-          <div className="relative w-xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl dark:border dark:border-slate-700/50 overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between p-6 bg-primary dark:bg-slate-900 dark:border-b dark:border-slate-800">
+          <div className="relative w-xl max-h-[90vh] bg-surface  rounded-3xl shadow-2xl dark:border overflow-hidden animate-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between p-6 bg-primary  dark:border-b ">
               <h3 className="text-xl font-bold text-white">Importación Completada</h3>
               <button onClick={handleCloseSummary} className="p-2 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-colors">
                 <XCircle size={20} />
@@ -173,9 +173,9 @@ export default function ClinicalHistoryBulkUploadPage() {
             </div>
             <div className="p-6 space-y-5 overflow-y-auto max-h-[calc(90vh-140px)]">
               <div className="grid grid-cols-3 gap-3">
-                <div className="flex flex-col items-center gap-1 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
-                  <span className="text-2xl font-bold text-slate-800 dark:text-slate-200">{importResult.totalRows}</span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">Total registros</span>
+                <div className="flex flex-col items-center gap-1 p-4 rounded-xl bg-surface-muted border border-border">
+                  <span className="text-2xl font-bold text-ink">{importResult.totalRows}</span>
+                  <span className="text-xs text-ink-muted">Total registros</span>
                 </div>
                 <div className="flex flex-col items-center gap-1 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/20">
                   <span className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{importResult.successCount}</span>
@@ -186,13 +186,13 @@ export default function ClinicalHistoryBulkUploadPage() {
                   <span className="text-xs text-red-600 dark:text-red-400">Con errores</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-2 text-sm text-ink-muted">
                 <Clock size={16} />
                 <span>Tiempo de procesamiento: {importResult.processingTimeSeconds.toFixed(2)}s</span>
               </div>
               {importResult.errors.length > 0 && (
                 <div>
-                  <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Detalle de errores:</p>
+                  <p className="text-sm font-semibold text-ink mb-2">Detalle de errores:</p>
                   <div className="max-h-40 overflow-y-auto space-y-1">
                     {importResult.errors.map((err, i) => (
                       <div key={i} className="flex gap-2 p-2 text-xs rounded-lg bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-800/30 text-red-700 dark:text-red-400">
@@ -204,7 +204,7 @@ export default function ClinicalHistoryBulkUploadPage() {
                 </div>
               )}
             </div>
-            <div className="flex justify-end p-6 bg-slate-50 dark:bg-slate-800/50">
+            <div className="flex justify-end p-6 bg-surface-muted">
               <button onClick={handleCloseSummary}
                 className="px-6 py-2 text-sm font-semibold text-white bg-primary hover:bg-primary/70 rounded-xl shadow-lg shadow-indigo-600/20 transition-all active:scale-95">
                 Aceptar
@@ -213,14 +213,14 @@ export default function ClinicalHistoryBulkUploadPage() {
           </div>
         </div>, document.body
       )}
-    </PageComponent>
+    </PageComponentBasic>
   );
 }
 
 interface SecondaryButton { className: string }
 function SecondaryButton({className}: SecondaryButton) {
   return (
-    <a className={`${className} hidden md:flex gap-2 min-w-0 py-2.5 items-center rounded-lg border px-3 dark:border-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-800`}
+    <a className={`${className} hidden md:flex gap-2 min-w-0 py-2.5 items-center text-ink-muted rounded-lg border border-border px-3 hover:bg-surface-muted`}
       href={ASSETS_URLS.fileImportClinicalHistory}
       download="historial_clinico_importacion.xlsx">
       <Download /><p className="truncate">Descargar plantilla</p>

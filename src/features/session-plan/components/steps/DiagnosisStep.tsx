@@ -34,7 +34,7 @@ export default function DiagnosisStep({ doctors }: DiagnosisStepProps) {
     return (
         <div className="w-full min-w-full shrink-0 basis-full p-1">
             <Card className="w-full p-4">
-                <p className="text-2xl dark:text-slate-200 mb-4">Información del diagnóstico</p>
+                <p className="text-2xl  mb-4">Información del diagnóstico</p>
 
                 <div className="flex flex-col md:flex-row gap-3 mb-4">
                     <DatePicker
@@ -105,22 +105,22 @@ export default function DiagnosisStep({ doctors }: DiagnosisStepProps) {
                 >
                     <div className="flex flex-col items-center justify-center py-10">
                         <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-sm">
-                            <ImageIcon className="h-8 w-8 text-slate-400" />
+                            <ImageIcon className="h-8 w-8 text-ink-muted" />
                         </div>
 
-                        <h3 className="mt-4 text-base font-semibold text-slate-700">
+                        <h3 className="mt-4 text-base font-semibold text-ink">
                             No hay imágenes seleccionadas
                         </h3>
 
-                        <p className="mt-2 max-w-sm text-center text-sm text-slate-500">
+                        <p className="mt-2 max-w-sm text-center text-sm text-ink-muted">
                             Selecciona imágenes o documentos para visualizarlos aquí antes de guardar el tratamiento.
                         </p>
                     </div>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                <div className="rounded-2xl border-border bg-white p-4">
                     {files.length === 0 ? (
-                        <ImageIcon className="h-10 w-10 text-slate-400" />
+                        <ImageIcon className="h-10 w-10 text-ink-muted" />
                     ) : (
                         <div className="flex gap-3 overflow-x-auto">
                             {files.slice(0, 4).map((file) => (
@@ -137,7 +137,7 @@ export default function DiagnosisStep({ doctors }: DiagnosisStepProps) {
                             ))}
 
                             {files.length > 4 && (
-                                <div className="flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                                <div className="flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-xl bg-slate-100 text-ink-muted">
                                     <span className="text-2xl font-bold">
                                         +{files.length - 4}
                                     </span>

@@ -125,9 +125,9 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
                 <CardContent className="p-4 space-y-4">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <h2 className="text-lg font-medium dark:text-slate-200">Evolución del tratamiento</h2>
+                            <h2 className="text-lg font-medium ">Evolución del tratamiento</h2>
                             {!empty && (
-                                <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">
+                                <span className="text-xs text-ink-muted font-mono">
                                     {images.length} foto{images.length !== 1 ? "s" : ""}
                                 </span>
                             )}
@@ -144,7 +144,7 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
                     </div>
 
                     {empty ? (
-                        <div className="flex flex-col items-center justify-center py-10 gap-3 text-slate-400 dark:text-slate-600">
+                        <div className="flex flex-col items-center justify-center py-10 gap-3 text-ink-muted">
                             <ImageIcon className="size-10 opacity-40" />
                             <p className="text-sm">Aún no hay fotos de evolución</p>
                             <p className="text-xs">Presiona "Subir foto" para agregar la primera</p>
@@ -155,7 +155,7 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
                                 <div
                                     key={image.id}
                                     onClick={() => setCarouselIndex(index)}
-                                    className="group relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 cursor-pointer"
+                                    className="group relative rounded-xl overflow-hidden bg-surface-muted border border-border cursor-pointer"
                                 >
                                     <img
                                         src={`${ASSETS_URLS.clinicalImages.replace("id", image.customerId.toString())}${image.url}`}
@@ -184,20 +184,20 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
 
             {/* Drawer */}
             <div
-                className={`fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 transform transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                className={`fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-white  shadow-2xl border-l border-border transform transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                     drawerOpen ? "translate-x-0" : "translate-x-full"
                 }`}
             >
                 <div className="flex flex-col h-full">
                     {/* Drawer header */}
-                    <div className="flex items-center gap-2 px-5 h-14 border-b border-slate-100 dark:border-slate-800 shrink-0">
+                    <div className="flex items-center gap-2 px-5 h-14 border-b border-slate-100  shrink-0">
                         <button
                             onClick={closeDrawer}
-                            className="flex items-center justify-center size-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                            className="flex items-center justify-center size-8 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-muted transition-all"
                         >
                             <ChevronLeft className="size-4" />
                         </button>
-                        <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                        <h3 className="text-sm font-semibold text-ink">
                             Subir foto de evolución
                         </h3>
                     </div>
@@ -214,16 +214,16 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
                                 className={`relative flex flex-col items-center justify-center h-56 rounded-2xl border-2 border-dashed cursor-pointer transition-all ${
                                     isDragging
                                         ? "border-teal-400 bg-teal-50 dark:bg-teal-950/30"
-                                        : "border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 hover:border-teal-300 dark:hover:border-teal-700 hover:bg-teal-50/50 dark:hover:bg-teal-950/20"
+                                        : "border-border  bg-surface-muted hover:border-teal-300 dark:hover:border-teal-700 hover:bg-teal-50/50 dark:hover:bg-teal-950/20"
                                 }`}
                             >
                                 <Camera className={`size-10 mb-3 transition-colors ${
-                                    isDragging ? "text-teal-500" : "text-slate-300 dark:text-slate-600"
+                                    isDragging ? "text-teal-500" : "text-ink-muted"
                                 }`} />
-                                <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                                <p className="text-sm font-medium text-ink-muted">
                                     {isDragging ? "Suelta la imagen aquí" : "Seleccionar imagen"}
                                 </p>
-                                <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
+                                <p className="text-xs text-ink-muted mt-1">
                                     Arrastra o haz clic para buscar
                                 </p>
                                 <input
@@ -236,7 +236,7 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
                             </div>
                         ) : (
                             <div className="relative">
-                                <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                <div className="relative rounded-2xl overflow-hidden bg-surface-muted border border-border">
                                     <img
                                         src={previewUrl}
                                         alt="preview"
@@ -248,11 +248,11 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
                                         setSelectedFile(null)
                                         setPreviewUrl(null)
                                     }}
-                                    className="absolute -top-2 -right-2 flex items-center justify-center size-7 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-red-500 shadow-sm transition-all"
+                                    className="absolute -top-2 -right-2 flex items-center justify-center size-7 rounded-full bg-surface border-border text-ink-muted hover:text-red-500 shadow-sm transition-all"
                                 >
                                     <X className="size-3.5" />
                                 </button>
-                                <p className="mt-2 text-xs text-slate-400 dark:text-slate-500 truncate px-1">
+                                <p className="mt-2 text-xs text-ink-muted truncate px-1">
                                     {selectedFile?.name}
                                 </p>
                             </div>
@@ -260,14 +260,14 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
 
                         {/* Image type selector */}
                         <div className="space-y-1.5">
-                            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                            <label className="text-xs font-medium text-ink-muted">
                                 Tipo de imagen
                             </label>
                             <select
                                 value={selectedTypeId}
                                 onChange={(e) => setSelectedTypeId(Number(e.target.value))}
                                 disabled={isUploading}
-                                className="w-full h-9 px-3 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-teal-400 dark:focus:border-teal-600 focus:ring-2 focus:ring-teal-200 dark:focus:ring-teal-900/50 transition-all appearance-none cursor-pointer disabled:opacity-50"
+                                className="w-full h-9 px-3 text-sm rounded-xl border-border bg-surface text-ink  outline-none focus:border-teal-400 dark:focus:border-teal-600 focus:ring-2 focus:ring-teal-200 dark:focus:ring-teal-900/50 transition-all appearance-none cursor-pointer disabled:opacity-50"
                                 style={{
                                     backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
                                     backgroundPosition: "right 10px center",
@@ -285,22 +285,22 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
 
                         {/* Description */}
                         <div className="space-y-1.5">
-                            <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                                Descripción <span className="text-slate-400 dark:text-slate-600">(opcional)</span>
+                            <label className="text-xs font-medium text-ink-muted">
+                                Descripción <span className="text-ink-muted">(opcional)</span>
                             </label>
                             <input
                                 type="text"
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
                                 placeholder="Ej: Mes 3 — post-operatorio"
-                                className="w-full h-9 px-3 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-600 outline-none focus:border-teal-400 dark:focus:border-teal-600 focus:ring-2 focus:ring-teal-200 dark:focus:ring-teal-900/50 transition-all"
+                                className="w-full h-9 px-3 text-sm rounded-xl border-border bg-surface text-ink  placeholder:text-ink-muted dark:placeholder:text-ink-muted outline-none focus:border-teal-400 dark:focus:border-teal-600 focus:ring-2 focus:ring-teal-200 dark:focus:ring-teal-900/50 transition-all"
                                 disabled={isUploading}
                             />
                         </div>
                     </div>
 
                     {/* Drawer footer */}
-                    <div className="flex items-center gap-3 px-5 h-16 border-t border-slate-100 dark:border-slate-800 shrink-0">
+                    <div className="flex items-center gap-3 px-5 h-16 border-t border-slate-100  shrink-0">
                         <Button
                             variant="outline"
                             onClick={closeDrawer}

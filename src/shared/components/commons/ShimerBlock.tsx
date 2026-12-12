@@ -36,7 +36,7 @@ export const SkeletonLoader = () => {
     <div className="p-6 bg-white space-y-6 rounded-lg shadow-sm">
       
       {/* Línea divisoria superior */}
-      <div className="border-t border-slate-200 pt-6"></div>
+      <div className="border-tborder-borderpt-6"></div>
 
       {/* Bloque superior ancho */}
       <ShimmerBlock className="w-full h-16 rounded-xl" />

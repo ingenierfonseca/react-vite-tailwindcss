@@ -68,25 +68,25 @@ export default function PatientBillInfo({ customer, setIsOpen, reload/*, openInv
             />
             <div className="w-full h-0.5 bg-slate-700 mb-12" />
 
-            <p className="text-xl md:text-2xl font-semibold text-black dark:text-slate-200">Lista de Facturas</p>
+            <p className="text-xl md:text-2xl font-semibold text-ink ">Lista de Facturas</p>
             {!loading && invoiceData && invoiceData.map((invoice) => (
-                <div key={invoice.id} className="flex justify-between items-center mt-4 p-4 bg-white dark:bg-slate-800 border-b-2 dark:border-slate-700">
+                <div key={invoice.id} className="flex justify-between items-center mt-4 p-4 bg-surface border-b-2 ">
                     <div>
-                        <p className="font-bold text-lg text-black dark:text-slate-200">{invoice.number}</p>
-                        <p className="text-sm text-slate-600 dark:text-slate-400">{formatDateToMMDameDDYYYY(invoice.dueDate)}</p>
+                        <p className="font-bold text-lg text-ink ">{invoice.number}</p>
+                        <p className="text-sm text-ink-muted">{formatDateToMMDameDDYYYY(invoice.dueDate)}</p>
                     </div>
                     <div className="flex gap-3 relative">
                         <div>
-                            <p className="text-right font-semibold text-lg text-black dark:text-slate-200">${invoice.total.toFixed(2)}</p>
+                            <p className="text-right font-semibold text-lg text-ink ">${invoice.total.toFixed(2)}</p>
                             <p className={`text-right text-md px-2 font-semibold rounded-md bg-emerald-300/20 ${invoice.statusId === 2 ? "text-emerald-500" : "text-amber-500"}`}>
                                 {invoice.status}
                             </p>
                         </div>
                         <div className="flex-1 flex justify-end items-center">
-                            <div className="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 dark:text-slate-200 rounded-full transition-colors" onClick={() => setOpenPopUp(`inv-${invoice.id}`)}><EllipsisVertical /></div>
+                            <div className="p-1 hover:bg-slate-200 dark:hover:bg-slate-700  rounded-full transition-colors" onClick={() => setOpenPopUp(`inv-${invoice.id}`)}><EllipsisVertical /></div>
                         </div>
                         {openPopUp === `inv-${invoice.id}` && (
-                            <div className="absolute flex flex-col w-fit right-0 mt-2 mr-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-900 rounded-lg shadow-lg z-50" onMouseLeave={() => setOpenPopUp('')}>
+                            <div className="absolute flex flex-col w-fit right-0 mt-2 mr-2 bg-white  border-border rounded-lg shadow-lg z-50" onMouseLeave={() => setOpenPopUp('')}>
                                 {/*<TooltipButton
                                     text="Ver Factura"
                                     icon={<Receipt />}
@@ -115,29 +115,29 @@ export default function PatientBillInfo({ customer, setIsOpen, reload/*, openInv
                 </div>
             ))}
             {loading &&
-                <div className="flex flex-col justify-center items-center mt-4 p-4 bg-white dark:bg-slate-800 border-b-2 dark:border-slate-700">
+                <div className="flex flex-col justify-center items-center mt-4 p-4 bg-surface border-b-2 ">
                     <CircularProgress size={50} color="primary" />
-                    <p className="text-slate-500 dark:text-slate-400">Cargando información...</p>
+                    <p className="text-ink-muted">Cargando información...</p>
                 </div>
             }
 
-            <p className="text-xl md:text-2xl mt-28 font-semibold text-black dark:text-slate-200">Historial de Pago</p>
+            <p className="text-xl md:text-2xl mt-28 font-semibold text-ink ">Historial de Pago</p>
             {!loading && paymentHistoryData && paymentHistoryData.length > 0 && paymentHistoryData.map((payment) => (
-                <div key={payment.id} className="flex justify-between items-center mt-4 p-4 bg-white dark:bg-slate-800 border-b-2 dark:border-slate-700">
+                <div key={payment.id} className="flex justify-between items-center mt-4 p-4 bg-surface border-b-2 ">
                     <div>
-                        <p className="font-bold text-lg text-black dark:text-slate-200">{payment.currencySymbol}{payment.amount.toFixed(2)}</p>
-                        <p className="text-lg text-slate-600 dark:text-slate-400">{payment.paymentTypeName}</p>
+                        <p className="font-bold text-lg text-ink ">{payment.currencySymbol}{payment.amount.toFixed(2)}</p>
+                        <p className="text-lg text-ink-muted">{payment.paymentTypeName}</p>
                     </div>
                     <div className="flex gap-3 relative">
                         <div>
-                            <p className="text-right font-semibold text-lg text-black dark:text-slate-200">{formatDateToMMDameDDYYYY(payment.date)}</p>
-                            <p className="text-right font-semibold text-lg text-slate-600 dark:text-slate-400">{payment.invoiceNumber}</p>
+                            <p className="text-right font-semibold text-lg text-ink ">{formatDateToMMDameDDYYYY(payment.date)}</p>
+                            <p className="text-right font-semibold text-lg text-ink-muted">{payment.invoiceNumber}</p>
                         </div>
                         <div className="flex-1 flex justify-end items-center">
-                            <div className="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 dark:text-slate-200 rounded-full transition-colors" onClick={() => setOpenPopUpPayment(`pay-${payment.id}`)}><EllipsisVertical /></div>
+                            <div className="p-1 hover:bg-slate-200 dark:hover:bg-slate-700  rounded-full transition-colors" onClick={() => setOpenPopUpPayment(`pay-${payment.id}`)}><EllipsisVertical /></div>
                         </div>
                         {openPopUpPayment === `pay-${payment.id}` && (
-                            <div className="absolute flex flex-col right-0 mt-2 mr-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-900 rounded-lg shadow-lg z-50" onMouseLeave={() => setOpenPopUpPayment('')}>
+                            <div className="absolute flex flex-col right-0 mt-2 mr-2 bg-white  border-border rounded-lg shadow-lg z-50" onMouseLeave={() => setOpenPopUpPayment('')}>
                                 <TooltipButton
                                     text="Ver Pago"
                                     icon={<Receipt />}
@@ -170,14 +170,14 @@ export default function PatientBillInfo({ customer, setIsOpen, reload/*, openInv
                 </div>
             ))}
             {loading &&
-                <div className="flex flex-col justify-center items-center mt-4 p-4 bg-white dark:bg-slate-800 border-b-2 dark:border-slate-700">
+                <div className="flex flex-col justify-center items-center mt-4 p-4 bg-surface border-b-2 ">
                     <CircularProgress size={50} color="primary" />
-                    <p className="text-slate-500 dark:text-slate-400">Cargando información...</p>
+                    <p className="text-ink-muted">Cargando información...</p>
                 </div>
             }
 
-            <div className="mt-28 rounded-md p-2 border dark:border-slate-300">
-                <p className="font-semibold text-black dark:text-white">Acciones Rapidas</p>
+            <div className="mt-28 rounded-md p-2 border border-border">
+                <p className="font-semibold text-ink ">Acciones Rapidas</p>
                 <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 mt-4">
                     <button className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-600" 
                         onClick={() => {
@@ -225,7 +225,7 @@ interface TooltipButtonProps {
 function TooltipButton({text, icon, onClick}: TooltipButtonProps) {
     return (
         <button
-            className="flex gap-2 text-left px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-200"
+            className="flex gap-2 text-left px-2 py-1 hover:bg-surface-muted"
             onClick={onClick}
         >
             {icon}<span>{text}</span>

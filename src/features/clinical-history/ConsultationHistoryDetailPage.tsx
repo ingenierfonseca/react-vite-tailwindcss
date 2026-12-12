@@ -30,7 +30,7 @@ export default function ConsultationHistoryDetailPage() {
   }, [id, consultationId]);
 
   return (
-    <div className="w-full p-3 space-y-3 dark:bg-slate-900">
+    <div className="w-full p-3 space-y-3 ">
       <Card className="flex flex-col p-4 md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar className="w-30 h-30">
@@ -38,11 +38,11 @@ export default function ConsultationHistoryDetailPage() {
             <AvatarFallback>{customer?.firstName?.charAt(0)}{customer?.lastName?.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex flex-col gap-2">
-            <h1 className="text-xl md:text-2xl font-bold dark:text-slate-200">{customer?.firstName} {customer?.lastName}</h1>
-            <div className="flex gap-3 items-center text-sm text-slate-800 dark:text-slate-400">
+            <h1 className="text-xl md:text-2xl font-bold ">{customer?.firstName} {customer?.lastName}</h1>
+            <div className="flex gap-3 items-center text-sm text-ink-muted">
               <p>{customer ? calculateAgeFromString(customer.birthDate) : ""} años</p>
             </div>
-            <div className="flex gap-3 dark:text-slate-300">
+            <div className="flex gap-3 text-ink-muted">
               <Phone />{formatPhoneNumber(customer?.phone || "")}
             </div>
           </div>
@@ -51,34 +51,34 @@ export default function ConsultationHistoryDetailPage() {
 
       {session && (
         <Card className="p-6 space-y-6">
-          <div className="flex items-center gap-3 border-b pb-4 dark:border-slate-700">
+          <div className="flex items-center gap-3 border-b pb-4 ">
             <Calendar className="w-5 h-5 text-primary" />
             <div>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Fecha de consulta</p>
-              <p className="font-semibold dark:text-slate-200">{formatDateToMMDameDDYYYY(session.date)}</p>
+              <p className="text-sm text-ink-muted">Fecha de consulta</p>
+              <p className="font-semibold ">{formatDateToMMDameDDYYYY(session.date)}</p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
             <Stethoscope className="w-5 h-5 text-primary mt-1" />
             <div>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Motivo de visita</p>
-              <p className="font-semibold dark:text-slate-200">{session.reasonForVisit}</p>
+              <p className="text-sm text-ink-muted">Motivo de visita</p>
+              <p className="font-semibold ">{session.reasonForVisit}</p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
             <FileText className="w-5 h-5 text-primary mt-1" />
             <div>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Notas clínicas</p>
-              <p className="dark:text-slate-300 whitespace-pre-wrap">{session.clinicalNotes}</p>
+              <p className="text-sm text-ink-muted">Notas clínicas</p>
+              <p className="text-ink-muted whitespace-pre-wrap">{session.clinicalNotes}</p>
             </div>
           </div>
         </Card>
       )}
 
       {!session && (
-        <Card className="p-6 text-center text-slate-500 dark:text-slate-400">
+        <Card className="p-6 text-center text-ink-muted">
           Cargando detalle de consulta...
         </Card>
       )}

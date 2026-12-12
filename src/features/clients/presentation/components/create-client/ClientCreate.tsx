@@ -70,7 +70,7 @@ export default function ClientCreate(
       {error && (
         <div className="flex gap-2 mt-4 bg-red-100 py-2 px-6 rounded-lg text-red-600">
           <Info />
-          <p role="alert" className="text-black">
+          <p role="alert" className="text-ink">
             {error}
           </p>
         </div>

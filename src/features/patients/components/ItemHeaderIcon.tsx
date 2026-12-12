@@ -5,8 +5,8 @@ export default function ItemHeaderIcon({ icon: Icon, label, value, className }: 
         <div className={`${className} flex mt-3 mb-3 items-center gap-2 min-w-0`}>
             <RoundedIcon icon={Icon} />
             <div className="min-w-0">
-                <p className="text-sm font-medium dark:text-slate-400 truncate">{label}</p>
-                <p className="dark:text-slate-200 truncate">{value}</p>
+                <p className="text-sm text-ink-muted font-medium truncate">{label}</p>
+                <p className=" truncate">{value}</p>
             </div>
         </div>
     )

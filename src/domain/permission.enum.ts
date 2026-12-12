@@ -12,6 +12,7 @@ export const PermissionAction = {
 export type PermissionAction = (typeof PermissionAction)[keyof typeof PermissionAction];
 
 export const PermissionResource = {
+  Dashboard: "dashboard",
   Appointments: "appointments",
   Patients: "patients",
   PatientsTreatmentPlans: "patientstreatmentplans",

@@ -2,9 +2,9 @@ import api from "../../api/api";
 import { ENDPOINTS } from "../../api/endpoints";
 import type { PaginatedResponse } from "../../domain/paginatedResponse";
 import type { InvoicePrint } from "../../domain/invoicePrint.type";
-import { createCatalogService } from "../../shared/base-service/baseCatalogService";
+import { createCatalogService, type GetParams } from "../../shared/base-service/baseCatalogService";
 import type { CustomerDashboard } from "../customer/customer.type";
-import type { PaymentDTO } from "../payment/payment.type";
+import type { CustomerPayment, PaymentDTO } from "../payment/payment.type";
 import type { CustomerInvoiceDTO } from "./customerinvoice.dto.type";
 import type { Invoice, InvoiceInfoDTO } from "./invoice.types";
 
@@ -38,5 +38,18 @@ export const InvoiceService =  {
     print: async (id: number): Promise<InvoicePrint> => {
         const { data } = await api.get<InvoicePrint>(`${method}${id}/print`);
         return data;
-    }
+    },
+    getPendingBalance: async ({ page, search, size }: GetParams): Promise<PaginatedResponse<CustomerPayment>> => {
+        const params = new URLSearchParams({
+                pageNumber: String(page),
+                pageSize: String(size??15),
+                search: String(search)
+            });
+
+            const { data } = await api.get(
+                `${method}pending-balance?${params}`
+            );
+
+            return data;
+    },
 }

@@ -3,6 +3,7 @@ import { InvoiceService } from "../../../services/invoice/invoice.service";
 import type { PaginatedResponse } from "../../../domain/paginatedResponse";
 import type { CustomerInvoiceDTO } from "../../../services/invoice/customerinvoice.dto.type";
 import type { CustomerDashboard } from "../../../services/customer/customer.type";
+import { ASSETS_URLS } from "@/config/constants";
 
 export const useCustomerInvoice = () => {
     const [dashboardData, setDashboardData] = useState<CustomerDashboard[]>();
@@ -69,6 +70,12 @@ export const useCustomerInvoice = () => {
         }, 500);
     }
 
+    const avatarUrl = (avatar: string) => (
+        avatar && !avatar.includes("null")
+          ? `${ASSETS_URLS.avatars}${avatar}`
+          : undefined
+      );
+
     return {
         data,
         dashboardData,
@@ -90,6 +97,7 @@ export const useCustomerInvoice = () => {
             setCustomer,
             setInvoiceId,
             setSearch,
+            avatarUrl
         }
     };
 }

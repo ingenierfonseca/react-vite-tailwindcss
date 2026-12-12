@@ -52,7 +52,7 @@ export function getStatusColor(statusId: number): string {
         case AppointmentStatus.COMPLETED: return "bg-blue-100 border-blue-300 text-blue-800"
         case AppointmentStatus.NO_SHOW: return "bg-gray-100 border-gray-300 text-gray-800"
         case AppointmentStatus.RESCHEDULED: return "bg-purple-100 border-purple-300 text-purple-800"
-        default: return "bg-slate-100 border-slate-300 text-slate-800"
+        default: return "bg-slate-100 border-border text-ink"
     }
 }
 

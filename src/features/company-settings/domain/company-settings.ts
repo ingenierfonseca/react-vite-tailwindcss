@@ -228,9 +228,9 @@ export function validateCompanySettings(settings: CompanySettings): string | nul
   const workdayEnd = toMinutes(region.workdayEndTime);
   if (workdayStart === null || workdayEnd === null) return "La hora de inicio y fin de la jornada deben tener formato HH:mm.";
   if (workdayEnd <= workdayStart) return "La hora de fin de la jornada debe ser posterior a la hora de inicio.";
-  if (Math.abs((workdayEnd - workdayStart) / 60 - region.workingHoursPerDay) > 0.01) {
+  /*if (Math.abs((workdayEnd - workdayStart) / 60 - region.workingHoursPerDay) > 0.01) {
     return "Las horas por día deben coincidir con la jornada (hora de fin menos hora de inicio).";
-  }
+  }*/
 
   for (const field of BRAND_COLOR_FIELDS) {
     const keys = [field.key, field.darkKey].filter((key): key is NonNullable<typeof key> => Boolean(key));

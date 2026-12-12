@@ -91,7 +91,7 @@ export function CancelButtonApp({ label, onClick, disabled = false }: ButtonSave
             type="button"
             disabled={disabled}
             onClick={onClick}
-            className="flex items-center justify-center gap-2 rounded-lg border border-primary text-sm font-medium px-3 py-2 cursor-pointer hover:bg-slate-50"
+            className="flex items-center justify-center gap-2 rounded-lg border border-primary text-sm text-ink-muted font-medium px-3 py-2 cursor-pointer hover:bg-surface-muted dark:border-primary-dark"
         >
             <X />
             {label}
@@ -101,7 +101,7 @@ export function CancelButtonApp({ label, onClick, disabled = false }: ButtonSave
 
 export function EditIconButtonApp({ onClick }: ButtonSaveAppProps) {
     return (
-        <button type="button" onClick={onClick} className="rounded-full border border-gray-300 p-1.5 hover:border-gray-400 dark:border-slate-700 dark:hover:border-slate-800 cursor-pointer">
+        <button type="button" onClick={onClick} className="rounded-full text-ink-muted border border-border p-1.5 hover:border-gray-400 dark:hover:border-slate-800 cursor-pointer">
             <Edit size={16} />
         </button>
     )

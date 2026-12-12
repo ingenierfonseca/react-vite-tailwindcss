@@ -24,19 +24,19 @@ export const ConfirmDialog = ({
             <AlertDialog.Overlay className="fixed inset-0 z-100 bg-black/50 grid place-items-center p-4 data-[state=open]:animate-overlayShow">
                 
                 <AlertDialog.Content 
-                    className="fixed left-1/2 top-1/2 z-50 max-h-[85vh] w-[95vw] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-gray-100 p-6 shadow-xl focus:outline-none dark:bg-slate-900 data-[state=open]:animate-contentShow"
+                    className="fixed left-1/2 top-1/2 z-50 max-h-[85vh] w-[95vw] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-gray-100 p-6 shadow-xl focus:outline-none  data-[state=open]:animate-contentShow"
                 >
-                    <AlertDialog.Title className="m-0 text-lg font-semibold text-slate-900 dark:text-slate-100">
+                    <AlertDialog.Title className="m-0 text-lg font-semibold text-ink">
                         {title}
                     </AlertDialog.Title>
                     
-                    <AlertDialog.Description className="mb-6 mt-3 text-sm leading-normal text-slate-600 dark:text-slate-400">
+                    <AlertDialog.Description className="mb-6 mt-3 text-sm leading-normal text-ink-muted">
                         {description}
                     </AlertDialog.Description>
                     
                     <div className="flex justify-end gap-3">
                         <AlertDialog.Cancel asChild>
-                            <button className="inline-flex h-10 items-center justify-center px-4 text-sm font-medium text-slate-700 focus:outline-none dark:text-slate-300 cursor-pointer select-none">
+                            <button className="inline-flex h-10 items-center justify-center px-4 text-sm font-medium text-ink focus:outline-none cursor-pointer select-none">
                                 Cancelar
                             </button>
                         </AlertDialog.Cancel>

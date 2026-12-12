@@ -128,13 +128,13 @@ export function calculateMonthsBetweenDates(startDate: string, endDate: string):
   return yearsDifference * 12 + monthsDifference;
 }
 
-function getMonthName(monthIndex: number, locale = "es-ES", monthFormat: "long" | "short" = "long"): string {
+/*function getMonthName(monthIndex: number, locale = "es-ES", monthFormat: "long" | "short" = "long"): string {
   const date = new Date(Date.UTC(2026, monthIndex, 1));
   return new Intl.DateTimeFormat(locale, {
     month: monthFormat,
     timeZone: "UTC",
   }).format(date);
-}
+}*/
 
 export function formatMonthFromDate(input: Date | string | number, locale = "es-ES"): string {
   const date = input instanceof Date ? input : new Date(input);

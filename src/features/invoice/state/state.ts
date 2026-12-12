@@ -33,8 +33,8 @@ export const PaymentType = Object.freeze({
 
 export const PaymentTypeLabels = {
     [PaymentType.CASH]: "Efectivo",
-    [PaymentType.CARD]: "Tarjeta de Credito/Debito",
-    [PaymentType.TRANSFER]: "Transferencia Bancaria"
+    [PaymentType.CARD]: "Tarjeta",
+    [PaymentType.TRANSFER]: "Transferencia"
 };
 
 export const PaymentTypes = [

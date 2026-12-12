@@ -33,7 +33,7 @@ export const useSessionPlanStepper = (
         const isValid = await trigger(config.fields);
 
         if (!isValid) {
-            console.log("fields", config.fields)
+            //console.log("fields", config.fields)
             showError(config.fields)
         }
 
@@ -58,5 +58,6 @@ export const useSessionPlanStepper = (
         next,
         back,
         goTo,
+        setStep
     };
 };

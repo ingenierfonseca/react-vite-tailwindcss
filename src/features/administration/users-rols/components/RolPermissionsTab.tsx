@@ -48,7 +48,7 @@ export default function RolPermissionsTab() {
 
     return (
         <div className="px-4" >
-            <p className="text-black font-bold text-[14px] mb-1" > ROLES </p>
+            <p className="text-ink font-bold text-[14px] mb-1" > ROLES </p>
             <div className="flex gap-3 items-stretch" >
                 <div className="w-78 shrink-0" >
                     <div className="pb-0" >
@@ -62,19 +62,19 @@ export default function RolPermissionsTab() {
                                                 key={role.id}
                                                 onClick={() => setSelectedRoleId(role.id)}
                                                 className={`px-3 py-3 rounded-lg cursor-pointer text-sm border-2 transition-colors ${selectedRoleId === role.id
-                                                    ? "border-primary dark:bg-blue-900/40"
-                                                    : "border-slate-100 hover:border-slate-300"
+                                                    ? "border-primary dark:bg-primary/70"
+                                                    : "border-border"
                                                     } ${savingRoleId === role.id ? "opacity-50" : ""}`}
                                             >
-                                                <p className="text-black font-semibold" > {role.name} </p>
-                                                <p className="text-xs" >{role.description}</p>
+                                                <p className="text-ink font-semibold" > {role.name} </p>
+                                                <p className="text-xs text-ink-muted" >{role.description}</p>
 
-                                                <div className="flex gap-3 text-xs mt-3 border-t border-slate-200 pt-2" >
-                                                    <div className="flex items-center gap-2" >
+                                                <div className="flex gap-3 text-xs mt-3 border-t border-border pt-2" >
+                                                    <div className="flex items-center gap-2 text-ink-muted" >
                                                         <Users size={16} />
                                                         <span >{role.countUsers} usuarios</span>
                                                     </div>
-                                                    <div className="flex items-center gap-2" >
+                                                    <div className="flex items-center gap-2 text-ink-muted" >
                                                         <KeyRound size={16} />
                                                         <span>{role.assignedPermissions} de {role.totalPermissions} permisos</span>
                                                     </div>
@@ -101,13 +101,13 @@ export default function RolPermissionsTab() {
                         )
                     }
                 </div>
-                <div className="flex flex-1 flex-col rounded-lg border border-slate-200 dark:border-slate-700 min-w-0" >
+                <div className="flex flex-1 flex-col rounded-lg border border-border min-w-0" >
                     <div className="flex flex-col p-4 gap-3">
-                        <p className="text-black text-l font-semibold">Permisos {selectedRoleName}</p>
-                        <p className="text-sm">{selectedRoleId === 1 || selectedRoleId === 2 ? "Función del sistema - solo lectura." : ""}</p>
+                        <p className="text-ink text-l font-semibold">Permisos {selectedRoleName}</p>
+                        <p className="text-sm text-ink-muted">{selectedRoleId === 1 || selectedRoleId === 2 ? "Función del sistema - solo lectura." : ""}</p>
                     </div>
                     {(selectedRoleId === 1 || selectedRoleId === 2) && (
-                        <div className="flex px-4 py-2 gap-3 text-xs bg-slate-200">
+                        <div className="flex px-4 py-2 gap-3 text-xs text-ink-muted bg-surface-muted">
                             <Lock size={15} /> Este es un rol de sistema, sus permisos estan bloqueados y no se pueden editar.
                         </div>
                     )}
@@ -129,7 +129,7 @@ export default function RolPermissionsTab() {
                                     </div>
                                 )
                             ) : (
-                                <p className="text-slate-500 dark:text-slate-400 text-sm" >
+                                <p className="text-ink-muted text-sm" >
                                     Seleccione un rol para ver sus permisos.
                                 </p>
                             )}

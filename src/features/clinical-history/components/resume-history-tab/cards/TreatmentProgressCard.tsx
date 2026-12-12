@@ -22,37 +22,37 @@ export default function TreatmentProgressCard({ progress, treatment }: Treatment
         <Card className="flex-[1_1_450px] min-w-0">
             <CardContent className="p-4 space-y-4">
                 <div className="flex items-center justify-between">
-                    <h2 className="text-lg font-medium dark:text-slate-200">Progreso del tratamiento</h2>
+                    <h2 className="text-lg font-medium ">Progreso del tratamiento</h2>
                 </div>
                 <div className="flex gap-3 md:gap-10">
                     <ProgressComponent size={150} sizeText={30} value={progress.percentage} label="Completado" />
                     <div className="w-full flex flex-col gap-3">
                         <div className="flex">
                             <div className="flex-1">
-                                <p className="dark:text-slate-400">Tiempo transcurrido</p>
-                                <p className="text-md font-medium text-black md:text-lg dark:text-slate-200">
+                                <p className="text-ink-muted">Tiempo transcurrido</p>
+                                <p className="text-md font-medium text-ink md:text-lg ">
                                     {progress.transcurredMonths} {progress.transcurredMonths === 1 ? "mes" : "meses"}
                                 </p>
                             </div>
                             <div className="flex-1">
-                                <p className="dark:text-slate-400">Tiempo estimado</p>
-                                <p className="text-md md:text-lg font-medium text-black dark:text-slate-200">
+                                <p className="text-ink-muted">Tiempo estimado</p>
+                                <p className="text-md md:text-lg font-medium text-ink ">
                                     {progress.estimatedMonths} {progress.estimatedMonths === 1 ? "mes" : "meses"}
                                 </p>
                             </div>
                         </div>
                         <div>
-                            <p className="dark:text-slate-400">Siguiente objetivo</p>
-                            <p className="text-md font-medium text-black dark:text-slate-200">
+                            <p className="text-ink-muted">Siguiente objetivo</p>
+                            <p className="text-md font-medium text-ink ">
                                 {progress.nextPlan?.templateItem.name || "Ninguno"}
                             </p>
                         </div>
                         <div className="flex flex-col">
-                            <p className="text-md font-medium text-black dark:text-slate-200">
+                            <p className="text-md font-medium text-ink ">
                                 {progress.currentPlan?.templateItem.name || "Ninguno"}
                             </p>
                             <Progress value={progress.percentage} />
-                            <p className="ml-auto dark:text-slate-400">
+                            <p className="ml-auto text-ink-muted">
                                 {progress.currentId} de {treatment.items.length} etapas completadas
                             </p>
                         </div>

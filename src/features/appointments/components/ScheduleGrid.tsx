@@ -40,7 +40,7 @@ export default function ScheduleGrid({ days, appointments, columns, columnOf, wo
 
     if (columns.length === 0) {
         return (
-            <div className="p-12 text-center text-sm text-slate-500">
+            <div className="p-12 text-center text-sm text-ink-muted">
                 No hay columnas para mostrar. Registra doctores o recursos para ver la agenda.
             </div>
         )
@@ -63,15 +63,15 @@ export default function ScheduleGrid({ days, appointments, columns, columnOf, wo
     return (
         <div className="overflow-x-auto">
             <div className="inline-flex min-w-full">
-                <div className="w-20 shrink-0 sticky left-0 z-30 bg-surface-muted dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700">
-                    <div className="h-12 flex items-center justify-center border-b border-slate-200 dark:border-slate-700 text-slate-400">
+                <div className="w-20 shrink-0 sticky left-0 z-30 bg-surface-muted border-r border-border">
+                    <div className="h-12 flex items-center justify-center border-b border-border text-ink-muted">
                         <Timer size={16} />
                     </div>
                     <div className="relative" style={{ height }}>
                         {marks.map((minutes) => (
                             <span
                                 key={minutes}
-                                className="absolute right-2 -translate-y-1/2 text-xs text-slate-400"
+                                className="absolute right-2 -translate-y-1/2 text-xs text-ink-muted"
                                 style={{ top: minutesToTop(minutes, workday) }}
                             >
                                 {minutesToLabel(minutes)}
@@ -93,12 +93,12 @@ export default function ScheduleGrid({ days, appointments, columns, columnOf, wo
                     const isToday = dateKey === todayKey
 
                     return (
-                        <div key={dateKey} className="relative flex-1 flex border-l border-slate-200 dark:border-slate-700">
+                        <div key={dateKey} className="relative flex-1 flex border-l border-border">
                             <div className="absolute inset-x-0 top-12 pointer-events-none" style={{ height }}>
                                 {marks.map((minutes) => (
                                     <div
                                         key={minutes}
-                                        className="absolute inset-x-0 border-t border-slate-100 dark:border-slate-700/60"
+                                        className="absolute inset-x-0 border-t border-border"
                                         style={{ top: minutesToTop(minutes, workday) }}
                                     />
                                 ))}
@@ -120,10 +120,10 @@ export default function ScheduleGrid({ days, appointments, columns, columnOf, wo
 
                             <div className="flex-1 flex flex-col">
                                 <div
-                                    className="h-12 flex-1 flex items-center border-b border-slate-200 dark:border-slate-700 bg-surface-muted dark:bg-slate-800 px-2 text-xs font-semibold text-slate-600 dark:text-slate-300"
+                                    className="h-12 flex-1 flex items-center border-b border-border bg-surface-muted px-2 text-xs font-semibold text-ink-muted"
                                     
                                 >
-                                    <span className={isToday ? "text-primary" : ""}>
+                                    <span className={isToday ? "text-primary dark:text-ink" : ""}>
                                         {day.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" })}
                                     </span>
                                 </div>
@@ -138,7 +138,7 @@ export default function ScheduleGrid({ days, appointments, columns, columnOf, wo
                                         return (
                                             <div
                                                 key={column.id}
-                                                className="flex-1 relative border-r border-slate-100 dark:border-slate-700/50"
+                                                className="flex-1 relative border-r border-border"
                                                 style={{ height }}
                                             >
                                                 {positioned.map(({ appointment, top, height: blockHeight, lane, laneCount, outsideWorkday }) => {

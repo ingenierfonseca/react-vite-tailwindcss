@@ -9,7 +9,7 @@ import { PermissionAction, PermissionResource } from "@/domain/permission.enum";
 import { creditModule } from "@/app/composition/credit";
 import type { CreateCollectionAction, CreditLoanListItem, LoanCollectionAction } from "../domain/credit.types";
 
-const inputClass = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950";
+const inputClass = "w-full rounded-lg border-border bg-white px-3 py-2 text-sm  dark:bg-slate-950";
 
 function emptyAction(): CreateCollectionAction {
   return { actionType: "Call", outcome: "", notes: "" };
@@ -80,31 +80,31 @@ export default function CreditCollectionsPage() {
   return (
     <PageComponent title="Cobranza" description="Gestiona préstamos vencidos, contactos y promesas de pago." textButton="" onclick={() => {}} showButton={false}>
       {error && <div role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>}
-      {loading ? <p className="py-8 text-center text-sm text-slate-500">Cargando cartera vencida…</p> : loans.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700"><ClipboardList className="mx-auto mb-3 size-8 text-primary" /><p className="font-semibold">No hay préstamos vencidos</p></div>
+      {loading ? <p className="py-8 text-center text-sm text-ink-muted">Cargando cartera vencida…</p> : loans.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-border p-10 text-center "><ClipboardList className="mx-auto mb-3 size-8 text-primary" /><p className="font-semibold">No hay préstamos vencidos</p></div>
       ) : (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.8fr)]">
-          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <header className="border-b border-slate-200 p-4 font-semibold dark:border-slate-800">Cola de cobranza · {loans.length}</header>
+          <section className="overflow-hidden rounded-xl border-border bg-white  ">
+            <header className="border-b border-border p-4 font-semibold ">Cola de cobranza · {loans.length}</header>
             <ul className="divide-y divide-slate-200 dark:divide-slate-800">
-              {loans.map((loan) => <li key={loan.id}><button type="button" onClick={() => void openLoan(loan)} className={`w-full p-4 text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 ${selectedLoan?.id === loan.id ? "bg-primary/5" : ""}`}>
-                <div className="flex items-start justify-between gap-3"><div><p className="font-semibold">{loan.customerName}</p><p className="text-xs text-slate-500">{loan.loanNumber} · {loan.productName}</p></div><span className="rounded-full bg-rose-100 px-2 py-1 text-xs font-semibold text-rose-700">{loan.daysPastDue} días</span></div>
+              {loans.map((loan) => <li key={loan.id}><button type="button" onClick={() => void openLoan(loan)} className={`w-full p-4 text-left hover:bg-surface-muted ${selectedLoan?.id === loan.id ? "bg-primary/5" : ""}`}>
+                <div className="flex items-start justify-between gap-3"><div><p className="font-semibold">{loan.customerName}</p><p className="text-xs text-ink-muted">{loan.loanNumber} · {loan.productName}</p></div><span className="rounded-full bg-rose-100 px-2 py-1 text-xs font-semibold text-rose-700">{loan.daysPastDue} días</span></div>
                 <div className="mt-3 flex justify-between text-sm"><span>Saldo principal</span><strong>{loan.currencyCode} {loan.outstandingPrincipal.toLocaleString()}</strong></div>
                 <div className="flex justify-between text-sm text-rose-600"><span>Vencido</span><strong>{loan.currencyCode} {loan.overdueAmount.toLocaleString()}</strong></div>
               </button></li>)}
             </ul>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            {!selectedLoan ? <div className="flex h-full min-h-56 flex-col items-center justify-center p-6 text-center text-slate-500"><PhoneCall className="mb-3 size-7" /><p>Selecciona un préstamo para revisar y registrar gestiones.</p></div> : <>
-              <header className="flex items-center justify-between gap-3 border-b border-slate-200 p-4 dark:border-slate-800"><div><h2 className="font-semibold">{selectedLoan.customerName}</h2><p className="text-xs text-slate-500">{selectedLoan.loanNumber} · {selectedLoan.daysPastDue} días de mora</p></div>{canManage && <button type="button" onClick={() => { setDraft(emptyAction()); setIsFormOpen(true); }} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white">Registrar gestión</button>}</header>
+          <section className="rounded-xl border-border bg-white  ">
+            {!selectedLoan ? <div className="flex h-full min-h-56 flex-col items-center justify-center p-6 text-center text-ink-muted"><PhoneCall className="mb-3 size-7" /><p>Selecciona un préstamo para revisar y registrar gestiones.</p></div> : <>
+              <header className="flex items-center justify-between gap-3 border-b border-border p-4 "><div><h2 className="font-semibold">{selectedLoan.customerName}</h2><p className="text-xs text-ink-muted">{selectedLoan.loanNumber} · {selectedLoan.daysPastDue} días de mora</p></div>{canManage && <button type="button" onClick={() => { setDraft(emptyAction()); setIsFormOpen(true); }} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white">Registrar gestión</button>}</header>
               <div className="max-h-[65vh] overflow-y-auto p-4">
-                {actions.length === 0 ? <p className="text-sm text-slate-500">No hay gestiones registradas.</p> : <ol className="space-y-3">
+                {actions.length === 0 ? <p className="text-sm text-ink-muted">No hay gestiones registradas.</p> : <ol className="space-y-3">
                   {actions.map((action) => <li key={action.id} className="border-l-2 border-primary/40 pl-3">
-                    <div className="flex justify-between gap-2"><strong className="text-sm">{action.actionType} · {action.outcome}</strong><span className="text-xs text-slate-500">{new Date(action.createdAtUtc).toLocaleString()}</span></div>
-                    {action.notes && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{action.notes}</p>}
+                    <div className="flex justify-between gap-2"><strong className="text-sm">{action.actionType} · {action.outcome}</strong><span className="text-xs text-ink-muted">{new Date(action.createdAtUtc).toLocaleString()}</span></div>
+                    {action.notes && <p className="mt-1 text-sm text-ink-muted">{action.notes}</p>}
                     {action.promiseDate && <p className="mt-1 text-xs text-amber-700">Promesa: {new Date(action.promiseDate).toLocaleDateString()} · {selectedLoan.currencyCode} {action.promiseAmount?.toLocaleString()}</p>}
-                    {action.nextContactAtUtc && <p className="mt-1 text-xs text-slate-500">Próximo contacto: {new Date(action.nextContactAtUtc).toLocaleString()}</p>}
+                    {action.nextContactAtUtc && <p className="mt-1 text-xs text-ink-muted">Próximo contacto: {new Date(action.nextContactAtUtc).toLocaleString()}</p>}
                   </li>)}
                 </ol>}
               </div>

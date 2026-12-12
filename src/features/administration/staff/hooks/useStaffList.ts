@@ -36,7 +36,6 @@ export const useStaffList = () => {
     const closeWaiters = useRef<Array<() => void>>([]);
     const [panel, setPanel] = useState<PanelState>(null);
     const animationFrame = useRef<number | null>(null);
-    const panelClassName = "dark:bg-slate-800";
     const panelWidthClassName = "md:w-7/12 md:max-w-none";
 
     const resolveCloseWaiters = useCallback(() => {
@@ -97,5 +96,5 @@ export const useStaffList = () => {
           : undefined
     );
 
-    return { setItem, general: {...rest}, avatarUrl, closePanel, openCreate, openEdit, showPanel, panel, panelClassName, panelWidthClassName, panelVisible };
+    return { setItem, general: {...rest}, avatarUrl, closePanel, openCreate, openEdit, showPanel, panel, panelWidthClassName, panelVisible };
 };

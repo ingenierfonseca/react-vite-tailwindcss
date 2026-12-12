@@ -1,7 +1,6 @@
 import PageComponent from "@/shared/components/commons/PageComponent";
 import DashboardCard from "@/shared/components/dashboard/DashboardCard";
 import AvatarInfo from "@/shared/components/commons/AvatarInfo";
-import { Receipt } from "lucide-react";
 import PatientBillInfo from "../components/PatientBillInfo";
 import { useCustomerInvoice } from "../hooks/customerInvoice.hook";
 import { formatNumber } from "@/shared/utils/number.util";
@@ -9,7 +8,6 @@ import type { CustomerInvoiceDTO } from "../../../services/invoice/customerinvoi
 import InvoiceDetail from "../components/InvoiceDetail";
 import { formatDateToMMDameDDYYYY } from "@/shared/utils/date.util";
 import type { Invoice } from "../../../services/invoice/invoice.types";
-import { ASSETS_URLS } from "../../../config/constants";
 
 export default function Invoice() {
     const { 
@@ -46,7 +44,7 @@ export default function Invoice() {
                                 iconColor: "text-primary",
                                 textColor: "text-blue-500",
                                 color: "from-blue-400 to-blue-600",
-                                icon: Receipt
+                                icon: 'Receipt'
                             }}
                             iconClassName="hidden md:block" />
                     ))}
@@ -55,10 +53,10 @@ export default function Invoice() {
             >
 
             {data && data.data && data?.data.map((customer) => (
-                <div key={customer!.id} className="flex flex-col text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md bg-white my-3 py-2 dark:bg-slate-800 shadow-md active:scale-[0,98] transition-transform">
+                <div key={customer!.id} className="flex flex-col hover:bg-surface-muted rounded-md bg-surface my-3 py-2 shadow-md active:scale-[0,98] transition-transform">
                     <div className="flex w-full px-4">
                         <AvatarInfo className="min-w-0"
-                            avatar={`${ASSETS_URLS.avatars}/${customer!.avatar}`}
+                            avatar={actions.avatarUrl(customer!.avatar)}
                             firstName={customer!.firstName}
                             lastName={customer!.lastName}
                             title={`Ultimo Pago: ${customer!.lastPayment ? formatDateToMMDameDDYYYY(customer!.lastPayment) : 'Sin registros'}`}
@@ -76,7 +74,7 @@ export default function Invoice() {
                             {customer && (
                                 <p className={`sm:text-lg md:text-2xl font-semibold ${getColorByPendingCount(customer!)} flex justify-end`}>{customer.currency}{formatNumber(customer.balance)}</p>
                             )}
-                            <p className="text-sm md:text-lg text-slate-600 dark:text-slate-400 flex justify-end whitespace-nowrap truncate">Deuda  Total</p>
+                            <p className="text-sm md:text-lg text-ink-muted flex justify-end whitespace-nowrap truncate">Deuda  Total</p>
                         </div>
                     </div>
                     <div className="flex w-full px-4">
@@ -96,7 +94,7 @@ export default function Invoice() {
             ))}
 
             <div
-                className={`fixed top-0 right-0 h-full w-full md:w-7/12 bg-white dark:bg-slate-800 shadow-2xl z-50        
+                className={`fixed top-0 right-0 h-full w-full md:w-7/12 bg-surface shadow-2xl z-50        
                     transform transition-transform duration-500 ease-in-out 
                     ${isOpenTransitionRight ? 'translate-x-0' : 'translate-x-full'
                 }`}

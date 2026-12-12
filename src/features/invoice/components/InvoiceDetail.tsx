@@ -115,10 +115,10 @@ export default function InvoiceDetail({ setIsOpen, reload, idParam }: InvoiceDet
             />
             <div className="h-0.5 bg-slate-200 mt-3 mb-3 dark:bg-slate-600" />
             <div className="flex flex-col px-4 py-3">
-                <p className="font-bold text-md dark:text-slate-100">Detalle de la Factura</p>
+                <p className="font-bold text-md text-ink">Detalle de la Factura</p>
                 <div className="flex flex-col lg:flex-row mt-2">
                     <div className="flex-1 flex-col">
-                        <div className="flex p-2 text-sm font-semibold rounded-lg bg-slate-100 text-black/50 dark:bg-slate-700/30 dark:text-white">
+                        <div className="flex p-2 text-sm font-semibold rounded-lg bg-slate-100 text-ink dark:bg-slate-700/30 ">
                             {headers.map((header) => (
                                 <span key={header.header} className={header.className}>{header.header}</span>
                             ))}
@@ -132,7 +132,7 @@ export default function InvoiceDetail({ setIsOpen, reload, idParam }: InvoiceDet
                                     <span className="flex-1 hidden md:block">{item.discount}</span>
                                     <span className="flex-1">{currency?.symbol}{calculateLineTotal(item)}</span>
                                     <span className="flex-1 text-right">
-                                        <button className="cursor-pointer w-fit p-2 border dark:border-slate-600 dark:hover:bg-slate-700" onClick={() => handleRemoveItem(index)} disabled={disabled}>
+                                        <button className="cursor-pointer w-fit p-2 border border-border dark:hover:bg-slate-700" onClick={() => handleRemoveItem(index)} disabled={disabled}>
                                             <Trash2 size={18} />
                                         </button>
                                     </span>
@@ -151,15 +151,15 @@ export default function InvoiceDetail({ setIsOpen, reload, idParam }: InvoiceDet
                             }}
                         />
                     </div>
-                    <div className="lg:w-50 h-fit border border-slate-200 bg-slate-50 ml-2 text-sm dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400">
-                        <div className="border-b-2 border-slate-200 dark:border-slate-600 flex justify-between p-2.5"><span>SubTotal</span><span>{currency?.symbol}{invoice !== null ? calculateTotal() : "0.00"}</span></div>
-                        <div className="border-b-2 border-slate-200 dark:border-slate-600 flex justify-between p-2.5"><span>IVA (0%)</span><span>{currency?.symbol}{invoice !== null ? formatNumber(invoice?.taxTotal) : "0.00"}</span></div>
+                    <div className="lg:w-50 h-fit border-border bg-slate-50 ml-2 text-sm text-ink-muted">
+                        <div className="border-b-2 border-border flex justify-between p-2.5"><span>SubTotal</span><span>{currency?.symbol}{invoice !== null ? calculateTotal() : "0.00"}</span></div>
+                        <div className="border-b-2 border-border flex justify-between p-2.5"><span>IVA (0%)</span><span>{currency?.symbol}{invoice !== null ? formatNumber(invoice?.taxTotal) : "0.00"}</span></div>
                         <div className="flex justify-between p-2.5 bg-primary/5"><span className="text-primary font-semibold">Total</span><span className="text-primary font-semibold">{currency?.symbol}{invoice !== null ? calculateTotal() : "0.00"}</span></div>
                     </div>
                 </div>
             </div>
             <div className="flex justify-end px-4 gap-1 pb-3">
-                <button className={`disabled:opacity-50 ${cn(theme.button.base)} rounded-sm dark:bg-slate-700/50 dark:border-slate-600 dark:text-white dark:hover:bg-slate-700 mt-4 text-sm font-medium`}
+                <button className={`disabled:opacity-50 ${cn(theme.button.base)} rounded-sm dark:bg-slate-700/50 dark:border-slate-600  dark:hover:bg-slate-700 mt-4 text-sm font-medium`}
                     disabled={loading}
                     onClick={() => setIsOpen(false)}>
                     Cancelar

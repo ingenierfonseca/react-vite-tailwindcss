@@ -159,18 +159,18 @@ export default function AddAppointmentModal({ isOpen, onClose, onSuccess }: AddA
             clickBtnConfirm={handleSubmit}
         >
             <div className="space-y-4">
-                <p className="text-sm text-slate-500 dark:text-slate-400">Completa los datos para agendar una nueva cita</p>
-                <fieldset className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 border border-slate-200 dark:border-slate-700 rounded-xl">
+                <p className="text-sm text-ink-muted">Completa los datos para agendar una nueva cita</p>
+                <fieldset className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 border-border rounded-xl">
                     <div className="md:col-span-2">
-                        <p className="text-xs font-semibold text-slate-500 mb-1">Paciente</p>
+                        <p className="text-xs font-semibold text-ink-muted mb-1">Paciente</p>
                         <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" />
                             <input
                                 type="text"
                                 placeholder="Buscar paciente..."
                                 value={patientQuery}
                                 onChange={(e) => { setPatientQuery(e.target.value); loadPatients(e.target.value) }}
-                                className="w-full pl-9 pr-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg text-sm bg-white dark:bg-slate-700 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                                className="w-full pl-9 pr-3 py-2 border-border rounded-lg text-sm bg-surface text-ink-muted  focus:outline-none focus:ring-2 focus:ring-primary/50"
                             />
                         </div>
                         {patients.length > 0 && (
@@ -178,7 +178,7 @@ export default function AddAppointmentModal({ isOpen, onClose, onSuccess }: AddA
                                 size={4}
                                 value={selectedPatient}
                                 onChange={(e) => setSelectedPatient(e.target.value)}
-                                className="w-full mt-1 border border-slate-200 dark:border-slate-600 rounded-lg text-sm bg-white dark:bg-slate-700 text-slate-800 dark:text-white focus:outline-none"
+                                className="w-full mt-1 border-border rounded-lg text-sm bg-white dark:bg-slate-700 text-ink  focus:outline-none"
                             >
                                 {patients.map((p) => (
                                     <option key={p.id} value={p.id} className="p-1">{p.value}</option>
@@ -194,22 +194,22 @@ export default function AddAppointmentModal({ isOpen, onClose, onSuccess }: AddA
                     <CalendarApp title="Fecha" value={date} onChange={setDate} />
 
                     <div className="flex flex-col flex-1">
-                        <p className="font-bold p-1 text-xs text-black">Hora de inicio</p>
+                        <p className="font-bold p-1 text-xs text-ink">Hora de inicio</p>
                         <input
                             type="time"
                             value={startTime}
                             onChange={(e) => setStartTime(e.target.value)}
-                            className="w-full px-3 py-2 appearance-none border border-slate-300 bg-white/80 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                            className="w-full px-3 py-2 appearance-none border-border bg-white/80 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                         />
                     </div>
 
                     <div className="flex flex-col flex-1">
-                        <p className="font-bold p-1 text-xs text-black">Hora de fin</p>
+                        <p className="font-bold p-1 text-xs text-ink">Hora de fin</p>
                         <input
                             type="time"
                             value={computedEndTime}
                             readOnly
-                            className="w-full px-3 py-2 border border-slate-300 bg-slate-100 dark:bg-slate-700 rounded-lg text-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                            className="w-full px-3 py-2 border-border bg-slate-100 dark:bg-slate-700 rounded-lg text-sm text-ink-muted cursor-not-allowed"
                         />
                     </div>
 

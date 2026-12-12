@@ -32,7 +32,7 @@ const ACTION_CONFIG = {
 const STATUS_STYLE_STRATEGY = {
     [PlanStatus.COMPLETED]: { className: "bg-green-400/10 text-green-600", icon: <CheckIcon className="w-4 h-4" /> },
     [PlanStatus.PENDING]: { className: "bg-yellow-400/10 text-yellow-600", icon: <Clock className="w-4 h-4" /> },
-    [PlanStatus.INPROCESS]: { className: "bg-slate-300 dark:bg-slate-600 text-black dark:text-slate-200", icon: <Loader className="w-4 h-4" /> }
+    [PlanStatus.INPROCESS]: { className: "bg-slate-300 dark:bg-slate-600 text-ink ", icon: <Loader className="w-4 h-4" /> }
 } as const;
 
 interface EvolutionTabProps {
@@ -46,19 +46,19 @@ export default function EvolutionTab({ sessionPlan, setSessionPlan }: EvolutionT
     return (
         <div className="flex flex-col gap-4">
             <Card className="p-3">
-                <p className="text-2xl font-medium dark:text-slate-200">Tratamiento en curso</p>
-                <p className="text-lg text-black dark:text-slate-400">{sessionPlan?.name}</p>
+                <p className="text-2xl font-medium ">Tratamiento en curso</p>
+                <p className="text-lg text-ink">{sessionPlan?.name}</p>
 
                 {/* Métricas del Encabezado */}
-                <div className="flex gap-3 mt-3 p-2 bg-slate-100 dark:bg-slate-800/50">
+                <div className="flex gap-3 mt-3 p-2 bg-surface-muted">
                     <ItemHeaderIcon className="flex-1" icon={Calendar} label="Tipo de tratamiento" value={sessionPlan?.name ?? 'Sin definir'} />
                     <ItemHeaderIcon className="flex-1" icon={Clock} label="Duración estimada" value={`${durationInMonths} ${durationInMonths > 1 ? "meses" : "mes"}`} />
                     <ItemHeaderIcon className="flex-1" icon={BrickWall} label="Precio estimado" value={`$${formatNumber(sessionPlan?.totalEstimatedPrice ?? 0)}`} />
                 </div>
 
                 {/* Tabla de Fases */}
-                <div className="flex flex-col border border-slate-300 dark:border-slate-700 p-2 mt-3">
-                    <p className="font-medium text-lg dark:text-slate-200">Plan de tratamientos</p>
+                <div className="flex flex-col border-border p-2 mt-3">
+                    <p className="font-medium text-lg ">Plan de tratamientos</p>
                     <TableHeader />
                     
                     <div className="flex flex-col gap-2 mt-2">
@@ -80,7 +80,7 @@ export default function EvolutionTab({ sessionPlan, setSessionPlan }: EvolutionT
 
 // Sub-componentes limpios (Sub-views)
 const TableHeader = () => (
-    <div className="flex text-black dark:text-slate-200 mt-3 border-b border-b-slate-300 dark:border-b-slate-700 pb-2 font-medium">
+    <div className="flex text-ink  mt-3 border-b border-border pb-2 font-medium">
         <div className="flex-2">Fase de tratamiento</div>
         <div className="flex-1">Duración estimada</div>
         <div className="flex-1 flex justify-center">Estado</div>
@@ -100,9 +100,9 @@ const TreatmentItemRow = ({ item, index, isLoading, onStatusChange }: ItemRowPro
     const strategy = STATUS_STYLE_STRATEGY[item.status as keyof typeof STATUS_STYLE_STRATEGY] || STATUS_STYLE_STRATEGY[PlanStatus.PENDING];
 
     return (
-        <div className="flex gap-2 text-lg dark:text-slate-200 items-center py-1">
+        <div className="flex gap-2 text-lg  items-center py-1">
             <div className="flex-2 flex gap-2 shrink-0 min-w-0 items-center">
-                <div className={`w-10 h-10 flex justify-center items-center rounded-full shrink-0 ${item.status === PlanStatus.PENDING ? "bg-slate-300 dark:bg-slate-600 text-black dark:text-slate-200" : "bg-primary text-slate-200"}`}>
+                <div className={`w-10 h-10 flex justify-center items-center rounded-full shrink-0 ${item.status === PlanStatus.PENDING ? "bg-slate-300 dark:bg-slate-600 text-ink" : "bg-primary text-primary-foreground"}`}>
                     <span>{index + 1}</span>
                 </div>
                 <p className="flex-1 truncate text-base">{item.templateItem.name}</p>
@@ -115,7 +115,7 @@ const TreatmentItemRow = ({ item, index, isLoading, onStatusChange }: ItemRowPro
                 {config && (
                     <AlertDialogApp 
                         trigger={
-                            <button disabled={isLoading} className="flex gap-1 items-center px-3 py-1 rounded-md border dark:border-slate-700 dark:text-slate-300 text-sm dark:hover:bg-slate-800 hover:bg-slate-200/50 transition-colors disabled:opacity-50 cursor-pointer">
+                            <button disabled={isLoading} className="flex gap-1 items-center px-3 py-1 rounded-md border  text-ink-muted text-sm hover:bg-surface-muted transition-colors disabled:opacity-50 cursor-pointer">
                                 {isLoading ? (
                                     <>
                                         <CircularProgress size={16} color="inherit" />

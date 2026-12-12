@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type ComponentType } from "react";
 import { Building2Icon, Globe, PaletteIcon, ShieldCheck } from "lucide-react";
 import { Navigate } from "react-router";
 import { toast } from "react-toastify";
@@ -20,6 +20,35 @@ import CompanyProfile from "./CompanyProfile";
 import RegionCurrency from "./RegionCurrency";
 import Branding from "./Branding";
 import { useCompanyCatalogs } from "./useCompanyCatalogs";
+
+interface StepItem {
+  id: number;
+  label: string;
+  Icon: ComponentType<{ size?: number; className?: string }>;
+}
+
+const STEPS: StepItem[] = [
+  {
+    id: 1,
+    label: "Perfil de empresa",
+    Icon: Building2Icon,
+  },
+  {
+    id: 2,
+    label: "Región y moneda",
+    Icon: Globe,
+  },
+  {
+    id: 3,
+    label: "Identidad de marca",
+    Icon: PaletteIcon,
+  },
+  {
+    id: 4,
+    label: "Seguridad",
+    Icon: ShieldCheck,
+  },
+];
 
 interface LogoSelection extends PreparedLogo {
   previewUrl: string;
@@ -44,6 +73,9 @@ export default function CompanySettingsPage() {
   const canView = isSuperAdmin || can(PermissionAction.View, PermissionResource.CompanySettings);
   const canEdit = isSuperAdmin || can(PermissionAction.Update, PermissionResource.CompanySettings);
   const validationError = validateCompanySettings(draft);
+  const BASE_BUTTON_CLASS =
+    "flex w-full items-center gap-2 rounded-lg p-2 text-left text-sm font-bold transition-colors";
+  const ACTIVE_BUTTON_CLASS = "bg-primary/10 border-l-3 border-accent text-primary dark:bg-primary dark:text-primary-foreground";
 
   useEffect(() => () => cancelPreview(), [cancelPreview]);
   useEffect(() => {
@@ -179,42 +211,45 @@ export default function CompanySettingsPage() {
             </div>
           )}
           <div>
-            <p className="text-ink text-lg font-bold dark:text-slate-200">{draft.company.name}</p>
+            <p className="text-ink text-lg font-bold ">{draft.company.name}</p>
             <p className="text-ink-muted">{draft.company.taxId}{draft.location.deparmentName},{draft.location.cityName}</p>
           </div>
           <div className="flex ml-auto">
             <div className="bg-surface-muted rounded-l-lg p-3">
-              <p className="text-xs">Moneda</p>
-              <p className="font-bold text-sm text-black">{draft.region.currencySymbol}</p>
+              <p className="text-xs text-ink-muted">Moneda</p>
+              <p className="font-bold text-sm text-ink">{draft.region.currencySymbol}</p>
             </div>
             <div className="bg-surface-muted p-3 border-l border-r border-border">
-              <p className="text-xs">Zona Horaria</p>
-              <p className="font-bold text-sm text-black">{draft.region.timeZoneName}</p>
+              <p className="text-xs text-ink-muted">Zona Horaria</p>
+              <p className="font-bold text-sm text-ink">{draft.region.timeZoneName}</p>
             </div>
             <div className="bg-surface-muted rounded-r-lg p-3">
-              <p className="text-xs">Ultima actualizacion</p>
-              <p className="font-bold text-sm text-black">{draft.company.updatedAtUtc}</p>
+              <p className="text-xs text-ink-muted">Ultima actualizacion</p>
+              <p className="font-bold text-sm text-ink">{draft.company.updatedAtUtc}</p>
             </div>
           </div>
         </div>
         <div className="flex gap-4">
-          <div className="w-60 min-w-60 h-fit p-2 flex flex-col gap-2 bg-surface rounded-lg">
-            <button type="button" className={`flex gap-2 p-2 items-center rounded-lg text-sm font-bold ${step === 1 ? "bg-primary/10 border-l-3 border-accent text-primary" : "text-slate-600"}`}
-              onClick={() => setStep(1)}>
-              <Building2Icon size={17} />Perfil de empresa
-            </button>
-            <button type="button" className={`flex gap-2 p-2 items-center rounded-lg text-sm font-bold ${step === 2 ? "bg-primary/10 border-l-3 border-accent text-primary" : "text-slate-600"}`}
-              onClick={() => setStep(2)}>
-              <Globe size={17} />Región y moneda
-            </button>
-            <button type="button" className={`flex gap-2 p-2 items-center rounded-lg text-sm font-bold ${step === 3 ? "bg-primary/10 border-l-3 border-accent text-primary" : "text-slate-600"}`}
-              onClick={() => setStep(3)}>
-              <PaletteIcon size={17} />Identidad de marca
-            </button>
-            <button type="button" className={`flex gap-2 p-2 items-center rounded-lg text-sm font-bold ${step === 4 ? "bg-primary/10 border-l-3 border-accent text-primary" : "text-slate-600"}`}
-              onClick={() => setStep(4)}>
-              <ShieldCheck size={17} />Seguridad
-            </button>
+          <div className="w-60 min-w-60 h-fit p-2 flex flex-col gap-2 bg-surface rounded-lg border border-border">
+            {STEPS.map(({ id, label, Icon }) => {
+              const isActive = step === id;
+
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-current={isActive ? "step" : undefined}
+                  onClick={() => setStep(id)}
+                  className={`${BASE_BUTTON_CLASS} ${isActive
+                      ? `${ACTIVE_BUTTON_CLASS}`
+                      : 'text-ink-muted'
+                    }`}
+                >
+                  <Icon size={17} className="shrink-0" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="w-full">
@@ -250,7 +285,7 @@ export default function CompanySettingsPage() {
             />
 
             {canEdit && (
-              <div className="mt-4 sticky bottom-0 flex items-center gap-3 px-4 py-2 bg-surface rounded-lg shadow-xl">
+              <div className="mt-4 sticky bottom-0 flex items-center gap-3 px-4 py-2 bg-surface rounded-lg border border-border shadow-xl">
                 {/*<div className={`h-3 w-3 rounded-full ${pendingCnahges ? 'bg-orange-400' : 'bg-green-400'}`} />
                 <p className={`font-bold text-xs`}>{pendingCnahges ? 'Cambios no guardados' : 'Todos los cambios estan guardados'}</p>
                 */}<div className="flex gap-2 ml-auto">

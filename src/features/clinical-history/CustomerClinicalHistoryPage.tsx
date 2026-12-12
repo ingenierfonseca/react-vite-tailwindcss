@@ -71,7 +71,7 @@ export default function CustomerClinicalHistoryDashboard() {
   }, [id, treatmentId])
 
   return (
-    <div className="w-full space-y-3 dark:bg-slate-900">
+    <div className="w-full space-y-3 ">
       {/* Header */}
       <Card className="flex flex-col p-4 md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-center gap-4">
@@ -81,17 +81,17 @@ export default function CustomerClinicalHistoryDashboard() {
           </Avatar>
           <div className="flex flex-col gap-2">
             <div className="flex gap-3 items-center">
-              <h1 className="text-xl md:text-2xl font-bold dark:text-slate-200">{customer?.firstName} {customer?.lastName}</h1>
+              <h1 className="text-xl md:text-2xl font-bold ">{customer?.firstName} {customer?.lastName}</h1>
               <div className="bg-green-400/10 text-green-600 font-semibold rounded-2xl px-3">Activo</div>
             </div>
-            <div className="flex gap-3 items-center text-sm text-slate-800 dark:text-slate-400">
+            <div className="flex gap-3 items-center text-sm text-ink-muted">
               <p>{calculateAgeFromString(customer?.birthDate!)} años</p>
               {/*<CircleDot />
               <p>{customer?.birthDate}</p>
               <CircleDot />
               <p>{customer?.gender}</p>*/}
             </div>
-            <div className="flex gap-3 dark:text-slate-300">
+            <div className="flex gap-3 text-ink-muted">
               <Phone />{formatPhoneNumber(customer?.phone || "")}
             </div>
           </div>

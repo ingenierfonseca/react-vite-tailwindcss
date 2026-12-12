@@ -38,9 +38,9 @@ export default function ErrorCard({ status, value, title, description }: ErrorCa
         <div className={`flex-1 flex gap-3 p-3 ${config.bgColor} border ${config.borderColor} rounded-lg`}>
             {config.icon}   
             <div>
-                <p className="text-3xl font-semibold text-black dark:text-slate-200">{value}</p>
+                <p className="text-3xl font-semibold text-ink ">{value}</p>
                 <p className={`font-semibold ${config.color}`}>{title}</p>
-                <p className="dark:text-slate-400">{description}</p>
+                <p className="text-ink-muted">{description}</p>
             </div>
         </div>
     )

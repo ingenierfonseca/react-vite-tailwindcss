@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Menu, LogOut, Bell, Sun, Moon, Monitor, Maximize, Minimize, Check, type LucideIcon } from "lucide-react";
-import { useLocation, useNavigate } from "react-router";
-import { routesConfig } from "../../routes/routesConfig";
+import { useNavigate } from "react-router";
 import { useAuth } from "../../../features/auth/presentation/useAuth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/components/ui/avatar";
 import { ASSETS_URLS } from "@/config/constants";
@@ -22,7 +21,7 @@ const THEME_OPTIONS: { value: ThemeMode; label: string; icon: LucideIcon }[] = [
 ];
 
 function Header({onToggle}: HeaderProps) {
-    const location = useLocation();
+    //const location = useLocation();
     const navigate = useNavigate();
     const { user, logout } = useAuth();
     const { mode, setMode } = useThemeMode();
@@ -98,18 +97,18 @@ function Header({onToggle}: HeaderProps) {
         : "AD";
 
     return(
-        <div className="dark:bg-slate-900/80 backdrop-blur-xl border-b
-            border-slate-200/50 dark:border-slate-700/50 md:px-3 lg:px-6 py-2">
+        <div className="/80 backdrop-blur-xl border-b
+            border-border md:px-3 lg:px-6 py-2">
             <div className="flex items-center justify-between">
                 <div className={`flex items-center space-x-4`}>
                     <button className="hamburger-menu p-1 rounded-lg
-                        border border-slate-300 hover:border-slate-400 dark:hover:bg-slate-800 transition-colors"
+                        border-border hover:border-slate-400 hover:bg-surface-muted transition-colors"
                         onClick={onToggle}>
                         <Menu className="w-5 h-5" />
                     </button>
                     {/*<div className="px-0 sm:px-4">
                         <p className="text-xl hover:text-primary font-medium">{currentRoute?.title}</p>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">{currentRoute?.description}</p>
+                        <p className="text-sm text-ink-muted ">{currentRoute?.description}</p>
                     </div>*/}
                 </div>
 
@@ -117,7 +116,7 @@ function Header({onToggle}: HeaderProps) {
                 <div className="relative flex gap-3" ref={dropdownRef}>
                     <div className={`flex items-center space-x-6`}>
                         <div className="relative" ref={themeRef}>
-                            <button className="hover:text-primary dark:text-slate-300
+                            <button className="hover:text-primary text-ink-muted
                                 transition-colors"
                                 aria-label="Tema"
                                 onClick={() => setThemeOpen((prev) => !prev)}>
@@ -125,12 +124,12 @@ function Header({onToggle}: HeaderProps) {
                             </button>
 
                             {themeOpen && (
-                                <div className="absolute right-0 mt-2 w-40 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl py-1 z-10000">
+                                <div className="absolute right-0 mt-2 w-40 rounded-xl bg-surface border-border shadow-xl py-1 z-10000">
                                     {THEME_OPTIONS.map(({ value, label, icon: Icon }) => (
                                         <button
                                             key={value}
                                             onClick={() => handleSelectTheme(value)}
-                                            className="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                                            className="w-full flex items-center gap-2 px-3 py-2 text-sm text-ink-muted  hover:bg-surface-muted transition-colors"
                                         >
                                             <Icon className="size-4" />
                                             <span className="flex-1 text-left">{label}</span>
@@ -141,13 +140,13 @@ function Header({onToggle}: HeaderProps) {
                             )}
                         </div>
 
-                        <button className="hover:text-primary dark:text-slate-300
+                        <button className="hover:text-primary text-ink-muted
                             transition-colors">
                             <Bell className="w-5 h-5" />
                         </button>
 
                         {canUseFullscreen && (
-                            <button className="hover:text-primary dark:text-slate-300
+                            <button className="hover:text-primary text-ink-muted
                                 transition-colors"
                                 aria-label={isFullscreen ? "Salir de pantalla completa" : "Pantalla completa"}
                                 onClick={toggleFullscreen}>
@@ -158,7 +157,7 @@ function Header({onToggle}: HeaderProps) {
                         <div className="relative" ref={languageRef}>
                             <button
                                 onClick={() => setLanguageOpen((prev) => !prev)}
-                                className="flex items-center gap-2 p-2 rounded-xl hover:text-primary transition-colors"
+                                className="flex items-center gap-2 p-2 rounded-xl text-ink-muted hover:text-primary transition-colors"
                             >
                                 {currentLanguage && (
                                     <img className="rounded-full w-5" src={getLanguageIconSrc(currentLanguage.icon)} alt={currentLanguage.nativeName} />
@@ -167,9 +166,9 @@ function Header({onToggle}: HeaderProps) {
                             </button>
 
                             {languageOpen && (
-                                <div className="absolute right-0 mt-2 w-48 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl py-1 z-10000">
+                                <div className="absolute right-0 mt-2 w-48 rounded-xl bg-surface border-border shadow-xl py-1 z-10000">
                                     {isLoading && (
-                                        <p className="px-3 py-2 text-sm text-slate-500 dark:text-slate-400">Cargando idiomas...</p>
+                                        <p className="px-3 py-2 text-sm text-ink-muted ">Cargando idiomas...</p>
                                     )}
                                     {isError && (
                                         <div className="px-3 py-2 text-sm">
@@ -178,13 +177,13 @@ function Header({onToggle}: HeaderProps) {
                                         </div>
                                     )}
                                     {!isLoading && !isError && languages.length === 0 && (
-                                        <p className="px-3 py-2 text-sm text-slate-500 dark:text-slate-400">Sin idiomas disponibles</p>
+                                        <p className="px-3 py-2 text-sm text-ink-muted ">Sin idiomas disponibles</p>
                                     )}
                                     {languages.map((item) => (
                                         <button
                                             key={item.code}
                                             onClick={() => handleSelectLanguage(item.code)}
-                                            className="w-full flex items-center gap-2 px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                                            className="w-full flex items-center gap-2 px-3 py-2 text-sm text-ink-muted  hover:bg-surface-muted transition-colors"
                                         >
                                             <img className="rounded-full w-5" src={getLanguageIconSrc(item.icon)} alt="" />
                                             <span className="flex-1 text-left">{item.nativeName}</span>
@@ -197,7 +196,7 @@ function Header({onToggle}: HeaderProps) {
                     </div>
                     <button
                         onClick={() => setDropdownOpen((prev) => !prev)}
-                        className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-surface-muted transition-colors"
                     >
                         <Avatar size="sm">
                             <AvatarImage src={`${ASSETS_URLS.staffAvatars}${user?.avatar}`} alt={user?.userName || "Usuario"} />
@@ -205,18 +204,18 @@ function Header({onToggle}: HeaderProps) {
                                 {userInitials}
                             </AvatarFallback>
                         </Avatar>
-                        <span className="hidden sm:block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        <span className="hidden sm:block text-sm font-medium text-ink-mute">
                             {user?.userName || "Usuario"}
                         </span>
                     </button>
 
                     {dropdownOpen && (
-                        <div className="absolute right-0 mt-2 w-48 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl py-1 z-10000">
-                            <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-700">
-                                <p className="text-sm font-medium text-slate-800 dark:text-white truncate">
+                        <div className="absolute right-0 mt-2 w-48 rounded-xl bg-surface border-border shadow-xl py-1 z-10000">
+                            <div className="px-3 py-2 border-b border-border ">
+                                <p className="text-sm text-ink font-medium  truncate">
                                     {user?.userName || "Usuario"}
                                 </p>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                                <p className="text-xs text-ink-muted  truncate">
                                     {user?.email || ""}
                                 </p>
                             </div>

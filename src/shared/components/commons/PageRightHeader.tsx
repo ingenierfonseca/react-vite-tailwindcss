@@ -12,13 +12,13 @@ export default function PageRightHeader({title, onClose}: PageRightHeaderProps) 
                 <button
                     type="button"
                     onClick={onClose}
-                    className="cursor-pointer bg-slate-100 hover:bg-slate-200"
+                    className="cursor-pointer bg-surface-muted"
                 >
-                    <ArrowLeft className=" p-1 text-primary" size={30} />
+                    <ArrowLeft className=" p-1 text-primary dark:text-primary-dark" size={30} />
                 </button>
                     
                 <div>
-                    <p className="font-semibold text-xl text-black dark:text-white">
+                    <p className="font-semibold text-xl text-ink ">
                         {title}
                     </p>
                 </div>

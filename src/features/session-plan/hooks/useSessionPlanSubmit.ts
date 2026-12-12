@@ -27,11 +27,22 @@ export const useSessionPlanSubmit = (
         },
     });
 
+    const onSubmit = form.handleSubmit(
+        (values) => {
+            console.log("[useSessionPlanSubmit] validación OK -> disparando mutate", values);
+            mutation.mutate(values);
+        },
+        (errors) => {
+            // MUY ÚTIL: si el formulario no pasa Zod, handleSubmit NO llama al primer callback
+            console.warn("[useSessionPlanSubmit] validación FALLÓ (errores de form):", errors);
+        }
+    );
+
     return {
         loading: mutation.isPending,
 
-        onSubmit: form.handleSubmit((values) =>
+        onSubmit/*: form.handleSubmit((values) =>
             mutation.mutate(values)
-        ),
+        ),*/
     };
 };

@@ -62,12 +62,12 @@ export default function AppointmentTypeListPage() {
                 onPageChange={setCurrentPage}
             >
                 {/* Cuerpo de la tabla */}
-                <div className="divide-y divide-slate-200 dark:divide-slate-600">
+                <div className="divide-y divide-border">
                     {data?.data?.map((item, index) => (
-                        <div key={item.id} className={`flex px-4 py-3 gap-2 items-center ${index % 2 !== 0 ? 'bg-slate-200 dark:bg-slate-800' : ''} hover:bg-slate-300 dark:hover:bg-slate-800/50 transition-colors`}>
-                            <span className="flex-3 dark:text-slate-200">{item.name}</span>
-                            <span className="hidden sm:block flex-3 dark:text-slate-200">{item.description}</span>
-                            <span className="flex-1 dark:text-slate-200">{item.durationMinutes}</span>
+                        <div key={item.id} className={`flex px-4 py-3 gap-2 items-center text-ink-muted ${index % 2 !== 0 ? 'bg-surface-muted' : ''} hover:bg-surface-muted/50 transition-colors`}>
+                            <span className="flex-3 ">{item.name}</span>
+                            <span className="hidden sm:block flex-3 ">{item.description}</span>
+                            <span className="flex-1 ">{item.durationMinutes}</span>
                             {/* Menú de Acciones */}
                             <div className="flex-1 flex justify-end relative">
                                 <button
@@ -79,12 +79,12 @@ export default function AppointmentTypeListPage() {
 
                                 {openPopUp === item.id && (
                                     <div
-                                        className="absolute right-0 top-8 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-md shadow-xl z-50 min-w-30"
+                                        className="absolute right-0 top-8 bg-surface border border-border rounded-md shadow-xl z-50 min-w-30"
                                         onMouseLeave={() => setOpenPopUp(0)}
                                     >
                                         {can(PermissionAction.Update, RESOURCE) && (
                                             <button
-                                                className="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm dark:text-slate-200"
+                                                className="w-full text-left px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm "
                                                 onClick={() => {
                                                     setItem(item)
                                                     openCreate(true)
@@ -102,7 +102,7 @@ export default function AppointmentTypeListPage() {
             </PaginatedDataTable>
 
             <div
-                className={`fixed top-0 right-0 h-full w-full md:w-7/12 bg-white dark:bg-slate-800 shadow-2xl z-50 
+                className={`fixed top-0 right-0 h-full w-full md:w-7/12 bg-surface shadow-2xl z-50 
                                 transform transition-transform duration-500 ease-in-out 
                                 ${isOpenTransitionRight ? 'translate-x-0' : 'translate-x-full'
                     }`}

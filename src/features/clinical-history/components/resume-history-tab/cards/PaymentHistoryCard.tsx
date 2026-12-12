@@ -17,19 +17,19 @@ export default function PaymentHistoryCard({ treatment, totalPaid }: PaymentHist
         <Card>
             <CardContent className="p-4 space-y-4">
                 <div className="flex items-center justify-between">
-                    <h2 className="text-lg font-medium dark:text-slate-200">Historial de pagos</h2>
+                    <h2 className="text-lg font-medium ">Historial de pagos</h2>
                 </div>
                 <div className="flex flex-col gap-4">
                     <div className="flex justify-between">
-                        <p className="dark:text-slate-400">Total del tratamiento</p>
-                        <p className="text-black dark:text-slate-200 font-medium">${formatNumber(total)}</p>
+                        <p className="text-ink-muted">Total del tratamiento</p>
+                        <p className="text-ink  font-medium">${formatNumber(total)}</p>
                     </div>
                     <div className="flex justify-between">
-                        <p className="dark:text-slate-400">Pagado</p>
+                        <p className="text-ink-muted">Pagado</p>
                         <p className="text-green-500 dark:text-green-400 font-medium">${formatNumber(totalPaid)}</p>
                     </div>
                     <div className="flex justify-between">
-                        <p className="font-medium dark:text-slate-200">Pendiente</p>
+                        <p className="font-medium ">Pendiente</p>
                         <p className="text-red-500 dark:text-green-400 font-medium">${formatNumber(pending)}</p>
                     </div>
                     <Progress value={percentagePaid} />

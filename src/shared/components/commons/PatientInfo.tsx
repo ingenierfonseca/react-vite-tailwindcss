@@ -20,17 +20,17 @@ export default function PatientInfo({customer}: PatientInfoProps) {
                 </Avatar>
                 <div className="flex flex-col gap-2 min-w-0">
                     <div className="flex flex-wrap gap-2 items-center">
-                        <h1 className="text-xl md:text-2xl font-bold dark:text-slate-200">{customer.firstName} {customer.lastName}</h1>
+                        <h1 className="text-xl md:text-2xl font-bold ">{customer.firstName} {customer.lastName}</h1>
                         <div className="bg-green-400/10 text-green-600 font-semibold rounded-2xl px-3">Activo</div>
                     </div>
-                    <div className="flex flex-wrap gap-3 items-center text-sm text-slate-800 dark:text-slate-400">
+                    <div className="flex flex-wrap gap-3 items-center text-sm text-ink-muted">
                         <p>23 años</p>
                         <CircleDot />
                         <p>15/03/2001</p>
                         <CircleDot />
                         <p>Masculino</p>
                     </div>
-                    <div className="flex gap-3 dark:text-slate-300">
+                    <div className="flex gap-3 text-ink">
                         <Phone />8642-2597
                     </div>
                 </div>

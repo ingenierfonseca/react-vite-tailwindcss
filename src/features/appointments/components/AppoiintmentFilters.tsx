@@ -64,22 +64,22 @@ export default function AgendaFilters({
                     </button>
                 );
             })}
-            {items.length === 0 && <p className="text-xs text-slate-400">Sin elementos en el catálogo.</p>}
+            {items.length === 0 && <p className="text-xs text-ink-muted">Sin elementos en el catálogo.</p>}
         </div>
     );
 
     return (
-        <div className="bg-surface rounded-2xl border border-slate-200 dark:border-slate-700 p-3 flex flex-col gap-4">
+        <div className="bg-surface rounded-2xl border border-border p-3 flex flex-col gap-4">
             <section>
                 <div className="flex items-center justify-between">
-                    <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Doctores</p>
-                    <div className="flex gap-2 text-xs text-primary">
+                    <p className="text-sm font-bold text-ink">Doctores</p>
+                    <div className="flex gap-2 text-xs text-primary dark:text-primary-dark">
                         <button type="button" onClick={() => onSetAllDoctors(true)} className="hover:underline">Todos</button>
-                        <span className="text-slate-300">/</span>
+                        <span className="text-ink-muted">/</span>
                         <button type="button" onClick={() => onSetAllDoctors(false)} className="hover:underline">Ninguno</button>
                     </div>
                 </div>
-                <p className="text-xs text-slate-500">{visibleCount} de {doctors.length} visibles · citas en el rango</p>
+                <p className="text-xs text-ink-muted">{visibleCount} de {doctors.length} visibles · citas en el rango</p>
 
                 <ul className="mt-2 max-h-56 overflow-y-auto flex flex-col pr-1">
                     {doctors.map((doctor) => (
@@ -88,7 +88,7 @@ export default function AgendaFilters({
                                 <div className="flex gap-1">
                                     <input
                                     type="checkbox"
-                                    className="accent-primary cursor-pointer"
+                                    className="accent-primary dark:accent-primary-dark cursor-pointer"
                                     checked={isDoctorVisible(doctor.id)}
                                     onChange={() => onToggleDoctor(doctor.id)}
                                     />
@@ -96,13 +96,13 @@ export default function AgendaFilters({
                                         firstName={doctor.name}
                                     />
                                 </div>
-                                <span className="text-xs font-semibold rounded-full bg-primary/10 text-primary px-2 py-0.5">
+                                <span className="text-xs font-semibold rounded-full bg-primary/10 text-primary px-2 py-0.5 dark:bg-primary-dark dark:text-primary-foreground">
                                     {doctor.count} {/*doctor.count === 1 ? "cita" : "citas"*/}
                                 </span>
                             </label>
                         </li>
                     ))}
-                    {doctors.length === 0 && <p className="text-xs text-slate-400">No hay doctores registrados.</p>}
+                    {doctors.length === 0 && <p className="text-xs text-ink-muted">No hay doctores registrados.</p>}
                 </ul>
             </section>
 
@@ -111,14 +111,14 @@ export default function AgendaFilters({
                     <button
                         type="button"
                         onClick={() => setTab("types")}
-                        className={`${tab === "types" ? "bg-secondary text-secondary-foreground" : ""} text-sm px-3 py-1 rounded-full`}
+                        className={`${tab === "types" ? "bg-secondary text-secondary-foreground dark:bg-primary-dark" : ""} text-sm px-3 py-1 rounded-full`}
                     >
                         Tipos
                     </button>
                     <button
                         type="button"
                         onClick={() => setTab("status")}
-                        className={`${tab === "status" ? "bg-secondary text-secondary-foreground" : ""} text-sm px-3 py-1 rounded-full`}
+                        className={`${tab === "status" ? "bg-secondary text-secondary-foreground dark:bg-primary-dark" : ""} text-sm px-3 py-1 rounded-full`}
                     >
                         Estados
                     </button>

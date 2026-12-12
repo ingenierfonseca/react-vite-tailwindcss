@@ -12,7 +12,7 @@ interface EmptyDataProps {
 
 export default function EmptyData({icon, label, gender, canCreate, click}: EmptyDataProps) {
     return (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
+        <div className="rounded-2xl border border-dashedborder-borderp-10 text-center ">
           {React.cloneElement(icon, {
                 className: "mx-auto mb-3 size-8 text-primary"
             })}

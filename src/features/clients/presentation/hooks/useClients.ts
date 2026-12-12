@@ -61,7 +61,6 @@ export const useClients = (
   const closeTimer = useRef<number | null>(null);
   const closeWaiters = useRef<Array<() => void>>([]);
   const animationFrame = useRef<number | null>(null);
-  const panelClassName = "dark:bg-slate-800";
   const panelWidthClassName = "md:w-7/12 md:max-w-none";
 
   useEffect(() => {
@@ -193,7 +192,6 @@ export const useClients = (
       dashboardData,
       formError,
       panel,
-      panelClassName,
       panelVisible,
       panelWidthClassName,
       reloadKey,

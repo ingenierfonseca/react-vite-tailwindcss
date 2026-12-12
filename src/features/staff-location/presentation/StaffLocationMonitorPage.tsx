@@ -36,7 +36,7 @@ function StatusGlyph({ availability }: { availability: LocationAvailability }) {
 function statusClass(availability: LocationAvailability) {
   switch (availability) {
     case "Alert": return "bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300";
-    case "Offline": return "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200";
+    case "Offline": return "bg-slate-200 text-ink dark:bg-slate-700 ";
     case "PhoneOff": return "bg-zinc-200 text-zinc-800 dark:bg-zinc-700 dark:text-zinc-200";
     case "NeverReported": return "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300";
     default: return "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300";
@@ -68,7 +68,7 @@ function LocationRow({
     <button
       type="button"
       onClick={onClick}
-      className={`w-full border-b border-slate-100 px-4 py-3 text-left transition-colors last:border-0 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary dark:border-slate-800 dark:hover:bg-slate-800/70 ${selected ? "bg-primary/5 dark:bg-primary/10" : ""}`}
+      className={`w-full border-b border-slate-100 px-4 py-3 text-left transition-colors last:border-0 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${selected ? "bg-primary/5 dark:bg-primary/10" : ""}`}
     >
       <div className="flex items-start gap-3">
         <span className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-full ${statusClass(displayedAvailability(location))}`}>
@@ -76,13 +76,13 @@ function LocationRow({
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex items-center justify-between gap-2">
-            <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{location.staffName}</span>
+            <span className="truncate text-sm font-semibold text-ink">{location.staffName}</span>
             <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusClass(displayedAvailability(location))}`}>
               {statusLabel(location)}
             </span>
           </span>
-          <span className="mt-1 block truncate text-xs text-slate-500 dark:text-slate-400">{location.staffType} · {location.branchName}</span>
-          <span className="mt-2 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <span className="mt-1 block truncate text-xs text-ink-muted">{location.staffType} · {location.branchName}</span>
+          <span className="mt-2 flex items-center justify-between gap-2 text-[11px] text-ink-muted">
             <span className="inline-flex items-center gap-1"><Clock3 className="size-3" />{timeAgo(location.secondsSinceLastReport)}</span>
             {location.accuracyMeters != null && <span>±{Math.round(location.accuracyMeters)} m</span>}
           </span>
@@ -200,51 +200,51 @@ export default function StaffLocationMonitorPage() {
       textButton=""
       onclick={() => {}}
       showButton={false}
-      secondaryButton={import.meta.env.DEV ? <button type="button" onClick={toggleDemoMode} className={`rounded-lg border px-3 py-2 text-xs font-semibold ${demoMode ? "border-amber-400 bg-amber-50 text-amber-900" : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"}`}>{demoMode ? "Salir de demo" : "Ver datos demo"}</button> : undefined}
+      secondaryButton={import.meta.env.DEV ? <button type="button" onClick={toggleDemoMode} className={`rounded-lg border px-3 py-2 text-xs font-semibold ${demoMode ? "border-amber-400 bg-amber-50 text-amber-900" : "border-slate-200 text-ink-muted hover:bg-slate-50"}`}>{demoMode ? "Salir de demo" : "Ver datos demo"}</button> : undefined}
     >
       <div className="space-y-4">
         {demoMode && import.meta.env.DEV && <div role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-semibold text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">MODO DEMO · ubicaciones ficticias solo para previsualizar la pantalla; no se envían ni se guardan.</div>}
         <div className="grid grid-cols-2 gap-2 xl:grid-cols-5">
-          <div className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900"><span className="flex items-center gap-2 text-xs text-slate-500"><Activity className="size-3.5 text-emerald-600" />En línea</span><strong className="mt-1 block text-xl tabular-nums">{counts.online}</strong></div>
-          <div className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900"><span className="flex items-center gap-2 text-xs text-slate-500"><AlertTriangle className="size-3.5 text-rose-600" />Alertas</span><strong className="mt-1 block text-xl tabular-nums">{counts.alerts}</strong></div>
-          <div className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900"><span className="flex items-center gap-2 text-xs text-slate-500"><SignalZero className="size-3.5 text-slate-600" />Sin señal</span><strong className="mt-1 block text-xl tabular-nums">{counts.offline}</strong></div>
-          <div className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900"><span className="flex items-center gap-2 text-xs text-slate-500"><Smartphone className="size-3.5 text-zinc-600" />Teléfono apagado</span><strong className="mt-1 block text-xl tabular-nums">{counts.phoneOff}</strong></div>
-          <div className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900"><span className="flex items-center gap-2 text-xs text-slate-500"><MapPin className="size-3.5 text-amber-600" />Sin ubicación</span><strong className="mt-1 block text-xl tabular-nums">{counts.never}</strong></div>
+          <div className="rounded-lg border-border bg-white px-3 py-2.5  "><span className="flex items-center gap-2 text-xs text-ink-muted"><Activity className="size-3.5 text-emerald-600" />En línea</span><strong className="mt-1 block text-xl tabular-nums">{counts.online}</strong></div>
+          <div className="rounded-lg border-border bg-white px-3 py-2.5  "><span className="flex items-center gap-2 text-xs text-ink-muted"><AlertTriangle className="size-3.5 text-rose-600" />Alertas</span><strong className="mt-1 block text-xl tabular-nums">{counts.alerts}</strong></div>
+          <div className="rounded-lg border-border bg-white px-3 py-2.5  "><span className="flex items-center gap-2 text-xs text-ink-muted"><SignalZero className="size-3.5 text-ink-muted" />Sin señal</span><strong className="mt-1 block text-xl tabular-nums">{counts.offline}</strong></div>
+          <div className="rounded-lg border-border bg-white px-3 py-2.5  "><span className="flex items-center gap-2 text-xs text-ink-muted"><Smartphone className="size-3.5 text-zinc-600" />Teléfono apagado</span><strong className="mt-1 block text-xl tabular-nums">{counts.phoneOff}</strong></div>
+          <div className="rounded-lg border-border bg-white px-3 py-2.5  "><span className="flex items-center gap-2 text-xs text-ink-muted"><MapPin className="size-3.5 text-amber-600" />Sin ubicación</span><strong className="mt-1 block text-xl tabular-nums">{counts.never}</strong></div>
         </div>
 
         <div className="grid gap-4 xl:grid-cols-[minmax(330px,390px)_minmax(0,1fr)]">
-          <section className="order-2 flex min-h-120 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 xl:order-1 xl:h-[calc(100vh-235px)] xl:min-h-140">
-            <div className="space-y-3 border-b border-slate-200 p-3 dark:border-slate-800">
+          <section className="order-2 flex min-h-120 flex-col overflow-hidden rounded-xl border-border bg-white   xl:order-1 xl:h-[calc(100vh-235px)] xl:min-h-140">
+            <div className="space-y-3 border-b border-borderp-3 ">
               <div className="flex items-center gap-2">
                 <label className="relative min-w-0 flex-1">
-                  <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-                  <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar empleado" className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 dark:border-slate-700 dark:bg-slate-950" />
+                  <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
+                  <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar empleado" className="w-full rounded-lg border-border bg-slate-50 py-2 pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15  dark:bg-slate-950" />
                 </label>
-                <button type="button" onClick={() => void loadLocations(true)} disabled={refreshing} aria-label="Actualizar ubicaciones" className="grid size-9 shrink-0 place-items-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                <button type="button" onClick={() => void loadLocations(true)} disabled={refreshing} aria-label="Actualizar ubicaciones" className="grid size-9 shrink-0 place-items-center rounded-lg border border-border text-ink-muted hover:bg-surface-muted disabled:opacity-50">
                   <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} />
                 </button>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <label className="min-w-0"><span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-slate-500">Sucursal</span><select value={selectedBranch} onChange={(event) => setSelectedBranch(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"><option value="all">Todas</option>{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></label>
-                <label className="min-w-0"><span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-slate-500">Estado</span><select value={selectedState} onChange={(event) => setSelectedState(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"><option value="all">Todos</option><option value="online">En línea</option><option value="alert">Alerta</option><option value="offline">Sin señal</option><option value="phoneoff">Teléfono apagado</option><option value="neverreported">Sin ubicación</option></select></label>
+                <label className="min-w-0"><span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-ink-muted">Sucursal</span><select value={selectedBranch} onChange={(event) => setSelectedBranch(event.target.value)} className="w-full rounded-lg border-border bg-white px-2.5 py-2 text-xs  dark:bg-slate-950"><option value="all">Todas</option>{branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></label>
+                <label className="min-w-0"><span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-ink-muted">Estado</span><select value={selectedState} onChange={(event) => setSelectedState(event.target.value)} className="w-full rounded-lg border-border bg-white px-2.5 py-2 text-xs  dark:bg-slate-950"><option value="all">Todos</option><option value="online">En línea</option><option value="alert">Alerta</option><option value="offline">Sin señal</option><option value="phoneoff">Teléfono apagado</option><option value="neverreported">Sin ubicación</option></select></label>
               </div>
-              <p className="flex items-center justify-between text-[11px] text-slate-500"><span>{locations.length} empleados</span><span>{lastUpdated ? `Actualizado ${lastUpdated.toLocaleTimeString("es-NI", { timeZone: "America/Managua" })}` : "Esperando datos"}</span></p>
+              <p className="flex items-center justify-between text-[11px] text-ink-muted"><span>{locations.length} empleados</span><span>{lastUpdated ? `Actualizado ${lastUpdated.toLocaleTimeString("es-NI", { timeZone: "America/Managua" })}` : "Esperando datos"}</span></p>
             </div>
 
             {error && <div role="alert" className="mx-3 mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300">{error}</div>}
             <div className="min-h-0 flex-1 overflow-y-auto">
-              {loading ? <div className="space-y-3 p-4" aria-label="Cargando personal">{Array.from({ length: 5 }, (_, index) => <div key={index} className="h-16 animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />)}</div>
-                : locations.length === 0 ? <div className="p-8 text-center text-sm text-slate-500">No hay empleados para estos filtros.</div>
+              {loading ? <div className="space-y-3 p-4" aria-label="Cargando personal">{Array.from({ length: 5 }, (_, index) => <div key={index} className="h-16 animate-pulse rounded-lg bg-surface-muted" />)}</div>
+                : locations.length === 0 ? <div className="p-8 text-center text-sm text-ink-muted">No hay empleados para estos filtros.</div>
                   : locations.map((location) => <LocationRow key={location.userId} location={location} selected={selectedLocation?.userId === location.userId} onClick={() => setSelectedLocation(location)} />)}
             </div>
-            <div className="border-t border-slate-200 px-3 py-2 text-[10px] leading-relaxed text-slate-500 dark:border-slate-800">“Sin señal” se infiere tras 2 minutos sin reportes. “Teléfono apagado” solo aparece cuando la app envía explícitamente ese estado.</div>
+            <div className="border-tborder-borderpx-3 py-2 text-[10px] leading-relaxed text-ink-muted ">“Sin señal” se infiere tras 2 minutos sin reportes. “Teléfono apagado” solo aparece cuando la app envía explícitamente ese estado.</div>
           </section>
 
           <section className="order-1 min-w-0 xl:order-2">
-            <Suspense fallback={<div className="grid h-[56vh] min-h-97.5 place-items-center rounded-xl border border-slate-200 bg-slate-100 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-800">Cargando mapa…</div>}>
+            <Suspense fallback={<div className="grid h-[56vh] min-h-97.5 place-items-center rounded-xl border-border bg-surface-muted text-sm text-ink-muted">Cargando mapa…</div>}>
               <StaffLocationMap locations={locations} selectedUserId={selectedLocation?.userId ?? null} onSelect={setSelectedLocation} />
             </Suspense>
-            {selectedLocation && <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900"><div><strong>{selectedLocation.staffName}</strong><span className="ml-2 text-slate-500">{statusLabel(selectedLocation)} · {selectedLocation.branchName}</span></div><span className="text-xs tabular-nums text-slate-500">{selectedLocation.latitude != null ? `${selectedLocation.latitude.toFixed(6)}, ${selectedLocation.longitude?.toFixed(6)}` : "Sin coordenadas"}</span></div>}
+            {selectedLocation && <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border-border bg-white px-4 py-3 text-sm  "><div><strong>{selectedLocation.staffName}</strong><span className="ml-2 text-ink-muted">{statusLabel(selectedLocation)} · {selectedLocation.branchName}</span></div><span className="text-xs tabular-nums text-ink-muted">{selectedLocation.latitude != null ? `${selectedLocation.latitude.toFixed(6)}, ${selectedLocation.longitude?.toFixed(6)}` : "Sin coordenadas"}</span></div>}
           </section>
         </div>
       </div>

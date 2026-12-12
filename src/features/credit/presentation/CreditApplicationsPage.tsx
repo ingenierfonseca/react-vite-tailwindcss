@@ -138,21 +138,21 @@ export default function CreditApplicationsPage() {
   return (
     <PageComponent title="Solicitudes de crédito" description="Registra solicitudes y gestiona la revisión manual. La consulta real al buró queda pendiente de integración." textButton="Nueva solicitud" onclick={openApplication} showButton={canCreate && products.length > 0}>
       {error && !applicationDraft && !decisionApplication && <div role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>}
-      {loading ? <p className="py-8 text-center text-sm text-slate-500">Cargando solicitudes…</p> : applications.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
+      {loading ? <p className="py-8 text-center text-sm text-ink-muted">Cargando solicitudes…</p> : applications.length === 0 ? (
+        <div className="rounded-2xl border border-dashedborder-borderp-10 text-center ">
           <FilePlus2 className="mx-auto mb-3 size-8 text-primary" />
           <p className="font-semibold">No hay solicitudes registradas</p>
           {canCreate && products.length > 0 && <button type="button" onClick={openApplication} className="mt-4 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white">Crear solicitud</button>}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-          <div className="hidden grid-cols-[1fr_1.2fr_1fr_1fr_1fr_auto] gap-3 border-b px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500 md:grid">
+        <div className="overflow-hidden rounded-xl border-border bg-white  ">
+          <div className="hidden grid-cols-[1fr_1.2fr_1fr_1fr_1fr_auto] gap-3 border-b px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-muted md:grid">
             <span>Solicitud</span><span>Cliente</span><span>Producto</span><span>Monto</span><span>Estado</span><span>Acciones</span>
           </div>
           <ul className="divide-y divide-slate-200 dark:divide-slate-800">
             {applications.map((application) => (
               <li key={application.id} className="grid gap-2 px-4 py-3 md:grid-cols-[1fr_1.2fr_1fr_1fr_1fr_auto] md:items-center md:gap-3">
-                <div><p className="font-semibold">{application.applicationNumber}</p><p className="text-xs text-slate-500">{new Date(application.createdAtUtc).toLocaleDateString()}</p></div>
+                <div><p className="font-semibold">{application.applicationNumber}</p><p className="text-xs text-ink-muted">{new Date(application.createdAtUtc).toLocaleDateString()}</p></div>
                 <span>{application.customerName}</span>
                 <span>{application.productName}</span>
                 <span>{application.currencyCode} {application.requestedAmount.toLocaleString()}</span>
@@ -181,7 +181,7 @@ export default function CreditApplicationsPage() {
             getValue={(customer) => customer.id}
             getLabel={(customer) => `${customer.firstName} ${customer.lastName} · ${customer.dni}`}
           />
-          <label className="space-y-1 text-sm font-medium">Producto<select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-950" value={applicationDraft.creditProductId} onChange={(event) => changeProduct(Number(event.target.value))}>{products.map((product) => <option key={product.id} value={product.id}>{product.name} · {product.currencyCode}</option>)}</select></label>
+          <label className="space-y-1 text-sm font-medium">Producto<select className="w-full rounded-lg border-border bg-white px-3 py-2  dark:bg-slate-950" value={applicationDraft.creditProductId} onChange={(event) => changeProduct(Number(event.target.value))}>{products.map((product) => <option key={product.id} value={product.id}>{product.name} · {product.currencyCode}</option>)}</select></label>
           <TextFieldApp className="w-full" label="Monto solicitado" type="number" value={String(applicationDraft.requestedAmount)} onChange={(value) => setApplicationDraft({ ...applicationDraft, requestedAmount: Number(value) })} />
           <TextFieldApp className="w-full" label="Plazo (meses)" type="number" value={String(applicationDraft.requestedTermMonths)} onChange={(value) => setApplicationDraft({ ...applicationDraft, requestedTermMonths: Number(value) })} />
           <TextFieldApp className="w-full sm:col-span-2" label="Destino del crédito" value={applicationDraft.purpose} maxLength={250} onChange={(purpose) => setApplicationDraft({ ...applicationDraft, purpose })} />
@@ -196,8 +196,8 @@ export default function CreditApplicationsPage() {
       <Modal isOpen={Boolean(decisionApplication)} onClose={() => setDecisionApplication(null)} title={`Decisión · ${decisionApplication?.applicationNumber ?? ""}`} textBtnConfirm="Guardar decisión" clickBtnConfirm={saveDecision} disabled={saving || !decisionDraft.reason.trim()}>
         {decisionApplication && <div className="space-y-4">
           <div className="flex gap-2">
-            <button type="button" onClick={() => setDecisionDraft({ ...decisionDraft, approved: true })} className={`rounded-lg border px-3 py-2 text-sm ${decisionDraft.approved ? "border-emerald-600 bg-emerald-50 text-emerald-700" : "border-slate-300 dark:border-slate-700"}`}><BadgeCheck className="mr-1 inline size-4" />Aprobar</button>
-            <button type="button" onClick={() => setDecisionDraft({ ...decisionDraft, approved: false, approvedAmount: null, approvedTermMonths: null, approvedAnnualRatePercent: null })} className={`rounded-lg border px-3 py-2 text-sm ${!decisionDraft.approved ? "border-red-600 bg-red-50 text-red-700" : "border-slate-300 dark:border-slate-700"}`}><Ban className="mr-1 inline size-4" />Rechazar</button>
+            <button type="button" onClick={() => setDecisionDraft({ ...decisionDraft, approved: true })} className={`rounded-lg border px-3 py-2 text-sm ${decisionDraft.approved ? "border-emerald-600 bg-emerald-50 text-emerald-700" : "border-border "}`}><BadgeCheck className="mr-1 inline size-4" />Aprobar</button>
+            <button type="button" onClick={() => setDecisionDraft({ ...decisionDraft, approved: false, approvedAmount: null, approvedTermMonths: null, approvedAnnualRatePercent: null })} className={`rounded-lg border px-3 py-2 text-sm ${!decisionDraft.approved ? "border-red-600 bg-red-50 text-red-700" : "border-border "}`}><Ban className="mr-1 inline size-4" />Rechazar</button>
           </div>
           {decisionDraft.approved && <div className="grid gap-3 sm:grid-cols-3">
             <TextFieldApp className="w-full" label="Monto aprobado" type="number" value={String(decisionDraft.approvedAmount ?? decisionApplication.requestedAmount)} onChange={(value) => setDecisionDraft({ ...decisionDraft, approvedAmount: Number(value) })} />

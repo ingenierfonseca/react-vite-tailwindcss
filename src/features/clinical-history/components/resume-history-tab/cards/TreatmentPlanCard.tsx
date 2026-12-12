@@ -18,19 +18,19 @@ const STATUS_STYLES: Record<string, StatusStyle> = {
     "En proceso": {
         text: "text-primary",
         bg: "bg-primary/10",
-        badgeText: "text-primary dark:text-slate-200",
+        badgeText: "text-primary ",
     },
     Pendiente: {
-        text: "text-slate-500",
+        text: "text-ink-muted",
         bg: "bg-slate-400/10",
-        badgeText: "text-slate-500",
+        badgeText: "text-ink-muted",
     },
 }
 
 const DEFAULT_STYLE: StatusStyle = {
-    text: "text-slate-500",
+    text: "text-ink-muted",
     bg: "bg-slate-400/10",
-    badgeText: "text-slate-500",
+    badgeText: "text-ink-muted",
 }
 
 interface TreatmentPlanCardProps {
@@ -42,7 +42,7 @@ export default function TreatmentPlanCard({ treatment }: TreatmentPlanCardProps)
         <Card>
             <CardContent className="p-4 space-y-4">
                 <div className="flex items-center justify-between">
-                    <h2 className="text-lg font-medium dark:text-slate-200">Plan de tratamiento</h2>
+                    <h2 className="text-lg font-medium ">Plan de tratamiento</h2>
                 </div>
                 <div className="flex flex-col gap-2">
                     {treatment.items.map((plan, index) => {
@@ -60,7 +60,7 @@ export default function TreatmentPlanCard({ treatment }: TreatmentPlanCardProps)
                                     >
                                         {isComplete && <Check />}
                                         {isInProcess && (
-                                            <p className="h-5 w-5 flex justify-center text-slate-200">{index + 1}</p>
+                                            <p className="h-5 w-5 flex justify-center text-ink">{index + 1}</p>
                                         )}
                                         {plan.status === "Pendiente" && (
                                             <p className="h-5 w-5 flex justify-center bg-white border border-slate-400 rounded-full" />
@@ -68,7 +68,7 @@ export default function TreatmentPlanCard({ treatment }: TreatmentPlanCardProps)
                                     </div>
                                     <p
                                         className={`${
-                                            isInProcess ? "text-primary dark:text-slate-200" : "dark:text-slate-400"
+                                            isInProcess ? "text-primary " : "dark:text-ink-muted"
                                         }`}
                                     >
                                         {index + 1}. {plan.templateItem.name}

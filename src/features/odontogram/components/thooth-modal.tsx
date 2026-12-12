@@ -75,9 +75,9 @@ export default function ToothModal({ type, isOpen, onClose, toothId }: Props) {
       <div className="relative w-full h-screen bg-slate-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
         <div className="p-4 flex justify-between items-center border-b border-white/5">
           <h3 className="text-white font-bold uppercase tracking-widest text-sm">Visualizador 3D: Diente {toothId}</h3>
-          <button onClick={onClose} className="text-slate-400 hover:text-white"><X /></button>
+          <button onClick={onClose} className="text-ink-muted hover:text-white"><X /></button>
         </div>
-        <div className="p-4 bg-white/5 text-[20px] text-slate-400">
+        <div className="p-4 bg-white/5 text-[20px] text-ink-muted">
           Usa el mouse para rotar y hacer zoom en el modelo médico.
         </div>
 

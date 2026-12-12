@@ -11,7 +11,7 @@ import { creditModule } from "@/app/composition/credit";
 import type { CreditProduct, SaveCreditProduct } from "../domain/credit.types";
 import { CurrencyService } from "@/features/general-catalogs/infrastructure/services/currency.service";
 
-const inputClass = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary dark:border-slate-700 dark:bg-slate-950";
+const inputClass = "w-full rounded-lg border-border bg-white px-3 py-2 text-sm outline-none focus:border-primary  dark:bg-slate-950";
 
 function emptyProduct(currencyId: number): SaveCreditProduct {
   return {
@@ -34,7 +34,7 @@ function emptyProduct(currencyId: number): SaveCreditProduct {
 }
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
-  return <label className="block space-y-1 text-sm font-medium text-slate-700 dark:text-slate-200"><span>{label}</span>{children}</label>;
+  return <label className="block space-y-1 text-sm font-medium text-ink"><span>{label}</span>{children}</label>;
 }
 
 export default function CreditProductsPage() {
@@ -126,27 +126,27 @@ export default function CreditProductsPage() {
   return (
     <PageComponent title="Productos de crédito" description="Define los montos, tasas, plazos y métodos de amortización." textButton="Nuevo producto" onclick={openCreate} showButton={canCreate}>
       {error && !draft && <div role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>}
-      {loading ? <p className="py-8 text-center text-sm text-slate-500">Cargando productos…</p> : products.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
+      {loading ? <p className="py-8 text-center text-sm text-ink-muted">Cargando productos…</p> : products.length === 0 ? (
+        <div className="rounded-2xl border border-dashedborder-borderp-10 text-center ">
           <CircleDollarSign className="mx-auto mb-3 size-8 text-primary" />
           <p className="font-semibold">Aún no hay productos de crédito</p>
           {canCreate && <button type="button" onClick={openCreate} className="mt-4 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white"><Plus className="mr-2 inline size-4" />Crear primer producto</button>}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-          <div className="hidden grid-cols-[1.2fr_1fr_1fr_1fr_1fr_auto] gap-3 border-b px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500 md:grid">
+        <div className="overflow-hidden rounded-xl border-border bg-white  ">
+          <div className="hidden grid-cols-[1.2fr_1fr_1fr_1fr_1fr_auto] gap-3 border-b px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-muted md:grid">
             <span>Producto</span><span>Moneda</span><span>Monto</span><span>Tasa anual</span><span>Plazo</span><span>Estado</span>
           </div>
           <ul className="divide-y divide-slate-200 dark:divide-slate-800">
             {products.map((product) => (
               <li key={product.id} className="grid gap-2 px-4 py-3 md:grid-cols-[1.2fr_1fr_1fr_1fr_1fr_auto] md:items-center md:gap-3">
-                <div><p className="font-semibold">{product.name}</p><p className="text-xs text-slate-500">{product.code} · {product.amortizationMethod === "EqualPrincipal" ? "Capital constante" : "Cuota fija"}</p></div>
+                <div><p className="font-semibold">{product.name}</p><p className="text-xs text-ink-muted">{product.code} · {product.amortizationMethod === "EqualPrincipal" ? "Capital constante" : "Cuota fija"}</p></div>
                 <span className="text-sm">{product.currencyCode} ({product.currencySymbol})</span>
                 <span className="text-sm">{product.currencySymbol}{product.minimumAmount.toLocaleString()} – {product.currencySymbol}{product.maximumAmount.toLocaleString()}</span>
                 <span className="text-sm">{product.annualRatePercent.toFixed(2)}%</span>
                 <span className="text-sm">{product.minimumTermMonths}–{product.maximumTermMonths} meses</span>
                 <span className="flex items-center justify-between gap-2">
-                  <span className={`rounded-full px-2 py-1 text-xs ${product.isActive ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>{product.isActive ? "Activo" : "Inactivo"}</span>
+                  <span className={`rounded-full px-2 py-1 text-xs ${product.isActive ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-ink-muted"}`}>{product.isActive ? "Activo" : "Inactivo"}</span>
                   {canEdit && <button type="button" onClick={() => openEdit(product)} aria-label={`Editar ${product.name}`} className="rounded-md p-2 text-primary hover:bg-primary/10"><Pencil className="size-4" /></button>}
                 </span>
               </li>

@@ -60,19 +60,19 @@ export default function PermissionGrid({ allPermissions, permissions, onChange, 
       <div className="overflow-x-auto">
         <table className="w-full border-collapse">
           <thead>
-            <tr className="bg-slate-50 border-b border-slate-200 dark:border-slate-600">
-              <th className="text-left py-2 px-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+            <tr className="bg-surface border-b border-border">
+              <th className="text-left py-2 px-2 text-sm font-semibold text-ink">
                 MODULO
               </th>
               {ACTIONS.map((action) => (
                 <th
                   key={action.action}
-                  className="text-center py-2 px-2 text-sm font-semibold text-slate-700 dark:text-slate-200"
+                  className="text-center py-2 px-2 text-sm font-semibold text-ink"
                 >
                   {action.label.toUpperCase()}
                 </th>
               ))}
-              <th className="text-center py-2 px-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+              <th className="text-center py-2 px-2 text-sm font-semibold text-ink">
                 TODO
               </th>
             </tr>
@@ -81,10 +81,10 @@ export default function PermissionGrid({ allPermissions, permissions, onChange, 
             {rows.map(({ module, resource, actions: availableActions }) => (
               <tr
                 key={`${module}-${resource}`}
-                className="border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                className="border-b border-border hover:bg-surface/50"
               >
-                <td className="py-1.5 px-2 text-sm text-slate-600 dark:text-slate-300">
-                  <span className="font-medium text-slate-700 dark:text-slate-200">{module}</span>
+                <td className="py-1.5 px-2 text-sm text-ink">
+                  <span className="font-medium">{module}</span>
                   {/*<span className="mx-1 text-slate-400">—</span>
                   <span className="capitalize">{resource}</span>*/}
                 </td>
@@ -130,7 +130,7 @@ export default function PermissionGrid({ allPermissions, permissions, onChange, 
           </tbody>
         </table>
         {rows.length === 0 && (
-          <Typography className="text-slate-500 dark:text-slate-400 text-sm py-4 text-center">
+          <Typography className="text-ink-muted text-sm py-4 text-center">
             No hay permisos disponibles.
           </Typography>
         )}
@@ -174,19 +174,19 @@ export default function PermissionGrid({ allPermissions, permissions, onChange, 
     <div className="overflow-x-auto">
       <table className="w-full border-collapse">
         <thead>
-          <tr className="border-b border-slate-200 dark:border-slate-600">
-            <th className="text-left py-2 px-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+          <tr className="border-bborder-borderdark:border-slate-600">
+            <th className="text-left py-2 px-2 text-sm font-semibold text-slate-700 ">
               Recurso
             </th>
             {ACTIONS.map((action) => (
               <th
                 key={action.action}
-                className="text-center py-2 px-2 text-sm font-semibold text-slate-700 dark:text-slate-200"
+                className="text-center py-2 px-2 text-sm font-semibold text-slate-700 "
               >
                 {action.label}
               </th>
             ))}
-            <th className="text-center py-2 px-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+            <th className="text-center py-2 px-2 text-sm font-semibold text-slate-700 ">
               Todo
             </th>
           </tr>
@@ -195,9 +195,9 @@ export default function PermissionGrid({ allPermissions, permissions, onChange, 
           {MODULES.map((resource) => (
             <tr
               key={resource.resource}
-              className="border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+              className="border-b border-border"
             >
-              <td className="py-1.5 px-2 text-sm text-slate-600 dark:text-slate-300">
+              <td className="py-1.5 px-2 text-sm text-ink-muted">
                 {resource.label}
               </td>
               {ACTIONS.map((action) => (

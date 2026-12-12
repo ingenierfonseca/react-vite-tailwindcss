@@ -20,7 +20,7 @@ export default function SideBarItem({ item, collapsed, isDesktop, expandedItems,
     const isActive =
         (item.path && location.pathname.includes(item.path)) ||
         item.submenu?.some((s) => location.pathname.includes(s.path))
-    const classItem = `text-sidebar-text dark:text-slate-300`
+    const classItem = `text-sidebar-text`
     const tooltipId = `sidebar-tooltip-${item.id}`;
 
     const updateTooltipPosition = useCallback(() => {
@@ -90,7 +90,7 @@ export default function SideBarItem({ item, collapsed, isDesktop, expandedItems,
                     </span>
                 )}
                 {showLabels && item.count && (
-                    <span className="shrink-0 rounded-full bg-slate-200 px-2 py-1 text-xs text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                    <span className="shrink-0 rounded-full bg-slate-200 px-2 py-1 text-xs text-ink-muted dark:bg-slate-700">
                         <span className="relative -top-[0.5px]">{item.count}</span>
                     </span>
                 )}

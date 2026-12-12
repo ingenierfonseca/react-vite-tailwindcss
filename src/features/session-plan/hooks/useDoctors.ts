@@ -1,5 +1,5 @@
 import { DoctorService } from "@/services/doctor/doctor.service";
-import { mapToDropdown } from "@/utils/dropdow.util";
+import { mapToDropdown } from "@/shared/utils/dropdow.util";
 import { useQuery } from "@tanstack/react-query";
 
 export const useDoctors = () => {

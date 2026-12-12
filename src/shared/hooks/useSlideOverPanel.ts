@@ -1,13 +1,13 @@
 // hooks/useSlideOverPanel.ts
 import { useCallback, useEffect, useRef, useState } from "react";
 
-interface UseSlideOverPanelOptions<TPanel> {
+interface UseSlideOverPanelOptions {
   durationMs?: number;
   onAfterClose?: () => void;
 }
 
 export function useSlideOverPanel<TPanel extends { type: string }>(
-  options: UseSlideOverPanelOptions<TPanel> = {}
+  options: UseSlideOverPanelOptions = {}
 ) {
   const { durationMs = 500, onAfterClose } = options;
 

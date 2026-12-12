@@ -38,7 +38,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
 
     return (
         <div>
-            {loading && <p className="mt-4 text-sm text-slate-500">Cargando información del perfil…</p>}
+            {loading && <p className="mt-4 text-sm text-ink-muted">Cargando información del perfil…</p>}
             {error && <p role="alert" className="mt-4 text-sm text-red-600">{error}</p>}
             <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 w-full mt-4">
                 {risks.map((info, index) => (
@@ -53,7 +53,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                 ))}
             </div>
 
-            <div className="mt-4 rounded-md p-2 border border-slate-300 dark:border-slate-300">
+            <div className="mt-4 rounded-md p-2 border border-border">
                 <Tabs defaultValue="history" className="w-full">
                     <TabsList className="w-full overflow-x-auto flex">
                         {tabs.map((tab, index) => (
@@ -68,7 +68,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                     </TabsList>
                     <TabsContent value="history" className="p-3">
                         <div className="flex">
-                            <p className="text-lg font-semibold text-black dark:text-white">Historial de tratamientos</p>
+                            <p className="text-lg font-semibold text-ink ">Historial de tratamientos</p>
                             <div className="flex ml-auto gap-2 text-primary">
                                 <p>Ver todos</p>
                                 <ChevronRight />
@@ -80,7 +80,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                             treatmentHistory.map((treatment) => (
                                 <ItemList
                                     key={treatment.id}
-                                    className={can(PermissionAction.View, PermissionResource.PatientsTreatmentPlans) ? "cursor-pointer dark:hover:bg-slate-700 hover:bg-slate-50" : ""}
+                                    className={can(PermissionAction.View, PermissionResource.PatientsTreatmentPlans) ? "cursor-pointer hover:bg-surface/50 dark:hover:bg-surface/50" : ""}
                                     title={treatment.name}
                                     subTitle={`${treatment.status}`}
                                     content={treatment.comments}
@@ -90,7 +90,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                             )))}
 
                         <div className="flex mt-5">
-                            <p className="text-lg font-semibold text-black dark:text-white">Historial de consultas</p>
+                            <p className="text-lg font-semibold text-ink ">Historial de consultas</p>
                             <div className="flex ml-auto gap-2 text-primary">
                                 <p>Ver todos</p>
                                 <ChevronRight />
@@ -102,7 +102,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                             consultationHistory.map((consultation) => (
                                 <ItemList
                                     key={consultation.id}
-                                    className={can(PermissionAction.View, PermissionResource.ConsultationHistory) ? "cursor-pointer dark:hover:bg-slate-700 hover:bg-slate-50" : ""}
+                                    className={can(PermissionAction.View, PermissionResource.ConsultationHistory) ? "cursor-pointer dark:hover:bg-surface/50 hover:bg-surface/50" : ""}
                                     title={""}
                                     subTitle=""
                                     content={consultation.reasonForVisit}
@@ -114,8 +114,8 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                 </Tabs>
             </div>
 
-            <div className="mt-4 rounded-md p-3 border border-slate-300 bg-slate-50/50 dark:border-slate-300">
-                <p className="font-semibold text-black dark:text-white">Acciones Rapidas</p>
+            <div className="mt-4 rounded-md p-3 border border-border bg-surface/50">
+                <p className="font-semibold text-ink ">Acciones Rapidas</p>
                 <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 mt-4">
                     {can(PermissionAction.Create, PermissionResource.Appointments) && (
                         <button className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/90">
@@ -123,7 +123,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                         </button>
                     )}
                     {can(PermissionAction.Create, PermissionResource.Appointments) && (
-                        <button className="flex-1 px-4 py-2 border border-slate-300 text-black dark:text-white rounded-md hover:bg-slate-300 dark:hover:bg-slate-700"
+                        <button className="flex-1 px-4 py-2 border border-border text-ink  rounded-md hover:bg-surface/50 dark:hover:bg-surface/50"
                             onClick={() => {
                                 onClose?.()
                                 selectedClient()
@@ -133,13 +133,13 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                         </button>
                     )}
                     {can(PermissionAction.Update, PermissionResource.Patients) && (
-                        <button className="flex-1 px-4 py-2 border border-slate-300 text-black dark:text-white rounded-md hover:bg-slate-300 dark:hover:bg-slate-700"
+                        <button className="flex-1 px-4 py-2 border border-border text-ink  rounded-md hover:bg-surface/50 dark:hover:bg-surface/50"
                             onClick={() => {}}>
                             Actualizar Información
                         </button>
                     )}
                     {can(PermissionAction.View, PermissionResource.Invoice) && (
-                        <button className="flex-1 px-4 py-2 border border-slate-300 text-black dark:text-white rounded-md hover:bg-slate-300 dark:hover:bg-slate-700"
+                        <button className="flex-1 px-4 py-2 border border-border text-ink  rounded-md hover:bg-surface/50 dark:hover:bg-surface/50"
                             onClick={() => navigate(`/invoice?customerId=${patientId}`)}>
                             Ver Facturas
                         </button>

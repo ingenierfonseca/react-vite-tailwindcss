@@ -46,8 +46,8 @@ export default function DiseasesStep() {
     return (
         <div className="w-full min-w-full shrink-0 basis-full p-1">
             <Card className="w-full p-4">
-                <p className="text-2xl dark:text-slate-200 mb-4">Enfermedades del paciente</p>
-                <p className="text-slate-600 dark:text-slate-400 mb-4">
+                <p className="text-2xl  mb-4">Enfermedades del paciente</p>
+                <p className="text-ink-muted mb-4">
                     Selecciona las enfermedades o condiciones que padece el paciente.
                 </p>
 
@@ -76,7 +76,7 @@ export default function DiseasesStep() {
                                 className={`text-left px-3 py-2 rounded-lg text-sm transition-all border
                                     ${selected
                                         ? "bg-indigo-50 border-indigo-300 text-indigo-700 dark:bg-indigo-900/30 dark:border-indigo-600 dark:text-indigo-300"
-                                        : "bg-white border-slate-200 text-slate-700 hover:border-slate-400 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-300"
+                                        : "bg-surface border-border text-ink hover:border-surface-muted"
                                     }`}
                             >
                                 {disease.name}

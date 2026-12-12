@@ -6,7 +6,7 @@ export default function IndicatorsSkeleton() {
             <Skeleton width="35%" height={24} />
             <div className="flex gap-2">
                 {Array.from({ length: 3 }).map((_, i) => (
-                    <div key={i} className="flex-1 flex flex-col items-center border border-slate-300 rounded-lg p-2 gap-3">
+                    <div key={i} className="flex-1 flex flex-col items-center border-borderrounded-lg p-2 gap-3">
                         <Skeleton variant="circular" width={40} height={40} />
                         <Skeleton width="40%" height={28} />
                         <Skeleton width="70%" />

@@ -69,7 +69,7 @@ export default function SupervisorPage() {
             )}
 
             <div className="min-w-0 space-y-1">
-                <label id="client-gender-label" htmlFor="client-gender" className="text-sm text-slate-800 font-medium">
+                <label id="client-gender-label" htmlFor="client-gender" className="text-sm text-ink font-medium">
                     Alcanse de supervision
                 </label>
                 <DropDownApp
@@ -117,6 +117,12 @@ export default function SupervisorPage() {
         <PageComponentBasic
             title="Supervisores"
             description="Asgina staff a un supervisor para monitorear su actividad"
+            renderHeader= {
+                <ButtonApp
+                    label="Agregar Nuevo Supervisor"
+                    className="flex ml-auto"
+                    onClick={supervisor.openCreateSupervisor} />
+            }
             drawer={{
                 open: drawer.panelVisible,
                 active: Boolean(drawer.panel),
@@ -126,16 +132,10 @@ export default function SupervisorPage() {
                 onCreate: supervisor.openCreateSupervisor,
                 content: drawer.activeContent === "staff" ? drawerStaffContent : drawerContent,
             }}
-            renderMetrics={
-                <ButtonApp
-                    label="Agregar Nuevo Supervisor"
-                    className="flex ml-auto"
-                    onClick={supervisor.openCreateSupervisor} />
-            }
         >
             <div className="px-4 py-3" >
                 <div className="flex">
-                    <p className="text-black font-bold text-[14px] mb-1" >SUPERVISORES</p>
+                    <p className="text-ink font-bold text-[14px] mb-1" >SUPERVISORES</p>
 
                 </div>
 
@@ -147,7 +147,7 @@ export default function SupervisorPage() {
                                 onClick={() => supervisor.selectSupervisor(spr)}
                                 className={`px-3 py-3 rounded-lg cursor-pointer text-sm border-2 transition-colors ${supervisor.selectedSupervisorId === spr.id
                                     ? "border-primary dark:bg-blue-900/40"
-                                    : "border-slate-100 hover:border-slate-300"
+                                    : "border-border"
                                     } ${0 === spr.id ? "opacity-50" : ""}`}
                             >
                                 <AvatarInfoSmall
@@ -157,17 +157,17 @@ export default function SupervisorPage() {
                                     title={`Alcance ${spr.scopeName}`}
                                 />
 
-                                <div className="flex gap-3 text-xs mt-3 border-t border-slate-200 pt-2" >
+                                <div className="flex gap-3 text-xs text-ink-muted mt-3 border-t border-border pt-2" >
                                     <div className="flex gap-2">
                                         <Users size={16} /> 1 usuario asignado
                                     </div>
-                                    <div className="flex gap-2 hover:bg-slate-100" onClick={() => supervisor.openEditSupervisor(spr)}>
+                                    <div className="flex gap-2 hover:bg-surface-muted" onClick={() => supervisor.openEditSupervisor(spr)}>
                                         <Edit2 size={14} /> Editar supervisor
                                     </div>
                                 </div>
                             </div>
                         )) :
-                            <div className="flex flex-col p-3 gap-5 items-center rounded-lg border-2 border-slate-300">
+                            <div className="flex flex-col p-3 gap-5 items-center rounded-lg border-2 border-border">
                                 Aún no hay supervisores
                                 <ButtonApp
                                     label="Crear Primer Supervisor"

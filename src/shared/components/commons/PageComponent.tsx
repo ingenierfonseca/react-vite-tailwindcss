@@ -32,19 +32,19 @@ export default function PageComponent({ title, description, search, size, textBu
     return (
         <div>
             <div>
-                <p className="text-black font-semibold">{title}</p>
-                <p className="text-sm">{description}</p>
+                <p className="text-ink font-semibold">{title}</p>
+                <p className="text-sm text-ink-muted">{description}</p>
             </div>
             {renderMetrics}
-            <div className="p-4 mt-4 rounded-xl bg-white dark:bg-slate-900">
+            <div className="p-4 mt-4 rounded-xl bg-surface border border-border">
                 <div className="flex gap-2">
                     <SearchApp
                         label={search?.trim().length == 0 ? `Buscar ${title.toLowerCase()}` : search!}
                         value={search!}
                         onChange={onChangedSearch!} />
                     <DropDownApp
-                        id="client-gender"
-                        ariaLabelledBy="client-gender-label"
+                        id="page-size"
+                        ariaLabelledBy="page-size-label"
                         title=""
                         data={sizeOptions}
                         value={sizeOptions.find((p) => p.value === size?.toString())?.id ?? ""}
@@ -103,13 +103,13 @@ export function PageComponentBasic({ title, description, background, renderHeade
         <div>
             <div className="flex">
                 <div>
-                    <p className="text-black font-semibold">{title}</p>
-                    <p className="text-sm">{description}</p>
+                    <p className="text-ink font-semibold">{title}</p>
+                    <p className="text-sm text-ink-muted">{description}</p>
                 </div>
                 {renderHeader}
             </div>
             {renderMetrics}
-            <div className={`mt-4 rounded-xl ${background ? background : 'bg-white'} dark:bg-slate-900`}>
+            <div className={`mt-4 rounded-xl ${background ? background : 'bg-surface border border-border'}`}>
                 {children}
 
                 {drawer?.active && (

@@ -59,8 +59,8 @@ export default function PaginatedFoot({ sizeData, currentPage, totalPages, pageS
     const visiblePages = getVisiblePages();
 
     return (
-        <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-600">
-            <span className="text-xs text-slate-600 dark:text-sidebar-item">
+        <div className="flex items-center justify-between px-4 py-3 bg-surface border-t border-border">
+            <span className="text-xs text-ink-muted">
                 Mostrando del <strong>{from}</strong> al <strong>{to}</strong> de <strong>{sizeData}</strong> registros
             </span>
             <div className="flex gap-2">

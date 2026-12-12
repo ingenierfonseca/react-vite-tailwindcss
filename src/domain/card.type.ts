@@ -7,7 +7,7 @@ export interface CardModel {
     value: string
     change?: string
     trend?: string
-    icon: React.ElementType
+    icon: string
     numericValue?: number
     prefix?: string
     suffix?: string

@@ -24,7 +24,7 @@ export const ClientCreateActions = ({
                 type="button"
                 disabled={saving}
                 onClick={onCancel}
-                className="flex-1 flex items-center justify-center gap-2 rounded-2xl border border-primary font-medium p-2 cursor-pointer hover:bg-slate-100"
+                className="flex-1 flex items-center justify-center gap-2 rounded-2xl font-medium text-ink-muted p-2 cursor-pointer border border-primary dark:border-primary-dark hover:bg-surface-muted"
             >
                 <X />
                 {labels.cancel}

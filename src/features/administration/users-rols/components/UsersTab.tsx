@@ -21,10 +21,10 @@ export default function UsersTab({openEdit}: UsersTabProps) {
     return (
         <div>
             <div className="pl-3 ml-1 mb-4 mt-2">
-                <p className="pl-2 border-l-4 border-primary text-md text-black font-bold">
+                <p className="pl-2 border-l-4 border-accent text-md text-ink font-bold">
                     Todos los usuarios
                 </p>
-                <p className="text-sm mb-4">Mostrando {data?.totalItems! > (data?.pageSize! *currentPage) ! ? 1   : data?.totalItems!} de {data?.totalItems} usuarios</p>
+                <p className="text-sm text-ink-muted mb-4">Mostrando {data?.totalItems! > (data?.pageSize! *currentPage) ! ? 1   : data?.totalItems!} de {data?.totalItems} usuarios</p>
             </div>
 
             {data && <PaginatedTable

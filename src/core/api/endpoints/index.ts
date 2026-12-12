@@ -7,6 +7,7 @@ import { CREDIT_ENDPOINTS } from "./credit";
 import { STAFF_LOCATION_ENDPOINTS } from "./staff-location";
 import { TERMINOLOGY_ENDPOINTS } from "./terminology";
 import { LANGUAGE_ENDPOINTS } from "./language";
+import { DASHBOARD_ENDPOINTS } from "@/features/dashboards/infrastruture/config/dashboardEndpoint";
 
 export { AUTH_ENDPOINTS } from "./auth";
 export { LANGUAGE_ENDPOINTS } from "./language";
@@ -16,6 +17,7 @@ export { OPERATIONS_ENDPOINTS } from "./operations";
 export { SETTINGS_ENDPOINTS } from "./settings";
 export { CREDIT_ENDPOINTS } from "./credit";
 export { STAFF_LOCATION_ENDPOINTS } from "./staff-location";
+export { DASHBOARD_ENDPOINTS } from "@/features/dashboards/infrastruture/config/dashboardEndpoint";
 
 /** Central endpoint catalog. Flat keys remain for compatibility with services. */
 export const ENDPOINTS = {
@@ -28,6 +30,7 @@ export const ENDPOINTS = {
   ...CREDIT_ENDPOINTS,
   ...STAFF_LOCATION_ENDPOINTS,
   CREDIT: CREDIT_ENDPOINTS,
+  DASHBOARD: DASHBOARD_ENDPOINTS,
   STAFF_LOCATION: STAFF_LOCATION_ENDPOINTS,
   TERMINOLOGY: TERMINOLOGY_ENDPOINTS,
   LANGUAGE: LANGUAGE_ENDPOINTS

@@ -60,10 +60,10 @@ export default function QuickAppointmentCreate({ customer, isOpen, setIsOpen, on
             disabled={loading}
         >
             <div className="space-y-4">
-                <p className="text-slate-500 dark:text-slate-400 text-sm">
+                <p className="text-ink-muted text-sm">
                     Completa los datos de la cita
                 </p>
-                <fieldset className="grid p-2 gap-2 border border-slate-200 dark:border-slate-700">
+                <fieldset className="grid p-2 gap-2 border-border">
                     <TextFieldApp
                         label="Paciente"
                         value={`${customer.firstName} ${customer.lastName}`}

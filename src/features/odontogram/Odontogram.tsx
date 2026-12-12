@@ -54,13 +54,13 @@ export default function Odontogram() {
                 onClose={() => setIsModalOpen(false)} 
                 title="Información Del Diente">
                 <div className="space-y-4">
-                <p className="text-slate-500 dark:text-slate-400 text-sm">
+                <p className="text-ink-muted text-sm">
                     Completa los datos del paciente para reservar su horario en la clínica.
                 </p>
                 <input 
                     type="text" 
                     placeholder="Nombre del paciente"
-                    className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full p-3 rounded-xl border-border bg-surface outline-none focus:ring-2 focus:ring-indigo-500"
                 />
                 </div>
             </ModalFullScreen>

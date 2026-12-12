@@ -30,14 +30,14 @@ export default function NotesTab({ sessionPlan }: { sessionPlan?: SessionPlan })
             </div>
             <div className="space-y-2">
                 {notes.map((note) => (
-                    <div key={note.id} className="p-3 border border-slate-300 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                    <div key={note.id} className="p-3 bg-surface-muted border border-border rounded-lg">
                         <AvatarInfoSmall
                             firstName={`${note.doctor?.title} ${note.doctor?.staff!.firstName}`}
                             lastName={note.doctor?.staff!.lastName ?? ''}
                             title={new Date(note.createdAt).toLocaleString()}
                             avatar={`${ASSETS_URLS.staffAvatars}${note.doctor?.staff!.avatar}`}
                         />
-                        <p className="text-base text-slate-800 dark:text-slate-300">{note.note}</p>
+                        <p className="text-base text-ink">{note.note}</p>
                         <div className="ml-auto">
                             <button
                                 className="dark:text-primary-dark cursor-pointer"
@@ -50,7 +50,7 @@ export default function NotesTab({ sessionPlan }: { sessionPlan?: SessionPlan })
                 ))}
             </div>
 
-            <div className={`fixed top-0 right-0 h-full w-full md:w-7/12 bg-white dark:bg-slate-800 shadow-2xl z-50 
+            <div className={`fixed top-0 right-0 h-full w-full md:w-7/12 bg-surface shadow-2xl z-50 
                             transform transition-transform duration-500 ease-in-out 
                             ${isOpenTransitionRight ? "translate-x-0" : "translate-x-full"}`}>
                 {isOpenCreateOrEdit && (

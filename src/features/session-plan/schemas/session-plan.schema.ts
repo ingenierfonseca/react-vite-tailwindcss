@@ -1,12 +1,12 @@
 import { z } from "zod";
 
-/*const surfaceSchema = z.object({
+const surfaceSchema = z.object({
   center: z.string().nullable(),
   top: z.string().nullable(),
   bottom: z.string().nullable(),
   right: z.string().nullable(),
   left: z.string().nullable(),
-});*/
+});
 
 export const sessionPlanSchema = z.object({
   session: z.object({
@@ -17,7 +17,7 @@ export const sessionPlanSchema = z.object({
     consultationTypeId: z.number().min(1, "Tipo de consulta requerido"),
     consultationId: z.number().optional(),
     date: z.string(),
-    reasonForVisit: z.string().min(10, "Motivo de consulta requerido"),
+    reasonForVisit: z.string().min(1, "Motivo de consulta requerido"),
     clinicalNotes: z.string(),
   }),
 
@@ -49,7 +49,7 @@ export const sessionPlanSchema = z.object({
     }
   ),
 
-  /*odontogram: z.array(z.object({
+  odontogram: z.array(z.object({
     toothId: z.number(),
     surfaces: surfaceSchema,
   })),
@@ -57,7 +57,7 @@ export const sessionPlanSchema = z.object({
   diseases: z.array(z.object({
     id: z.string(),
     name: z.string(),
-  })),*/
+  })),
 
   items: z.array(z.any()).min(1, "Tiene que agregar un plan de tratamiento para continuar"),
   plansIds: z.array(z.number()),
