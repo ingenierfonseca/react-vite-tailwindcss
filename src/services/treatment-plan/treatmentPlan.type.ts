@@ -46,6 +46,7 @@ export interface SessionPlan {
     endDate: string
     currencyId: number
     totalEstimatedPrice: number
+    estimatedDurationMonths: number
     comments: string
     items: SessionPlanItem[]
     currency?: Currency
@@ -57,6 +58,23 @@ export interface SessionPlanItem {
     treatmentPlanTemplateItemId: number
     status: string
     templateItem: TreatmentPlanItem
+}
+
+export interface SessionPlanInfo {
+    id: number
+    sessionId: number
+    name: string
+    status: string
+    startDate: string
+    endDate: string
+    currencyId: number
+    toCurrenciId: number,
+    currencySymbol: string
+    basePrice: number
+    totalEstimatedPrice: number
+    estimatedDurationMonths: number
+    comments: string
+    items: SessionPlanItem[]
 }
 
 export interface RequestSessionPlanMaster {

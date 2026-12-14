@@ -4,7 +4,7 @@ import type { Permission } from "../../../../domain/permission.type";
 import { PermissionService } from "../../../../services/permission/permission.service";
 
 export const usePermissionSave = () => {
-    const [item, setItem] = useState<Permission>({ id: 0, name: "", description: "" });
+    const [item, setItem] = useState<Permission>({ id: 0, name: "", description: "", module: "" });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<any>(null);
 

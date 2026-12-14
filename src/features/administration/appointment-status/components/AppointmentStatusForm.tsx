@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
 import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 import type { AppointmentStatus } from "../../../general-catalogs/domain/entities/appointmentStatus.type";
-import { useAppointmentStatus } from "../hooks/useAppointmentStatus";
+import { useAppointmentStatus } from "@/features/general-catalogs/presentation/appointment-status/hooks/useAppointmentStatus";
 
 interface AppointmentStatusFormProps {
     itemParam?: AppointmentStatus;

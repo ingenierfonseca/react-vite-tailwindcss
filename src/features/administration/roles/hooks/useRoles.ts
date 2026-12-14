@@ -8,7 +8,7 @@ export const useRoles = () => {
     });
 
     const resetItem = () => {
-        setItem({ id: 0, name: "" });
+        setItem({ id: 0, name: "", description: "" });
     };
 
     return { resetItem, setItem, ...rest };

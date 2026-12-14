@@ -1,6 +1,6 @@
 import { Checkbox, FormControlLabel, Typography } from "@mui/material";
 import type { Permission } from "../../../../domain/permission.type";
-import { PermissionAction, PermissionResource } from "../../../../domain/permission.enum";
+import { PermissionAction } from "../../../../domain/permission.enum";
 
 const ACTIONS = [
   { action: PermissionAction.View, label: "Ver" },

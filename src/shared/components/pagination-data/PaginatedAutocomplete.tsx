@@ -4,7 +4,7 @@ import {
   CircularProgress,
   InputAdornment,
 } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SearchIcon } from "lucide-react";
 import { useAsyncAutocomplete } from "@/shared/hooks/useAsyncAutoComplete";
 
@@ -23,6 +23,8 @@ type Props<T> = {
   }>;
   getValue: (item: T) => string | number;
   getLabel: (item: T) => string;
+  /** Selecciona la primera opción al cargar, una sola vez por montaje, si no hay valor. */
+  autoSelectFirst?: boolean;
 };
 
 export function PaginatedAutocomplete<T>({
@@ -33,6 +35,7 @@ export function PaginatedAutocomplete<T>({
   fetchData,
   getValue,
   getLabel,
+  autoSelectFirst = false,
 }: Props<T>) {
   const {
     options,
@@ -47,17 +50,43 @@ export function PaginatedAutocomplete<T>({
   });
 
   const [selected, setSelected] = useState<any>(null);
+  const hasAutoSelected = useRef(false);
+
+  useEffect(() => {
+    if (!autoSelectFirst || hasAutoSelected.current) return;
+    if (value) {
+      hasAutoSelected.current = true;
+      return;
+    }
+    if (options.length === 0) return;
+
+    const first = options[0];
+    hasAutoSelected.current = true;
+    setSelected(first);
+    onChange?.(first.value, first.raw ?? null);
+  }, [autoSelectFirst, value, options, onChange]);
+  const lastSyncedValueRef = useRef<string | number | null | undefined>(undefined);
 
   // 🔥 Manejo PRO de valores externos
   useEffect(() => {
     if (!value) {
       setSelected(null);
+      if (lastSyncedValueRef.current !== null) {
+        lastSyncedValueRef.current = null;
+        onChange?.(null, null);
+      }
       return;
     }
 
     const found = options.find(o => o.value === value);
-    if (found) setSelected(found);
-  }, [value, options]);
+    if (found) {
+      setSelected(found);
+      if (lastSyncedValueRef.current !== value) {
+        lastSyncedValueRef.current = value;
+        onChange?.(found.value, found.raw || null);
+      }
+    }
+  }, [value, options, onChange]);
 
   return (
     <Autocomplete

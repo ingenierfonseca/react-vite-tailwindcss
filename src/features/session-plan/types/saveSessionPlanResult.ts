@@ -1,6 +1,6 @@
 export interface SaveSessionPlanResult {
     sessionId: number;
-    planId: number;
+    planIds: number[];
 }
 
 export interface SavedSessionPlan extends SaveSessionPlanResult {

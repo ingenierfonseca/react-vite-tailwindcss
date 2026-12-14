@@ -93,7 +93,7 @@ export default function DiagnosisStep({ doctors }: DiagnosisStepProps) {
                     </RadioGroup>
                 </FormControl>
 
-                <SelectFile onFileSelect={() => { }} />
+                <SelectFile onReset={() => { }} onFileSelect={() => { }} />
                 <p className="text-lg font-semibold mt-4">Imganes o archivos</p>
                 <div
                     className="hidden

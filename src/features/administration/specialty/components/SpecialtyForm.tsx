@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
 import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 import type { Specialty } from "../../../general-catalogs/domain/entities/specialty.type";
-import { useSpecialty } from "../hooks/useSpecialty";
+import { useSpecialty } from "@/features/general-catalogs/presentation/specialty/hooks/useSpecialty";
 
 interface SpecialtyFormProps {
     itemParam?: Specialty;

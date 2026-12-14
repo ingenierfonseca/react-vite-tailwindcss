@@ -10,3 +10,9 @@ export interface ExchangeRate {
     toCurrency?: Currency
     isActive: boolean
 }
+
+export interface ExchangeRateBatchItem {
+    fromCurrencyId: number
+    toCurrencyId: number
+    rate: number
+}

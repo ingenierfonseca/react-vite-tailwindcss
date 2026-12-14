@@ -21,7 +21,7 @@ export default function CurrencyListPage() {
     const {
         isOpenCreateOrEdit, isOpenTransitionRight, openCreate,
         load, data, item, openPopUp, setItem, setOpenPopUp,
-        setCurrentPage, pages, resetItem
+        setCurrentPage, resetItem
     } = useCurrencies();
 
     if (!can(PermissionAction.View, RESOURCE)) {

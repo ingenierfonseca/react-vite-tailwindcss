@@ -8,6 +8,22 @@ const surfaceSchema = z.object({
   left: z.string().nullable(),
 });
 
+const planValuesSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  status: z.string(),
+  startDate: z.string(),
+  endDate: z.string().optional(),
+  currencyId: z.number(),
+  currencySymbol: z.string(),
+  basePrice: z.number(),
+  toCurrenciId: z.number(),
+  totalEstimatedPrice: z.number(),
+  estimatedDurationMonths: z.number(),
+  comments: z.string(),
+  items: z.array(z.any())
+});
+
 export const sessionPlanSchema = z.object({
   session: z.object({
     id: z.number(),
@@ -21,18 +37,27 @@ export const sessionPlanSchema = z.object({
     clinicalNotes: z.string(),
   }),
 
-  plan: z.object({
-    id: z.number(),
-    name: z.string().min(1, "Nombre requerido"),
-    status: z.string(),
-    startDate: z.string(),
-    endDate: z.string().optional(),
-    currencyId: z.number(),
-    totalEstimatedPrice: z.number(),
-    comments: z.string(),
-  }),
+  /** Planes ya agregados. Cada uno genera un SessionPlanMaster al guardar. */
+  plans: z.array(planValuesSchema).min(1, "Tiene que agregar un plan de tratamiento para continuar"),
 
   financing: z.object({
+    status: z.string(),
+    startDate: z.string(),
+    endDate: 
+      z.string()
+      .min(1, "La fecha de finalización es obligatoria")
+      .refine((date) => {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const normalizedDate = new Date(date);
+        normalizedDate.setHours(0, 0, 0, 0);
+
+        return normalizedDate >= today;
+      }, "La fecha debe ser mayor o igual al día actual"),
+    currencyId: z.number().min(1, "Tiene que seleccionar una moneda de pago para continuar"),
+    totalEstimatedPrice: z.number(),
+    comments: z.string(),
     paymentTermId: z.number().min(1, "Tiene que seleccionar un término de pago para continuar"),
     isFinanced: z.boolean(),
     downPayment: z.number(),
@@ -59,7 +84,7 @@ export const sessionPlanSchema = z.object({
     name: z.string(),
   })),
 
-  items: z.array(z.any()).min(1, "Tiene que agregar un plan de tratamiento para continuar"),
+  items: z.array(z.any()),
   plansIds: z.array(z.number()),
   currency: z.object({
     id: z.number(),
@@ -73,6 +98,7 @@ export const sessionPlanSchema = z.object({
 });
 
 export type SessionPlanFormValues = z.infer<typeof sessionPlanSchema>;
+export type PlanValues = SessionPlanFormValues["plans"][number];
 
 export type SurfaceKey = 'center' | 'top' | 'bottom' | 'right' | 'left';
 export type ToothSurfaces = Record<SurfaceKey, string | null>;

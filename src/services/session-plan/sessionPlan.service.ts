@@ -14,6 +14,10 @@ export const SessionPlanService =  {
         const { data } = await api.post(`${method}`, requestSessionPlan);
         return data;
     },
+    postBatch: async (requests: RequestSessionPlanMaster[]): Promise<Result<SessionPlan[]>> => {
+        const { data } = await api.post(`${method}batch`, requests);
+        return data;
+    },
     put: async (id: number, request: RequestSessionPlanMaster): Promise<Result<SessionPlan>> => {
         const { data } = await api.put(`${method}${id}`, request);
         return data;

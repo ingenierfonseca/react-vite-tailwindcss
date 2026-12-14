@@ -53,6 +53,7 @@ export default function ConsultationStep() {
                                 fetchData={ServiceService.get}
                                 getValue={(item) => item.id}
                                 getLabel={(item) => item.name}
+                                autoSelectFirst
                             />
                         )}
                     />
@@ -72,6 +73,7 @@ export default function ConsultationStep() {
                                 }}
                                 getValue={(item) => item.id}
                                 getLabel={(item) => `${item.firstName} ${item.lastName}`}
+                                autoSelectFirst
                             />
                         )}
                     />
@@ -86,6 +88,7 @@ export default function ConsultationStep() {
                                 fetchData={ConsultationTypeService.get}
                                 getValue={(item) => item.id}
                                 getLabel={(item) => item.name}
+                                autoSelectFirst
                             />
                         )}
                     />

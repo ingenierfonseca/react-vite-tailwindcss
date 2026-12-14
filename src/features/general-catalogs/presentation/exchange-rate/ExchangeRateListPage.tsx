@@ -22,7 +22,7 @@ export default function ExchangeRateListPage() {
     const {
         isOpenCreateOrEdit, isOpenTransitionRight, openCreate,
         load, data, item, openPopUp, setItem, setOpenPopUp,
-        setCurrentPage, pages, resetItem
+        setCurrentPage, resetItem
     } = useExchangeRates();
 
     if (!can(PermissionAction.View, RESOURCE)) {

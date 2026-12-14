@@ -52,6 +52,10 @@ export default function ClinicalAssessment({ customer, onClose }: ClinicalAssess
                         {/* Step 4 */}
                         <TreatmentPlanStep
                             modal={form.modal}
+                            selectedPlanIndex={form.selectedPlanIndex}
+                            selectedPlan={form.selectedPlan}
+                            onSelectPlan={form.selectPlan}
+                            onRemovePlan={form.removeCommittedPlan}
                         />
 
                         {/* Step 5 */}

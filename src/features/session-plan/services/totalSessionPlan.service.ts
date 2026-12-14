@@ -4,6 +4,7 @@ import { ClinicalSessionService } from "@/services/clinical-session/clinicalSess
 import { SessionPlanService } from "@/services/session-plan/sessionPlan.service";
 import type { SaveSessionPlanResult } from "../types/saveSessionPlanResult";
 import type { ClinicalSession } from "@/services/clinical-session/clinicalSession.type";
+import { buildPlanEntries } from "../utils/sessionPlanHelpers";
 
 export const TotalSessionPlanService =  {
     async saveCompletePlan(values: SessionPlanFormValues): Promise<SaveSessionPlanResult> {
@@ -17,17 +18,24 @@ export const TotalSessionPlanService =  {
             await ClinicalSessionService.put(sessionId, session);
         }
 
-        const request = buildRequest(values, sessionId);
-        let planId = values.plan.id;
+        const planIds: number[] = [];
+        const toCreate: RequestSessionPlanMaster[] = [];
 
-        if (planId) {
-            await SessionPlanService.put(planId, request);
-        } else {
-            const planResult = await SessionPlanService.post(request);
-            planId = planResult.value.id;
+        for (const { id, request } of buildPlanEntries(values, sessionId)) {
+            if (id) {
+                await SessionPlanService.put(id, request);
+                planIds.push(id);
+            } else {
+                toCreate.push(request);
+            }
         }
 
-        return { sessionId, planId };
+        if (toCreate.length > 0) {
+            const batchResult = await SessionPlanService.postBatch(toCreate);
+            planIds.push(...batchResult.value.map((plan) => plan.id));
+        }
+
+        return { sessionId, planIds };
     }
 }
 
@@ -49,20 +57,3 @@ function mapToClinicalSession(
     statusId: options?.statusId ?? DEFAULT_SESSION_STATUS_ID,
   };
 }
-
-const buildRequest = (
-    values: SessionPlanFormValues,
-    sessionId: number
-): RequestSessionPlanMaster => {
-    return {
-        sessionId,
-        name: values.plan.name,
-        status: values.plan.status,
-        currencyId: values.plan.currencyId,
-        paymentTermId: values.financing.paymentTermId,
-        isFinanced: values.financing.isFinanced,
-        downPayment: values.financing.downPayment,
-        comments: values.plan.comments,
-        plansIds: values.plansIds,
-    };
-};

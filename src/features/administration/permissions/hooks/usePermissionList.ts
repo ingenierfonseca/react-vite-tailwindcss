@@ -8,7 +8,7 @@ export const usePermissionList = () => {
     });
 
     const resetItem = () => {
-        setItem({ id: 0, name: "", description: "" });
+        setItem({ id: 0, name: "", description: "", module: "" });
     };
 
     return { resetItem, setItem, ...rest };

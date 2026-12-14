@@ -23,7 +23,7 @@ export default function DoctorListPage() {
     const {
         isOpenCreateOrEdit, isOpenTransitionRight, openCreate,
         load, data, openPopUp, setOpenPopUp,
-        setCurrentPage, pages, id, setId
+        setCurrentPage, id, setId
     } = useDoctors();
 
     if (!can(PermissionAction.View, RESOURCE)) {

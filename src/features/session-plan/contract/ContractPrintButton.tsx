@@ -10,6 +10,7 @@ import { useGeography } from "@/shared/hooks/useGeography";
 import { CustomerService } from "@/services/customer/customer.service";
 import type { SessionPlanFormValues } from "../schemas/session-plan.schema";
 import { buildContractData, joinLocation } from "./contract.data";
+import { collectPlans } from "../utils/sessionPlanHelpers";
 import ContractPDF from "./ContractPDF";
 
 const DEFAULT_CLASS_NAME = "flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90";
@@ -20,12 +21,18 @@ interface ContractPrintButtonProps {
 
 export default function ContractPrintButton({ className = DEFAULT_CLASS_NAME }: ContractPrintButtonProps) {
     const { watch } = useFormContext<SessionPlanFormValues>();
-    const plan = watch("plan");
-    const items = watch("items");
-    const financing = watch("financing");
-    const currency = watch("currency");
-    const paymentTerm = watch("paymentTerm");
-    const customerId = watch("session.customerId");
+    const values = watch();
+    const plans = collectPlans(values)??[];
+    const financing = values.financing;
+    const currency = values.currency;
+    const paymentTerm = values.paymentTerm;
+    const customerId = values.session.customerId;
+    const planName = plans.map((plan) => plan.name).filter(Boolean).join(" | ");
+    const treatmentNames = plans.flatMap((plan) => plan.items.map((item) => item.name));
+    const startDate = plans.map((plan) => plan.startDate).filter(Boolean).sort()[0] ?? "";
+    const endDate = plans.map((plan) => plan.endDate ?? "").filter(Boolean).sort().at(-1) ?? "";
+    const totalEstimatedPrice = plans.reduce((sum, plan) => sum + plan.totalEstimatedPrice, 0);
+    const comments = plans.map((plan) => plan.comments).filter(Boolean).join(" | ");
     const { settings } = useSettings();
     const [isContractOpen, setIsContractOpen] = useState(false);
 
@@ -67,16 +74,16 @@ export default function ContractPrintButton({ className = DEFAULT_CLASS_NAME }: 
                     patientGeography.departments.find((department) => department.id === patient.departmentId)?.name,
                 ),
             },
-            planName: plan.name,
-            treatmentNames: items.map((item) => item.name),
-            startDate: plan.startDate,
-            endDate: plan.endDate ?? "",
-            totalEstimatedPrice: plan.totalEstimatedPrice,
+            planName,
+            treatmentNames,
+            startDate,
+            endDate,
+            totalEstimatedPrice,
             downPayment: financing?.downPayment ?? 0,
             isFinanced: Boolean(financing?.isFinanced),
             currencySymbol: currency?.symbol ?? "",
             paymentTermName: paymentTerm?.name ?? "",
-            comments: plan.comments ?? "",
+            comments,
         })
         : null;
 

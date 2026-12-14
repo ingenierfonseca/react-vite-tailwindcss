@@ -3,8 +3,8 @@ import { useEffect } from "react";
 import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
 import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 import type { AppointmentType } from "../../../general-catalogs/domain/entities/appointmentType.type";
-import { useAppointmentType } from "../hooks/appointmentType.hook";
 import NumberInputApp from "@/shared/components/commons/NumberInputApp";
+import { useAppointmentType } from "@/features/general-catalogs/presentation/apointment-type/hooks/appointmentType.hook";
 
 interface AppointmentTypeFormProps {
     itemParam?: AppointmentType

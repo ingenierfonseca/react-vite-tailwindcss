@@ -28,19 +28,14 @@ export const createDefaultSessionPlanValues = (
         clinicalNotes: "",
     },
 
-    plan: {
-        id: 0,
-        name: "",
+    financing: {
         status: "Pendiente",
         startDate: dayjs().format("YYYY-MM-DD"),
         endDate: "",
         currencyId: 2,
         totalEstimatedPrice: 0,
         comments: "",
-    },
-
-    financing: {
-        paymentTermId: 0,
+        paymentTermId: 1,
         isFinanced: false,
         downPayment: 0,
     },
@@ -51,6 +46,8 @@ export const createDefaultSessionPlanValues = (
     })),
 
     diseases: [],
+
+    plans: [],
 
     items: [],
 

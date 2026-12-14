@@ -25,10 +25,10 @@ export function validateClient(
   messages: ClientValidationMessages,
 ): string | null {
   if (!client.dni.trim()) return messages.idRequired;
-  if (client.idType === 1 && !/^\d{3}-\d{6}-\d{4}[A-Z]$/.test(client.dni.trim().toUpperCase())) {
+  if (client.dniTypeId === 1 && !/^\d{3}-\d{6}-\d{4}[A-Z]$/.test(client.dni.trim().toUpperCase())) {
     return messages.invalidIdentityCard;
   }
-  if (client.idType === 2 && !/^[A-Z0-9]{1,9}$/i.test(client.dni.trim())) {
+  if (client.dniTypeId === 2 && !/^[A-Z0-9]{1,9}$/i.test(client.dni.trim())) {
     return messages.invalidPassport;
   }
   if (!client.firstName.trim()) return messages.firstNameRequired;

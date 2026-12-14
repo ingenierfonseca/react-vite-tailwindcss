@@ -20,7 +20,7 @@ export default function PermissionListPage() {
     const {
         isOpenCreateOrEdit, isOpenTransitionRight, openCreate,
         load, data, item, openPopUp, setItem, setOpenPopUp,
-        setCurrentPage, pages, resetItem
+        setCurrentPage, resetItem
     } = usePermissionList();
 
     if (!can(PermissionAction.View, RESOURCE)) {

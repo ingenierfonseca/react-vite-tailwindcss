@@ -4,7 +4,7 @@ import type { AppRole } from "../../../../domain/appRole.type";
 import { RoleService } from "../../../../services/role/role.service";
 
 export const useRole = () => {
-    const [item, setItem] = useState<AppRole>({ id: 0, name: "" });
+    const [item, setItem] = useState<AppRole>({ id: 0, name: "", description: "" });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<any>(null);
 

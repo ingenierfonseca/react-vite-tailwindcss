@@ -29,10 +29,10 @@ function isWithinWorkingHours(time: string): boolean {
 interface AddAppointmentModalProps {
     isOpen: boolean
     onClose: () => void
-    onSuccess: () => void
+    onSuccess?: () => void
 }
 
-export default function AddAppointmentModal({ isOpen, onClose, onSuccess }: AddAppointmentModalProps) {
+export default function AddAppointmentModal({ isOpen, onClose }: AddAppointmentModalProps) {
     const { create, loading } = useCreateAppointment()
     const [patientQuery, setPatientQuery] = useState("")
     const [patients, setPatients] = useState<DropDownAppModel[]>([])

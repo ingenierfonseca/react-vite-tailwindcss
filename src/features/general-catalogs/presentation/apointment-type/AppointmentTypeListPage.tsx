@@ -38,7 +38,6 @@ export default function AppointmentTypeListPage() {
         setItem,
         setOpenPopUp,
         setCurrentPage,
-        pages,
         resetItem
     } = useAppointmentTypes()
 

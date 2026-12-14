@@ -20,7 +20,7 @@ export default function ConsultationTypeListPage() {
     const {
         isOpenCreateOrEdit, isOpenTransitionRight, openCreate,
         load, data, item, openPopUp, setItem, setOpenPopUp,
-        setCurrentPage, pages, resetItem
+        setCurrentPage, resetItem
     } = useConsultationTypes();
 
     if (!can(PermissionAction.View, RESOURCE)) {

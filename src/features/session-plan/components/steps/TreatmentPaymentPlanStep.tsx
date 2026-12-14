@@ -1,28 +1,25 @@
 import { Card } from "@/shared/components/ui/card";
-import { Controller, useFormContext } from "react-hook-form";
-import type { SessionPlanFormValues } from "../../schemas/session-plan.schema";
+import { Controller } from "react-hook-form";
 import NumberInputApp from "@/shared/components/commons/NumberInputApp";
-import { Checkbox, FormControlLabel, TextField } from "@mui/material";
+import { Checkbox, CircularProgress, FormControlLabel, InputAdornment, TextField } from "@mui/material";
 import { PaginatedAutocomplete } from "@/shared/components/pagination-data/PaginatedAutocomplete";
 import { formatNumber } from "@/shared/utils/number.util";
 import { DatePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
 import { PaymentTermService } from "@/services/paymentTerm/paymentTerm.service";
 import { CurrencyService } from "@/features/general-catalogs/infrastructure/services/currency.service";
+import { usePaymentPlan } from "../../hooks/usePaymentPlan";
 
 export default function TreatmentPaymentPlanStep() {
     const {
-            watch,
-            setValue,
-            control,
-        } = useFormContext<SessionPlanFormValues>();
-    
-        const plan = watch("plan");
-        //const items = watch("items");
-        const financing = watch("financing");
-        const currency = watch("currency");
-    
-        const maxLength = 300;
+        currency,
+        maxLength,
+        financing,
+        setValue,
+        control,
+        isLoadingRates,
+    } = usePaymentPlan()
+
     return (
         <div className="w-full min-w-full shrink-0 basis-full p-1">
             <Card className="w-full">
@@ -30,17 +27,17 @@ export default function TreatmentPaymentPlanStep() {
                     <div>
                         <p className="text-2xl font-medium  mt-3">Plan de pago</p>
                         <p className="text-ink-muted mb-3">Selecciona y configura los detalles</p>
-                        <p className="text-lg mb-3  wrap-break-word">{plan?.name}</p>
+                        {/*<p className="text-lg mb-3  wrap-break-word">{plan?.name}</p>*/}
                     </div>
                     <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
                         <Controller
                             control={control}
-                            name="plan.startDate"
+                            name="financing.startDate"
                             render={({ field }) => (
                                 <DatePicker
                                     className="min-w-0"
                                     label="Fecha de inicio"
-                                    value={plan?.startDate ? dayjs(plan.startDate) : null}
+                                    value={financing?.startDate ? dayjs(financing.startDate) : null}
                                     onChange={(val) => field.onChange(val ? val.toISOString() : "")}
                                     disabled={true}
                                 />
@@ -49,32 +46,31 @@ export default function TreatmentPaymentPlanStep() {
 
                         <Controller
                             control={control}
-                            name="plan.endDate"
+                            name="financing.endDate"
                             render={({ field }) => (
                                 <DatePicker
                                     className="flex-1"
                                     label="Fecha de fin"
-                                    value={plan?.endDate ? dayjs(plan.endDate) : null}
+                                    value={financing?.endDate ? dayjs(financing.endDate) : null}
                                     onChange={(val) => field.onChange(val ? val.toISOString() : "")}
-                                    disabled={true}
                                 />
                             )}
                         />
 
                         <Controller
                             control={control}
-                            name="plan.currencyId"
+                            name="financing.currencyId"
                             render={({ field }) => (
                                 <PaginatedAutocomplete
                                     label="Moneda"
-                                    value={plan?.currencyId}
-                                    onChange={(item) => {
-                                        field.onChange(item?.id)
+                                    value={financing.currencyId}
+                                    onChange={(value, item) => {
+                                        field.onChange(value??0)
+                                        setValue("currency", item!)
                                     }}
                                     fetchData={CurrencyService.get}
                                     getValue={(item) => item.id}
                                     getLabel={(item) => `${item.symbol}-${item.name.trim()}`}
-                                    disabled={true}
                                 />
                             )}
                         />
@@ -83,9 +79,18 @@ export default function TreatmentPaymentPlanStep() {
                             className="flex-1"
                             label="Precio estimado"
                             variant="outlined"
-                            value={`${currency?.symbol ?? ""} ${formatNumber(plan?.totalEstimatedPrice) ?? '0'}`}
+                            value={`${currency?.symbol ?? ""} ${formatNumber(financing?.totalEstimatedPrice) ?? '0'}`}
                             slotProps={{
-                                inputLabel: { shrink: true }
+                                inputLabel: { shrink: true },
+                                input: isLoadingRates
+                                    ? {
+                                        endAdornment: (
+                                            <InputAdornment position="end">
+                                                <CircularProgress size={16} aria-label="Recalculando tipo de cambio" />
+                                            </InputAdornment>
+                                        ),
+                                    }
+                                    : undefined,
                             }}
                             disabled={true}
                         />
@@ -98,7 +103,7 @@ export default function TreatmentPaymentPlanStep() {
                                     label="Terminos de Pago"
                                     value={financing.paymentTermId}
                                     onChange={(value, item) => {
-                                        field.onChange(value)
+                                        field.onChange(value??0)
                                         setValue("paymentTerm", item!)
                                     }}
                                     fetchData={PaymentTermService.get}
@@ -149,13 +154,13 @@ export default function TreatmentPaymentPlanStep() {
                             label="Notas del plan"
                             multiline
                             rows={4}
-                            value={plan.comments ?? ""}
+                            value={financing.comments ?? ""}
                             onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => {
                                 if (e.target.value.length <= maxLength) {
-                                    setValue("plan", { ...plan, comments: e.target.value })
+                                    setValue("financing", { ...financing, comments: e.target.value })
                                 }
                             }}
-                            helperText={`${plan.comments.length}/${maxLength}`}
+                            helperText={`${financing.comments.length}/${maxLength}`}
                             slotProps={{
                                 input: {
                                     inputProps: {

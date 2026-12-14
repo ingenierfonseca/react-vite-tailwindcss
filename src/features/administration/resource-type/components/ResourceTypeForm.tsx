@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
 import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 import type { ResourceType } from "../../../general-catalogs/domain/entities/resourceType.type";
-import { useResourceType } from "../hooks/useResourceType";
+import { useResourceType } from "@/features/general-catalogs/presentation/resource-type/hooks/useResourceType";
 
 interface ResourceTypeFormProps {
     itemParam?: ResourceType;

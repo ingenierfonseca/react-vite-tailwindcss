@@ -19,7 +19,7 @@ export default function AppointmentStatusListPage() {
     const {
         isOpenCreateOrEdit, isOpenTransitionRight, openCreate,
         load, data, item, openPopUp, setItem, setOpenPopUp,
-        setCurrentPage, pages, resetItem
+        setCurrentPage, resetItem
     } = useAppointmentStatuses();
 
     if (!can(PermissionAction.View, RESOURCE)) {

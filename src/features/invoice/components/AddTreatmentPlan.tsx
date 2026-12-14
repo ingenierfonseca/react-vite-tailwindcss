@@ -12,7 +12,7 @@ export default function AddTreatmentPlan({onClick, disabled}:AddTreatmentPlanPro
             disabled={disabled}>
             <div className="flex gap-3">
                 <div
-                    className={`rounded-2xl p-1 text-ink disabled:opacity-50 bg-primary  dark:hover:bg-surface`}>
+                    className={`rounded-2xl p-1 disabled:opacity-50 bg-primary text-primary-foreground dark:hover:bg-surface`}>
                     <Plus size={16} />
                 </div>
                 <span className="font-semibold text-ink">Agregar Plan de Tratamiento</span>

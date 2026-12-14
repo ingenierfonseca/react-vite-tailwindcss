@@ -6,9 +6,9 @@ import DropDownApp from "@/shared/components/commons/DropDownApp";
 import { Checkbox, FormControlLabel } from "@mui/material";
 import type { Resource } from "../../../general-catalogs/domain/entities/resource.type";
 import type { DropDownAppModel } from "../../../../domain/dropdownapp.type";
-import { ResourceTypeService } from "../../../../services/resource-type/resourceType.service";
-import { useResource } from "../hooks/useResource";
 import NumberInputApp from "@/shared/components/commons/NumberInputApp";
+import { useResource } from "@/features/general-catalogs/presentation/resource/hooks/useResource";
+import { ResourceTypeService } from "@/features/general-catalogs/infrastructure/services/resourceType.service";
 
 interface ResourceFormProps {
     itemParam?: Resource;

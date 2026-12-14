@@ -27,6 +27,9 @@ export const useSessionPlanStepper = (
     };
 
     const validateCurrentStep = async () => {
+        // El plan activo puede estar vacío si ya se agregaron otros planes.
+        if (step === 2 && form.getValues("plans").length > 0) return true;
+
         const config = STEPS[step as keyof typeof STEPS];
         if (!config) return true;
 

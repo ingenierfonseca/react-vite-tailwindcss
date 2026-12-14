@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import ButtonSaveApp from "@/shared/components/commons/ButtonSaveApp";
 import PageRightComponent from "@/shared/components/commons/PageRightComponent";
 import type { Currency } from "../../../general-catalogs/domain/entities/currency.type";
-import { useCurrency } from "../hooks/useCurrency";
+import { useCurrency } from "@/features/general-catalogs/presentation/currencies/hooks/useCurrency";
 
 interface CurrencyFormProps {
     itemParam?: Currency;

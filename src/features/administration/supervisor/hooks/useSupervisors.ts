@@ -34,9 +34,9 @@ export const useSupervisors = () => {
         setDraft(createEmptyDraft());
     }, []);
     const [supervisorData, setSupervosorData] = useState<PaginatedResponse<StaffSupervisionInfo>>()
-    const [page, setPage] = useState(1)
-    const [size, setSize] = useState(8)
-    const [search, setSearch] = useState("")
+    const [page] = useState(1)
+    const [size] = useState(8)
+    const [search] = useState("")
 
     const [assignmentData, setAssignmentData] = useState<PaginatedResponse<StaffSupervisionAssignmentInfo>>()
     const [assignmentPage, setAssignmentPage] = useState(1)
@@ -139,7 +139,7 @@ export const useSupervisors = () => {
     
         const deleteAssignmentSupervisor = async (id: number) => {
             try {
-                const res = await container.staffSupervisionRepository.deleteAssignment(id)
+                await container.staffSupervisionRepository.deleteAssignment(id)
             } catch {
     
             }

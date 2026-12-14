@@ -19,7 +19,7 @@ export default function ServiceListPage() {
     const {
         isOpenCreateOrEdit, isOpenTransitionRight, openCreate,
         load, data, item, openPopUp, setItem, setOpenPopUp,
-        setCurrentPage, pages, resetItem
+        setCurrentPage, resetItem
     } = useServices();
 
     if (!can(PermissionAction.View, RESOURCE)) {

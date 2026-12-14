@@ -23,7 +23,7 @@ export const useTreatment = () => {
                 await TreatmentService.put(treatment.id, treatment);
                 toast.success("Tratamiento actualizado correctamente");
             } else {
-                await TreatmentService.post(treatment);
+                await TreatmentService.post(treatment!);
                 toast.success("Tratamiento creado correctamente");
             }
             success = true;

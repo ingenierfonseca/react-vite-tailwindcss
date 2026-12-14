@@ -17,7 +17,7 @@ interface SavedPlanStepProps {
 export default function SavedPlanStep({ saved, onClose }: SavedPlanStepProps) {
     const navigate = useNavigate();
     const { watch } = useFormContext<SessionPlanFormValues>();
-    const planName = watch("plan.name");
+    const planName = (watch("plans") ?? []).map((plan) => plan.name).filter(Boolean).join(" | ");
 
     return (
         <div className="w-full shrink-0 basis-full">
@@ -31,7 +31,7 @@ export default function SavedPlanStep({ saved, onClose }: SavedPlanStepProps) {
                 </p>
                 {saved && (
                     <p className="text-sm text-ink-muted">
-                        Plan Nº {saved.planId} · Consulta Nº {saved.sessionId}
+                        {saved.planIds.length === 1 ? "Plan" : "Planes"} Nº {saved.planIds.join(", ")} · Consulta Nº {saved.sessionId}
                     </p>
                 )}
 
@@ -43,8 +43,8 @@ export default function SavedPlanStep({ saved, onClose }: SavedPlanStepProps) {
                     </button>
                     <button
                         type="button"
-                        disabled={!saved}
-                        onClick={() => saved && navigate(`/patients/${saved.customerId}/treatment-plan/${saved.planId}`)}
+                        disabled={!saved || saved.planIds.length === 0}
+                        onClick={() => saved && saved.planIds.length > 0 && navigate(`/patients/${saved.customerId}/treatment-plan/${saved.planIds[0]}`)}
                         className={PRIMARY_BUTTON}
                     >
                         Ir al plan de tratamiento
