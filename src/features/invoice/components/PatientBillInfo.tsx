@@ -77,7 +77,7 @@ export default function PatientBillInfo({ customer, setIsOpen, reload/*, openInv
                     </div>
                     <div className="flex gap-3 relative">
                         <div>
-                            <p className="text-right font-semibold text-lg text-ink ">${invoice.total.toFixed(2)}</p>
+                            <p className="text-right font-semibold text-lg text-ink ">{invoice.currency}{invoice.total.toFixed(2)}</p>
                             <p className={`text-right text-md px-2 font-semibold rounded-md bg-emerald-300/20 ${invoice.statusId === 2 ? "text-emerald-500" : "text-amber-500"}`}>
                                 {invoice.status}
                             </p>
@@ -184,7 +184,7 @@ export default function PatientBillInfo({ customer, setIsOpen, reload/*, openInv
                             setPaymentId(0)
                             setIsOpenModal(true)
                         }} 
-                        disabled={customer?.balance === 0}>
+                        disabled={customer?.balances.length === 0}>
                         Agregar Pago
                     </button>
                 </div>

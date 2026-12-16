@@ -66,14 +66,14 @@ export default function Invoice() {
                             }}
                         />
                         <div className="ml-auto">
-                            {/*customer && customer.balances.map((balance, index) => (
-                                <p key={index} className={`sm:text-lg md:text-2xl font-semibold ${getColorByPendingCount(customer!)} flex justify-end`}>
+                            {customer && customer.balances.map((balance, index) => (
+                                <p key={index} className={`text-sm md:text-lg flex justify-end whitespace-nowrap truncate ${getColorByPendingCount(customer!)} flex justify-end`}>
                                     {balance.symbol}{formatNumber(balance.amount)}
                                 </p>
-                            ))*/}
-                            {customer && (
+                            ))}
+                            {/*customer && (
                                 <p className={`sm:text-lg md:text-2xl font-semibold ${getColorByPendingCount(customer!)} flex justify-end`}>{customer.currency}{formatNumber(customer.balance)}</p>
-                            )}
+                            )*/}
                             <p className="text-sm md:text-lg text-ink-muted flex justify-end whitespace-nowrap truncate">Deuda  Total</p>
                         </div>
                     </div>

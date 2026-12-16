@@ -11,12 +11,12 @@ import { formatPhoneNumber } from "@/shared/utils/number.util";
 import { ASSETS_URLS } from "@/config/constants";
 import ResumeHistoryTab from "./components/ResumeHistoryTab";
 import EvolutionTab from "./components/EvolutionTab";
-import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type";
-import { SessionPlanService } from "@/services/session-plan/sessionPlan.service";
 import NotesTab from "./components/NotesTab";
 import { calculateAgeFromString } from "@/shared/utils/date.util";
 import QuickAppointmentCreate from "../appointments/components/QuickAppointmentCreate";
 import { Bounce, ToastContainer } from "react-toastify";
+import { ClinicalSessionService } from "@/services/clinical-session/clinicalSession.service";
+import type { ClinicalSession } from "@/services/clinical-session/clinicalSession.type";
 
 const tabs = [
   {
@@ -47,8 +47,8 @@ const tabs = [
 ]
 export default function CustomerClinicalHistoryDashboard() {
   const [customer, setCustomer] = useState<Customer>()
-  const [treatment, setTreatment] = useState<SessionPlan>()
-  const { id, treatmentId } = useParams();
+  const [session, setSession] = useState<ClinicalSession>()
+  const { id, consultationId } = useParams();
   const [isOpenQuickAppointment, setIsOpenQuickAppointment] = useState(false)
   const [reloadNexAppointment, setReloadNexAppointment] = useState(0)
 
@@ -61,14 +61,20 @@ export default function CustomerClinicalHistoryDashboard() {
         console.error("Error fetching customer data:", error);
       });
 
-    SessionPlanService.find(Number(treatmentId)!)
+    ClinicalSessionService.find(Number(consultationId)!)
       .then((response) => {
-        setTreatment(response)
+        setSession(response)
       })
       .catch((error) => {
         console.error("Error fetching treatment history:", error);
       });
-  }, [id, treatmentId])
+  }, [id, consultationId])
+
+  const avatarUrl = (avatar: string) => (
+    avatar && !avatar.includes("null")
+      ? `${ASSETS_URLS.avatars}${avatar}`
+      : undefined
+  );
 
   return (
     <div className="w-full space-y-3 ">
@@ -76,7 +82,7 @@ export default function CustomerClinicalHistoryDashboard() {
       <Card className="flex flex-col p-4 md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar className="w-30 h-30">
-            <AvatarImage src={`${ASSETS_URLS.avatars}/${customer?.avatar}`} />
+            <AvatarImage src={avatarUrl(customer?.avatar??"null")} />
             <AvatarFallback>{customer?.firstName.charAt(0)}{customer?.lastName.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex flex-col gap-2">
@@ -118,18 +124,18 @@ export default function CustomerClinicalHistoryDashboard() {
         </TabsList>
 
         {/* Resume */}
-        <TabsContent value="resume">
-          <ResumeHistoryTab treatment={treatment} customerId={customer?.id} reloadNexAppointment={reloadNexAppointment} />
+        <TabsContent value="resume" forceMount className="data-[state=inactive]:hidden">
+          <ResumeHistoryTab session={session} reloadNexAppointment={reloadNexAppointment} />
         </TabsContent>
 
         {/* Evolución */}
         <TabsContent value="evolution">
-          <EvolutionTab sessionPlan={treatment} setSessionPlan={setTreatment} />
+          <EvolutionTab session={session!} setSession={setSession} />
         </TabsContent>
 
         {/* Notas */}
         <TabsContent value="notes">
-          <NotesTab sessionPlan={treatment} />
+          <NotesTab sessionId={session?.id ?? 0} />
         </TabsContent>
 
         {/* Pagos */}
@@ -204,7 +210,7 @@ export default function CustomerClinicalHistoryDashboard() {
       {isOpenQuickAppointment && <QuickAppointmentCreate
         customer={customer!}
         isOpen={isOpenQuickAppointment}
-        onSuccess={() => setReloadNexAppointment(reloadNexAppointment+1)}
+        onSuccess={() => setReloadNexAppointment(reloadNexAppointment + 1)}
         setIsOpen={setIsOpenQuickAppointment}
       />}
     </div>

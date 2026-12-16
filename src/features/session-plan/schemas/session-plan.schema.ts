@@ -14,12 +14,13 @@ const planValuesSchema = z.object({
   status: z.string(),
   startDate: z.string(),
   endDate: z.string().optional(),
-  currencyId: z.number(),
-  currencySymbol: z.string(),
+  originalCurrencyId: z.number(),
+  originalCurrencySymbol: z.string(),
   basePrice: z.number(),
-  toCurrenciId: z.number(),
-  totalEstimatedPrice: z.number(),
+  targetCurrencyId: z.number(),
+  convertedTotal: z.number(),
   estimatedDurationMonths: z.number(),
+  treatmentPlanTemplateId: z.number(),
   comments: z.string(),
   items: z.array(z.any())
 });

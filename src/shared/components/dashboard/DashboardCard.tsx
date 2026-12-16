@@ -1,5 +1,5 @@
 import type { CardModel } from "@/domain/card.type"
-import { ArrowDownRight, ArrowUpRight, HelpCircle } from "lucide-react"
+import { ArrowDownRight, ArrowRight, ArrowUpRight, HelpCircle } from "lucide-react"
 import type { ReactElement } from "react"
 import {
     DollarSign, Clock, Users, TrendingUp
@@ -37,8 +37,18 @@ export default function DashboardCard({ stat, iconClassName }: DashboardCardProp
                     <p className="text-sm font-medium text-ink mb-2">{stat.title}</p>
                     <p className="text-3xl font-bold text-ink mb-4">{stat.prefix}{stat.value}</p>
                     {stat.trend && <div className="flex items-center space-x-2">
-                        {stat.trend === 'Up' ? <ArrowUpRight className="w-4 h4 text-emerald-500" /> : <ArrowDownRight className="w-4 h-4 text-red-500" />}
-                        <span className={`text-sm font-semibold ${stat.trend === 'Up' ? 'text-emerald-500' : 'text-red-500'}`}>
+                        {stat.trend === 'up' 
+                            ? <ArrowUpRight className="w-4 h4 text-emerald-500" /> 
+                            : stat.trend === 'neutral'
+                                ? <ArrowRight className="w-4 h4 text-ink-muted" /> 
+                                : <ArrowDownRight className="w-4 h-4 text-red-500" />
+                        }
+                        <span className={`text-sm font-semibold 
+                            ${stat.trend === 'up' 
+                                ? 'text-emerald-500' 
+                                : stat.trend === 'neutral'
+                                    ? 'text-ink-muted'
+                                    : 'text-red-500'}`}>
                             {stat.change}
                         </span>
                         <span className="text-sm text-ink-muted">

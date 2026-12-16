@@ -1,6 +1,6 @@
 import { Card } from "@/shared/components/ui/card";
 import EditTreatmentPlan from "./EditTreatmentPlan";
-import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type";
+import type { SessionPlanInfo } from "@/services/treatment-plan/treatmentPlan.type";
 
 interface TreatmentPlanStepProps {
     modal: {
@@ -8,9 +8,9 @@ interface TreatmentPlanStepProps {
         open: () => void;
         close: () => void;
     },
-    selectedPlan: SessionPlan | undefined,
+    selectedPlan: SessionPlanInfo | undefined,
     selectedPlanIndex: number | undefined,
-    onSelectPlan: (index: number, plan: SessionPlan) => void,
+    onSelectPlan: (index: number, plan: SessionPlanInfo) => void,
     onRemovePlan: (index: number) => void,
 }
 export default function TreatmentPlanStep({ modal, selectedPlan, selectedPlanIndex, onSelectPlan, onRemovePlan }: TreatmentPlanStepProps) {

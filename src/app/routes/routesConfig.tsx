@@ -210,15 +210,15 @@ export const routesConfig = [
     element: <PatientBulkUploadPage />
   },
   {
-    path: "/patients/:id/treatment-plan/:treatmentId",
+    path: "/patients/:id/consultation-history/:consultationId",//"/patients/:id/treatment-plan/:treatmentId",
     title: "Historial clinico",
     element: <CustomerClinicalHistoryDashboard />
   },
-  {
+  /*{
     path: "/patients/:id/consultation-history/:consultationId",
     title: "Detalle de consulta",
     element: <ConsultationHistoryDetailPage />
-  },
+  },*/
   {
     path: "/imports/clinical-history",
     title: "Importar Historial Clínico",

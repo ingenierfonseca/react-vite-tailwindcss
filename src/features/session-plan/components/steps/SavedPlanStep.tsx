@@ -3,14 +3,14 @@ import { useFormContext } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { Card } from "@/shared/components/ui/card";
 import type { SessionPlanFormValues } from "../../schemas/session-plan.schema";
-import type { SavedSessionPlan } from "../../types/saveSessionPlanResult";
 import ContractPrintButton from "../../contract/ContractPrintButton";
+import type { SaveClinicalSessionResponse } from "@/services/clinical-session/clinicalSession.type";
 
 const SECONDARY_BUTTON = "flex items-center gap-2 rounded-lg border-borderpx-4 py-2 text-sm font-medium text-ink hover:bg-surface-muted";
 const PRIMARY_BUTTON = "flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 disabled:opacity-50";
 
 interface SavedPlanStepProps {
-    saved: SavedSessionPlan | null;
+    saved: SaveClinicalSessionResponse | null;
     onClose: () => void;
 }
 
@@ -31,7 +31,7 @@ export default function SavedPlanStep({ saved, onClose }: SavedPlanStepProps) {
                 </p>
                 {saved && (
                     <p className="text-sm text-ink-muted">
-                        {saved.planIds.length === 1 ? "Plan" : "Planes"} Nº {saved.planIds.join(", ")} · Consulta Nº {saved.sessionId}
+                        {saved.plans.length === 1 ? "Plan" : "Planes"} Nº {saved.plans.filter(x => x.id).map(x => x.id).join(", ")} · Consulta Nº {saved.session.id}
                     </p>
                 )}
 
@@ -43,8 +43,8 @@ export default function SavedPlanStep({ saved, onClose }: SavedPlanStepProps) {
                     </button>
                     <button
                         type="button"
-                        disabled={!saved || saved.planIds.length === 0}
-                        onClick={() => saved && saved.planIds.length > 0 && navigate(`/patients/${saved.customerId}/treatment-plan/${saved.planIds[0]}`)}
+                        disabled={!saved || saved.plans.length === 0}
+                        onClick={() => saved && saved.plans.length > 0 && navigate(`/patients/${saved.session.customerId}/treatment-plan/${saved.plans[0].id}`)}
                         className={PRIMARY_BUTTON}
                     >
                         Ir al plan de tratamiento

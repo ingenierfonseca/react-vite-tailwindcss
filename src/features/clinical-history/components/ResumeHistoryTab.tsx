@@ -1,5 +1,5 @@
 import type { SessionPlan, SessionPlanItem } from "@/services/treatment-plan/treatmentPlan.type"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { calculateMonthsBetweenDates } from "@/shared/utils/date.util"
 import { SessionPlanService } from "@/services/session-plan/sessionPlan.service"
 import type { ClinicalFile } from "@/domain/clinicalFile.type"
@@ -24,14 +24,14 @@ import {
 } from "./resume-history-tab/skeletons"
 import { CustomerService } from "@/services/customer/customer.service"
 import type { AppointmentInfoDto } from "@/features/general-catalogs/domain/entities/appointment.types"
+import type { ClinicalSession } from "@/services/clinical-session/clinicalSession.type"
 
 interface ResumeHistoryTabProps {
-    treatment?: SessionPlan
-    customerId?: number,
+    session?: ClinicalSession
     reloadNexAppointment: number
 }
 
-export default function ResumeHistoryTab({ treatment, customerId, reloadNexAppointment }: ResumeHistoryTabProps) {
+export default function ResumeHistoryTab({ session, reloadNexAppointment }: ResumeHistoryTabProps) {
     const [loading, setLoading] = useState(true)
     const [progress, setProgress] = useState<ProgressInfo>({
         percentage: 0,
@@ -45,33 +45,49 @@ export default function ResumeHistoryTab({ treatment, customerId, reloadNexAppoi
     const [images, setImages] = useState<ClinicalFile[]>([])
     const [recentNotes, setRecentNotes] = useState<ClinicalNote[]>([])
     const [nextAppointment, setNextAppointment] = useState<AppointmentInfoDto>()
+    const [treatment, setTreatment] = useState<SessionPlan>()
+    const [totalItems, setTotalItems] = useState(0)
 
-    const loadImages = () => {
-        if (!treatment?.sessionId) return
-        ClinicalFileService.getImagesFromSession(treatment.sessionId!).then((data) => setImages(data))
-    }
+    const loadImages = useCallback(() => {
+        const targetSessionId = session?.id
+        if (!targetSessionId) return
+
+        ClinicalFileService.getImagesFromSession(targetSessionId).then((data) => setImages(data))
+    }, [session?.id, treatment?.sessionId])
+
+    useEffect(() => {//console.log("session", session)
+        if (session && session.plans) {
+            setTreatment(session.plans[0])
+            const totalItems = session.plans.reduce(
+                (total, plan) => total + plan.items.length,
+                0
+            );
+            setTotalItems(totalItems)
+        }
+    }, [session])
 
     useEffect(() => {
-        if (!treatment) {
+        if (!session) {
             setLoading(false)
             return
         }
 
-        setProgress(getProgress(treatment))
+        setLoading(true)
+        setProgress(getProgress(session.plans))
 
         Promise.all([
-            SessionPlanService.getPlanTotalPaid(treatment.id!).then((data) => setTotalPaid(data.value)),
-            ClinicalFileService.getImagesFromSession(treatment.sessionId!).then((data) => setImages(data)),
-            ClinicalNoteService.getNotesFromSession(treatment.sessionId!).then((data) =>
+            SessionPlanService.getPlanTotalPaid(session.financial.id).then((data) => setTotalPaid(data.value)),
+            ClinicalFileService.getImagesFromSession(session.id).then((data) => setImages(data)),
+            ClinicalNoteService.getNotesFromSession(session.id).then((data) =>
                 setRecentNotes(data.slice(0, 2))
             ),
-            CustomerService.getCustomerNextAppointment(customerId!).then((data) => setNextAppointment(data))
+            CustomerService.getCustomerNextAppointment(session?.customerId!).then((data) => setNextAppointment(data))
         ]).finally(() => setLoading(false))
     }, [treatment])
 
     useEffect(() => {
         if (reloadNexAppointment === 0) return
-        CustomerService.getCustomerNextAppointment(customerId!).then((data) => setNextAppointment(data))
+        CustomerService.getCustomerNextAppointment(session?.customerId!).then((data) => setNextAppointment(data))
     }, [reloadNexAppointment])
 
     if (!treatment) {
@@ -98,8 +114,8 @@ export default function ResumeHistoryTab({ treatment, customerId, reloadNexAppoi
                     </>
                 ) : (
                     <>
-                        <TreatmentProgressCard progress={progress} treatment={treatment} />
-                        <TreatmentEvolutionCard images={images} customerId={customerId} sessionId={treatment.sessionId} onImageUploaded={loadImages} />
+                        <TreatmentProgressCard progress={progress} itemsCount={totalItems} />
+                        <TreatmentEvolutionCard images={images} customerId={session?.customerId} sessionId={session?.id} onImageUploaded={loadImages} />
                     </>
                 )}
             </div>
@@ -120,8 +136,8 @@ export default function ResumeHistoryTab({ treatment, customerId, reloadNexAppoi
                 ) : (
                     <>
                         <NextAppointmentCard appointment={nextAppointment}/>
-                        <TreatmentPlanCard treatment={treatment} />
-                        <PaymentHistoryCard treatment={treatment} totalPaid={totalPaid} />
+                        <TreatmentPlanCard treatments={session?.plans??[]} />
+                        <PaymentHistoryCard total={session?.financial.totalAmount??0} totalPaid={totalPaid} />
                     </>
                 )}
             </div>
@@ -156,9 +172,7 @@ interface ProgressInfo {
     transcurredMonths: number
 }
 
-function getProgress(treatment: SessionPlan): ProgressInfo {
-    const items = treatment.items
-
+function getProgress(treatments: SessionPlan[]): ProgressInfo {
     const defaultProgress: ProgressInfo = {
         percentage: 0,
         currentPlan: null,
@@ -168,11 +182,23 @@ function getProgress(treatment: SessionPlan): ProgressInfo {
         transcurredMonths: 0,
     }
 
-    if (items.length === 0) return defaultProgress
+    if (!treatments.length) return defaultProgress
 
-    const start = treatment.startDate!
-    const estimatedMonths = calculateMonthsBetweenDates(start, treatment.endDate!)
-    const transcurredMonths = calculateMonthsBetweenDates(start, new Date().toISOString())
+    const firstTreatment = treatments[0]
+    const lastTreatment = treatments[treatments.length - 1]
+
+    const items = treatments.flatMap(treatment => treatment.items)
+    if (!items.length) return defaultProgress
+
+    const estimatedMonths = calculateMonthsBetweenDates(
+        firstTreatment.startDate!,
+        lastTreatment.endDate!
+    )
+
+    const transcurredMonths = calculateMonthsBetweenDates(
+        firstTreatment.startDate!,
+        new Date().toISOString()
+    )
 
     let completedCount = 0
     let currentPlan: SessionPlanItem | null = null
@@ -189,8 +215,9 @@ function getProgress(treatment: SessionPlan): ProgressInfo {
             currentPlan = item
             currentIndex = i
 
-            if (item.status.toLowerCase() === "pendiente") nextPlan = item
-            else nextPlan = items[i + 1] || null
+            nextPlan = status === "pendiente"
+                ? item
+                : items[i + 1] || null
         }
     }
 

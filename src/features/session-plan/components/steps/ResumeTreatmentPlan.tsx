@@ -47,7 +47,7 @@ export default function ResumeTreatmentPlan({ }: ResumeTreatmentPlanProps) {
                         </div>
                         <div className="flex gap-4">
                             <p className="flex-1 font-medium ">Precio estimado</p>
-                            <p className="flex-2 text-ink-muted">{currency?.symbol}{formatNumber(plan.totalEstimatedPrice)}</p>
+                            <p className="flex-2 text-ink-muted">{currency?.symbol}{formatNumber(plan.convertedTotal)}</p>
                         </div>
                         <div className="flex gap-4">
                             <p className="flex-1 font-medium ">Tratamientos</p>

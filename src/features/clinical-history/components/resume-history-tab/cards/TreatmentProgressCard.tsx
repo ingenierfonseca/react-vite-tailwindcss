@@ -1,7 +1,6 @@
 import ProgressComponent from "@/shared/components/commons/ProgressComponent"
 import { Card, CardContent } from "@/shared/components/ui/card"
 import { Progress } from "@/shared/components/ui/progress"
-import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type"
 
 interface ProgressInfo {
     percentage: number
@@ -14,10 +13,10 @@ interface ProgressInfo {
 
 interface TreatmentProgressCardProps {
     progress: ProgressInfo
-    treatment: SessionPlan
+    itemsCount: number
 }
 
-export default function TreatmentProgressCard({ progress, treatment }: TreatmentProgressCardProps) {
+export default function TreatmentProgressCard({ progress, itemsCount }: TreatmentProgressCardProps) {
     return (
         <Card className="flex-[1_1_450px] min-w-0">
             <CardContent className="p-4 space-y-4">
@@ -53,7 +52,7 @@ export default function TreatmentProgressCard({ progress, treatment }: Treatment
                             </p>
                             <Progress value={progress.percentage} />
                             <p className="ml-auto text-ink-muted">
-                                {progress.currentId} de {treatment.items.length} etapas completadas
+                                {progress.currentId} de {itemsCount} etapas completadas
                             </p>
                         </div>
                     </div>

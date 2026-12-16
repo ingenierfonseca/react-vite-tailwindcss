@@ -1,15 +1,13 @@
 import { Card, CardContent } from "@/shared/components/ui/card"
 import { Progress } from "@/shared/components/ui/progress"
 import { formatNumber } from "@/shared/utils/number.util"
-import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type"
 
 interface PaymentHistoryCardProps {
-    treatment: SessionPlan
+    total?: number
     totalPaid: number
 }
 
-export default function PaymentHistoryCard({ treatment, totalPaid }: PaymentHistoryCardProps) {
-    const total = treatment.totalEstimatedPrice ?? 0
+export default function PaymentHistoryCard({ total = 0, totalPaid }: PaymentHistoryCardProps) {
     const pending = total - totalPaid
     const percentagePaid = total > 0 ? Math.round((totalPaid / total) * 100) : 0
 

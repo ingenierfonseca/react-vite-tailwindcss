@@ -2,13 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import type { SessionPlanFormValues } from "../schemas/session-plan.schema";
 import { ExchangeRateService } from "@/services/exchange-rate/exchangeRate.service";
-
-type ExchangeRatesMap = Record<number, number>;
-
-type PlanCurrencyInput = {
-    currencyId: number;
-    totalEstimatedPrice?: number | string | null;
-};
+import type { ExchangeRatesMap, PlanCurrencyInput } from "@/services/treatment-plan/treatmentPlan.type";
+import { sumPlansEstimatedPrice, updatePlansConvertedPrices } from "../utils/sessionPlanHelpers";
 
 type FetchExchangeRatesFn = (params: {
     fromCurrencyIds: number[];
@@ -48,18 +43,19 @@ export function calculateConvertedPlansTotal(
     exchangeRates: ExchangeRatesMap
 ): number {
     const rawTotal = plans.reduce((acc, item) => {
-        const amount = Number(item.totalEstimatedPrice) || 0;
+        // El monto original manda; totalEstimatedPrice es solo el respaldo.
+        const originalAmount = Number(item.basePrice) || Number(item.convertedTotal) || 0;
 
-        if (!item.currencyId || item.currencyId === targetCurrencyId) {
-            return acc + amount;
+        if (!item.originalCurrencyId || item.originalCurrencyId === targetCurrencyId) {
+            return acc + originalAmount;
         }
 
-        const rate = exchangeRates[item.currencyId];
+        const rate = exchangeRates[item.originalCurrencyId];
         if (!rate) {
-            return acc;
+            return acc + (Number(item.convertedTotal) || 0);
         }
 
-        return acc + amount * rate;
+        return acc + originalAmount * rate;
     }, 0);
 
     return Number(rawTotal.toFixed(2));
@@ -85,7 +81,7 @@ export const usePaymentPlan = (fetchExchangeRate: FetchExchangeRatesFn = fetchLa
             Array.from(
                 new Set(
                     plans
-                        .map((plan) => plan.currencyId)
+                        .map((plan) => plan.originalCurrencyId)
                         .filter((id): id is number => Boolean(id))
                 )
             ),
@@ -158,7 +154,7 @@ export const usePaymentPlan = (fetchExchangeRate: FetchExchangeRatesFn = fetchLa
         };
     }, [currencySignature, fetchExchangeRate]);
 
-    const totalEstimatedPrice = useMemo(
+    /*const totalEstimatedPrice = useMemo(
         () => calculateConvertedPlansTotal(plans, targetCurrencyId, exchangeRates),
         [plans, targetCurrencyId, exchangeRates]
     );
@@ -168,16 +164,45 @@ export const usePaymentPlan = (fetchExchangeRate: FetchExchangeRatesFn = fetchLa
             shouldDirty: true,
             shouldValidate: false,
         });
-    }, [totalEstimatedPrice, setValue]);
+    }, [totalEstimatedPrice, setValue]);*/
+
+    useEffect(() => {
+        if (!plans.length || !targetCurrencyId) return;
+
+        const updatedPlans = updatePlansConvertedPrices(
+            plans,
+            targetCurrencyId,
+            exchangeRates
+        );
+
+        // Evita bucles infinitos si ningún totalEstimatedPrice cambió
+        const hasAnyPlanChanged = updatedPlans.some(
+            (updated, idx) =>
+                Number(plans[idx]?.convertedTotal) !== Number(updated.convertedTotal)
+        );
+
+        if (hasAnyPlanChanged) {
+            setValue("plans", updatedPlans as SessionPlanFormValues["plans"], {
+                shouldDirty: true,
+                shouldValidate: false,
+            });
+        }
+
+        const finalTotal = sumPlansEstimatedPrice(updatedPlans);
+        setValue("financing.totalEstimatedPrice", finalTotal, {
+            shouldDirty: true,
+            shouldValidate: false,
+        });
+    }, [plans, targetCurrencyId, exchangeRates, setValue]);
 
     return {
         control,
-        totalEstimatedPrice,
+        //totalEstimatedPrice,
         exchangeRates,
         isLoadingRates,
         ratesError,
         maxLength,
-        currency, 
+        currency,
         financing,
         watch,
         setValue

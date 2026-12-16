@@ -128,6 +128,19 @@ export function TrendAnalyticsCard({
         };
     }, [data]);
 
+    const safeTicks = useMemo(() => {
+        if (!Array.isArray(ticks) || ticks.length === 0) return undefined;
+
+        const uniqueSorted = Array.from(
+            new Set(
+                ticks.filter((v): v is number => typeof v === "number" && Number.isFinite(v))
+            )
+        ).sort((a, b) => a - b);
+
+        // Si todos los ticks colapsaron a un solo valor (ej. [0]), deja que Recharts calcule o usa un rango mínimo
+        return uniqueSorted.length > 1 ? uniqueSorted : undefined;
+    }, [ticks]);
+
     return (
         <section className="w-full rounded-2xl border border-border bg-surface p-6 shadow-xs">
             {/* Encabezado + Toggle */}
@@ -202,7 +215,7 @@ export function TrendAnalyticsCard({
 
                         <YAxis
                             domain={[0, best!.count]}
-                            ticks={ticks}
+                            ticks={safeTicks}
                             axisLine={false}
                             tickLine={false}
                             tick={{ fill: "#64748b", fontSize: 12 }}

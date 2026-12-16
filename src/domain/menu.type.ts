@@ -54,7 +54,7 @@ export function getMenuData() {
             path: "/patients",
             resource: PermissionResource.Patients
         },
-        {
+        /*{
             id: "staff-locations",
             icon: MapPinnedIcon,
             label: "Monitoreo en vivo", 
@@ -87,7 +87,7 @@ export function getMenuData() {
             path: "/odontogram",
             resource: PermissionResource.Odontogram
         },*/
-        {
+        /*{
             id: "credit",
             icon: Wallet,
             label: "Crédito",
@@ -97,7 +97,7 @@ export function getMenuData() {
                 { id: "credit-portfolio", label: "Cartera", path: "/credit/portfolio", resource: PermissionResource.CreditLoans },
                 { id: "credit-collections", label: "Cobranza", path: "/credit/collections", resource: PermissionResource.CreditCollections },
             ],
-        },
+        },*/
         {
             id: "personalize",
             icon: Palette,

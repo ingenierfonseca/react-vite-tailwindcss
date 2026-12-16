@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { TreatmentPlanItem, TreatmentPlan, SessionPlan } from "@/services/treatment-plan/treatmentPlan.type";
+import type { TreatmentPlanItem, TreatmentPlan, SessionPlanInfo } from "@/services/treatment-plan/treatmentPlan.type";
 import type { Customer } from "@/services/customer/customer.type";
 import { sessionPlanSchema, type SessionPlanFormValues } from "@/features/session-plan/schemas/session-plan.schema";
 import { createDefaultSessionPlanValues } from "../types/sessionPlan.types";
@@ -33,9 +33,9 @@ export const useSessionPlan = (customer: Customer) => {
     });
 
     const [selectedPlanIndex, setSelectedPlanIndex] = useState<number | undefined>()
-    const [selectedPlan, setSelectedPlan] = useState<SessionPlan | undefined>()
+    const [selectedPlan, setSelectedPlan] = useState<SessionPlanInfo | undefined>()
 
-    const selectPlan = useCallback((index: number, plan: SessionPlan) => {
+    const selectPlan = useCallback((index: number, plan: SessionPlanInfo) => {
         setSelectedPlanIndex(index);
         setSelectedPlan(plan);
     }, []);

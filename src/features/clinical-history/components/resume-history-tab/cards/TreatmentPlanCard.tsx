@@ -10,19 +10,19 @@ interface StatusStyle {
 }
 
 const STATUS_STYLES: Record<string, StatusStyle> = {
-    Completo: {
+    Completado: {
         text: "text-green-600",
         bg: "bg-green-400/10",
-        badgeText: "text-green-500",
+        badgeText: "text-green-600",
     },
-    "En proceso": {
-        text: "text-primary",
-        bg: "bg-primary/10",
-        badgeText: "text-primary ",
+    EnProceso: {
+        text: "text-primary dark:text-primary-foreground",
+        bg: "bg-primary/10 dark:bg-primary-dark",
+        badgeText: "text-primary dark:text-primary-foreground",
     },
     Pendiente: {
         text: "text-ink-muted",
-        bg: "bg-slate-400/10",
+        bg: "bg-surface-muted",
         badgeText: "text-ink-muted",
     },
 }
@@ -34,10 +34,26 @@ const DEFAULT_STYLE: StatusStyle = {
 }
 
 interface TreatmentPlanCardProps {
-    treatment: SessionPlan
+    treatments: SessionPlan[]
 }
 
-export default function TreatmentPlanCard({ treatment }: TreatmentPlanCardProps) {
+export default function TreatmentPlanCard({ treatments }: TreatmentPlanCardProps) {
+    const items = treatments.flatMap(treatment => treatment.items)
+    /*const itemsToShow = 4;
+
+    const pendingIndex = items.findIndex(
+        item => item.status.toLowerCase() === "pendiente"
+    );
+
+    const startIndex = pendingIndex !== -1
+    ? Math.max(0, Math.min(pendingIndex, items.length - itemsToShow))
+    : Math.max(0, items.length - itemsToShow);
+
+    const visibleItems = items.slice(
+        startIndex,
+        startIndex + itemsToShow
+    );*/
+
     return (
         <Card>
             <CardContent className="p-4 space-y-4">
@@ -45,39 +61,29 @@ export default function TreatmentPlanCard({ treatment }: TreatmentPlanCardProps)
                     <h2 className="text-lg font-medium ">Plan de tratamiento</h2>
                 </div>
                 <div className="flex flex-col gap-2">
-                    {treatment.items.map((plan, index) => {
-                        const style = STATUS_STYLES[plan.status] || DEFAULT_STYLE
-                        const isComplete = plan.status === "Completo"
-                        const isInProcess = plan.status === "En proceso"
+                    {items.map((plan, index) => {
+                        const style = STATUS_STYLES[plan.status == "En Proceso" ? "EnProceso" : plan.status] || DEFAULT_STYLE
+                        const isComplete = plan.status === "Completado"
 
                         return (
                             <div key={plan.id ?? index} className="flex justify-between items-center gap-4">
                                 <div className="flex items-center gap-2">
                                     <div
-                                        className={`rounded-full ${
-                                            isComplete ? `${style.bg} ${style.text}` : "bg-primary"
-                                        }`}
+                                        className={`h-5 w-5 flex items-center justify-center rounded-full ${style.bg} ${style.text}`}
                                     >
-                                        {isComplete && <Check />}
-                                        {isInProcess && (
-                                            <p className="h-5 w-5 flex justify-center text-ink">{index + 1}</p>
-                                        )}
-                                        {plan.status === "Pendiente" && (
-                                            <p className="h-5 w-5 flex justify-center bg-white border border-slate-400 rounded-full" />
+                                        {isComplete && <Check size={16} />}
+                                        {!isComplete && (
+                                            <p className="text-xs font-semibold">{index + 1}</p>
                                         )}
                                     </div>
-                                    <p
-                                        className={`${
-                                            isInProcess ? "text-primary " : "dark:text-ink-muted"
-                                        }`}
-                                    >
-                                        {index + 1}. {plan.templateItem.name}
+                                    <p className={`text-xs text-ink font-semibold`}>
+                                        {plan.templateItem.name}
                                     </p>
                                 </div>
 
                                 <LabelBadge
                                     label={plan.status}
-                                    className={`${style.badgeText} ${style.bg} dark:bg-primary-dark/10`}
+                                    className={`text-xs ${style.badgeText} ${style.bg}`}
                                 />
                             </div>
                         )

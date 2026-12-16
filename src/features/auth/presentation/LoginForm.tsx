@@ -145,7 +145,7 @@ export function LoginForm({ onSubmit, labels, onForgotPassword }: LoginFormProps
       <button
         type="submit"
         disabled={isLoading}
-        className="w-full rounded-xl py-2.5 text-sm font-semibold text-white bg-primary hover:bg-primary/90 active:bg-primary/80 shadow-lg shadow-primary/20 dark:shadow-primary/10 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none flex items-center justify-center gap-2"
+        className="w-full rounded-xl py-2.5 text-sm font-semibold text-primary-foreground bg-primary dark:bg-primary-dark hover:bg-primary/90 active:bg-primary/80 shadow-lg shadow-primary/20 dark:shadow-primary/10 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none flex items-center justify-center gap-2"
       >
         {isLoading && <Loader2 className="size-4 animate-spin" />}
         {isLoading ? copy.submitting : copy.submit}

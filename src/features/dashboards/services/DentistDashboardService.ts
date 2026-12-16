@@ -16,8 +16,8 @@ export const DentistDashboardService = {
         const { data } = await api.get(`${method}ortodontics-analytics`);
         return data;
     },
-    revenueAnalytics: async () => {
-        const { data } = await api.get(`${method}monthly-revenue`);
+    revenueAnalytics: async (currencyId: number) => {
+        const { data } = await api.get(`${method}monthly-revenue/${currencyId}`);
         return data;
     }
 }

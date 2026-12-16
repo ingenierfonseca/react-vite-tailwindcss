@@ -31,7 +31,7 @@ export default function ContractPrintButton({ className = DEFAULT_CLASS_NAME }: 
     const treatmentNames = plans.flatMap((plan) => plan.items.map((item) => item.name));
     const startDate = plans.map((plan) => plan.startDate).filter(Boolean).sort()[0] ?? "";
     const endDate = plans.map((plan) => plan.endDate ?? "").filter(Boolean).sort().at(-1) ?? "";
-    const totalEstimatedPrice = plans.reduce((sum, plan) => sum + plan.totalEstimatedPrice, 0);
+    const totalEstimatedPrice = plans.reduce((sum, plan) => sum + plan.convertedTotal, 0);
     const comments = plans.map((plan) => plan.comments).filter(Boolean).join(" | ");
     const { settings } = useSettings();
     const [isContractOpen, setIsContractOpen] = useState(false);

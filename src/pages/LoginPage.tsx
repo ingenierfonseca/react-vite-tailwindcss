@@ -16,26 +16,26 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate("/dashboard", { replace: true });
+      navigate("/dashboard-clinic", { replace: true });
     }
   }, [isAuthenticated, navigate]);
 
   const handleLogin = async (values: { userName: string; password: string }) => {
     await login(values);
-    navigate("/dashboard", { replace: true });
+    navigate("/dashboard-clinic", { replace: true });
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-linear-to-br from-surface-muted via-blue-50 to-surface dark:via-slate-800 p-4">
+    <div className="relative flex min-h-screen items-center justify-center bg-linear-to-br from-surface via-blue-50 to-surface dark:via-slate-800 p-4">
       {/* Background pattern */}
       <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] bg-size[20px_20px] mask-[radial-gradient(ellipse_50%_50%_at_50%_50%,black_20%,transparent_70%)]" />
 
       {/* Card */}
       <div className="relative w-full max-w-md">
         {/* Gradient top bar */}
-        <div className="h-1.5 w-full rounded-t-2xl bg-linear-to-r from-primary via-primary/70 to-transparent" />
+        <div className="h-1.5 w-full rounded-t-2xl bg-linear-to-r from-primary dark:from-primary-dark via-primary/70 to-transparent" />
 
-        <div className="rounded-b-2xl rounded-tr-2xl bg-surface-muted backdrop-blur-xl border border-border shadow-2xl shadow-primary/5 dark:shadow-primary/10 px-8 py-10 sm:px-10">
+        <div className="rounded-b-2xl rounded-tr-2xl bg-surface backdrop-blur-xl border border-border shadow-2xl shadow-primary/5 dark:shadow-primary/10 px-8 py-10 sm:px-10">
           <div className="mb-5 flex justify-end">
             <label htmlFor="login-language" className="sr-only">{t("language")}</label>
             <select

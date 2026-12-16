@@ -3,12 +3,12 @@ import type { SessionPlanFormValues } from "../schemas/session-plan.schema";
 import type { UseFormReturn } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { TotalSessionPlanService } from "../services/totalSessionPlan.service";
-import type { SavedSessionPlan } from "../types/saveSessionPlanResult";
 import { getErrorMessage } from "@/shared/utils/error";
+import type { SaveClinicalSessionResponse } from "@/services/clinical-session/clinicalSession.type";
 
 export const useSessionPlanSubmit = (
     form: UseFormReturn<SessionPlanFormValues>,
-    onSaved: (plan: SavedSessionPlan) => void,
+    onSaved: (response: SaveClinicalSessionResponse) => void,
 ) => {
     const mutation = useMutation({
         mutationFn: async (values: SessionPlanFormValues) => {
@@ -16,10 +16,10 @@ export const useSessionPlanSubmit = (
             return result;
         },
 
-        onSuccess: (result, values) => {
+        onSuccess: (result) => {
             toast.success("Plan guardado");
 
-            onSaved({ ...result, customerId: values.session.customerId });
+            onSaved(result);
         },
 
         onError: (error) => {

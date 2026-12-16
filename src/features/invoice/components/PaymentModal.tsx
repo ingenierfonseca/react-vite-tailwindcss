@@ -147,7 +147,7 @@ export default function PaymentModal({ id, customer, isModalOpen, setIsModalOpen
                     <div className="flex flex-col gap-1">
                         <span className="text-xs text-ink font-bold">Monto</span>
                         <div className="flex gap-2">
-                            <DropDownApp
+                            <DropDownApp 
                                 title="Moneda"
                                 className="w-20"
                                 data={moneys} value={payment.currencyId}
@@ -157,6 +157,7 @@ export default function PaymentModal({ id, customer, isModalOpen, setIsModalOpen
                             <NumberInputApp
                                 title="Monto"
                                 value={payment.amount}
+                                permitDecimal={true}
                                 className="md:flex-1 px-2 text-sm" min={1}
                                 onChange={(val) => onUpdateField("amount", val)}
                                 disabled={disabled}

@@ -4,12 +4,12 @@ import { useSessionPlanStepper } from "./useSessionPlanStepper";
 import { useSessionPlanSubmit } from "./useSessionPlanSubmit";
 import { useSessionPlan } from "./useSessionPlan";
 import { CONFIRMATION_STEP } from "../utils/sessionPlanHelpers";
-import type { SavedSessionPlan } from "../types/saveSessionPlanResult";
+import type { SaveClinicalSessionResponse } from "@/services/clinical-session/clinicalSession.type";
 
 export const useSessionPlanForm = (customer: Customer) => {
     const form = useSessionPlan(customer);
     const stepper = useSessionPlanStepper(form!.form);
-    const [savedPlan, setSavedPlan] = useState<SavedSessionPlan | null>(null);
+    const [savedPlan, setSavedPlan] = useState<SaveClinicalSessionResponse | null>(null);
 
     const submit = useSessionPlanSubmit(form!.form, (plan) => {
         setSavedPlan(plan);

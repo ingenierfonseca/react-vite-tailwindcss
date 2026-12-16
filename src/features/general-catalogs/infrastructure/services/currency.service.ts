@@ -9,9 +9,9 @@ const baseService = createCatalogService<Currency>(method);
 export const CurrencyService =  {
     ...baseService,
 
-    getActive: async (): Promise<Currency> => {
-        const response = await api.get<Currency>(
-            `${method}/active`
+    getActive: async (): Promise<Currency[]> => {
+        const response = await api.get<Currency[]>(
+            `${method}active`
         );
         return response.data;
     }

@@ -7,7 +7,6 @@ import { TrendAnalyticsCard } from "./components/TrendAnalytics";
 import { SectionEmpty, SectionError } from "./components/DashboardSectionState";
 import { ChartCardSkeleton, StatCardSkeleton } from "./skeletons";
 import type { MonthlyPoint } from "../domain/MonthlyPoint";
-import { useSettings } from "@/shared/hooks/useSettings";
 import OutstandingBalance from "./components/OutstandingBalance";
 
 const STAT_SKELETON_COUNT = 4;
@@ -44,10 +43,7 @@ function ChartSection({ query, errorMessage, emptyMessage, render }: ChartSectio
 }
 
 export default function DentistAdminDashboard() {
-    const { stats, ortodontics, revenues } = useDentistDashboard()
-    const {
-        settings,
-      } = useSettings();
+    const { currencyList, stats, ortodontics, revenueQueries } = useDentistDashboard()
 
     return (
         <PageComponentBasic
@@ -96,18 +92,24 @@ export default function DentistAdminDashboard() {
                         emptyMessage="No hay planes de ortodoncia registrados."
                         render={(data) => <BarAnalyticsCard title="Planes de ortodoncia" data={data} />}
                     />
-                    <ChartSection
-                        query={revenues}
-                        errorMessage="No se pudo cargar el análisis de ingresos."
-                        emptyMessage="No hay ingresos registrados en los últimos meses."
-                        render={(data) => (
-                            <TrendAnalyticsCard
-                                title="Análisis de ingresos"
-                                subtitle="Ultimos 12 meses"
-                                data={data}
-                                prefix={settings.region.currencySymbol ?? ''} />
-                        )}
-                    />
+                    {currencyList.map((currency, index) => {
+                        const currencyRevenueQuery = revenueQueries[index]
+                        return (
+                            <ChartSection
+                                key={currency.id}
+                                query={currencyRevenueQuery}
+                                errorMessage="No se pudo cargar el análisis de ingresos."
+                                emptyMessage="No hay ingresos registrados en los últimos meses."
+                                render={(data) => (
+                                    <TrendAnalyticsCard
+                                        title={`Análisis de ingresos ${currency.name} (${currency.symbol})`}
+                                        subtitle="Ultimos 12 meses"
+                                        data={data}
+                                        prefix={currency.symbol} />
+                                )}
+                            />
+                        )
+                    })}
                 </div>
 
                 <OutstandingBalance />

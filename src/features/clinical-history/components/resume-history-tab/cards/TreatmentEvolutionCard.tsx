@@ -76,6 +76,7 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
 
     const handleUpload = async () => {
         if (!selectedFile || !customerId || !sessionId) {
+            console.log("sessionId", sessionId)
             toast.error("Faltan datos para la carga")
             return
         }
@@ -93,9 +94,9 @@ export default function TreatmentEvolutionCard({ images, customerId, sessionId, 
             }
             console.log("item", item)
             await ClinicalFileService.uploadFile(item as ClinicalFile, selectedFile)
+            onImageUploaded?.()
             toast.success("Foto subida correctamente")
             closeDrawer()
-            onImageUploaded?.()
         } catch (err: unknown) {
             console.log("Error", err)
             const axiosError = err as { response?: { data?: { message?: string } } }

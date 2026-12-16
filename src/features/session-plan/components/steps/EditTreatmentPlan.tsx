@@ -2,14 +2,14 @@ import type { SessionPlanFormValues } from "@/features/session-plan/schemas/sess
 import { useFormContext } from "react-hook-form";
 import { formatNumber } from "@/shared/utils/number.util";
 import { Plus, Trash2 } from "lucide-react";
-import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type";
+import type { SessionPlanInfo } from "@/services/treatment-plan/treatmentPlan.type";
 import { toSessionPlan } from "../../utils/sessionPlanHelpers";
 
 interface EditTreatmentPlanProps {
-    selectedPlan: SessionPlan | undefined,
+    selectedPlan: SessionPlanInfo | undefined,
     selectedPlanIndex: number | undefined,
     setIsOpenModal: (value: boolean) => void
-    onSelectPlan: (index: number, plan: SessionPlan) => void
+    onSelectPlan: (index: number, plan: SessionPlanInfo) => void
     onRemovePlan: (index: number) => void
 }
 export default function EditTreatmentPlan({
@@ -62,7 +62,7 @@ export default function EditTreatmentPlan({
                                             <Trash2 className="size-3.5" />
                                     </button>
                                 </div>
-                                <span className="text-xs">{committed.currencySymbol}{formatNumber(committed.totalEstimatedPrice)}</span>
+                                <span className="text-xs">{committed.originalCurrencySymbol}{formatNumber(committed.basePrice)}</span>
                                 <div className="flex shrink-0 items-center gap-3 text-xs text-ink-muted border-t border-border pt-2">
                                     <span>{committed.items.length} ítems · {committed.estimatedDurationMonths}</span>
                                 </div>

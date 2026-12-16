@@ -39,14 +39,17 @@ export interface TreatmentPlanItem {
 
 export interface SessionPlan {
     id: number
+    treatmentPlanTemplateId: number
     sessionId: number
+    customerId: number
     name: string
     status: string
     startDate: string
     endDate: string
-    currencyId: number
-    totalEstimatedPrice: number
-    estimatedDurationMonths: number
+    originalCurrencyId: number
+    originalCurrencySymbol: string
+    targetCurrencyId: number
+    basePrice: number
     comments: string
     items: SessionPlanItem[]
     currency?: Currency
@@ -62,16 +65,17 @@ export interface SessionPlanItem {
 
 export interface SessionPlanInfo {
     id: number
+    treatmentPlanTemplateId: number
     sessionId: number
     name: string
     status: string
     startDate: string
     endDate: string
-    currencyId: number
-    toCurrenciId: number,
-    currencySymbol: string
+    originalCurrencyId: number
+    targetCurrencyId: number
+    originalCurrencySymbol: string
     basePrice: number
-    totalEstimatedPrice: number
+    convertedTotal: number
     estimatedDurationMonths: number
     comments: string
     items: SessionPlanItem[]
@@ -91,7 +95,6 @@ export interface RequestSessionPlanMaster {
 
 export interface RequestStatusUpdate {
     id: number
-    itemId: number
     status: string
 }
 
@@ -110,3 +113,11 @@ export const PlanStatus = Object.freeze({
     PlanStatus.CANCELLED,
     PlanStatus.SUSPENDED
 };*/
+
+export type ExchangeRatesMap = Record<number, number>;
+
+export type PlanCurrencyInput = {
+    originalCurrencyId: number;
+    basePrice: number;
+    convertedTotal: number | null;
+};

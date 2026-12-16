@@ -29,7 +29,7 @@ export default function NumberInputApp({ title, value, className, max, onChange,
                 htmlInput: {
                     min: 0,
                     max: max,
-                    step: permitDecimal ? "any" : 1,
+                    step: permitDecimal ? "0.01" : 1,
                 },
             }}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {

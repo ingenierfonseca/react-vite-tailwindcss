@@ -1,13 +1,14 @@
-import { PlanStatus, type SessionPlan, type SessionPlanItem } from "@/services/treatment-plan/treatmentPlan.type";
+import { PlanStatus, type SessionPlanItem } from "@/services/treatment-plan/treatmentPlan.type";
 import { formatNumber } from "@/shared/utils/number.util";
 import { Card } from "@/shared/components/ui/card";
 import { CircularProgress } from "@mui/material";
-import { Calendar, Clock, BrickWall, CheckIcon, Loader, Play } from "lucide-react";
+import { Clock, BrickWall, CheckIcon, Loader, Play } from "lucide-react";
 
 import AlertDialogApp from "@/shared/components/alert-modal/ConfirmDialog";
 import { LabelIconBadge } from "@/shared/components/commons/LabelBadge";
 import ItemHeaderIcon from "@/features/patients/components/ItemHeaderIcon";
 import { useEvolutionTab } from "../hooks/useEvolutionTab";
+import type { ClinicalSession } from "@/services/clinical-session/clinicalSession.type";
 
 // Strategy Pattern: Mapeo estático centralizado para configuraciones de interfaz
 const ACTION_CONFIG = {
@@ -36,24 +37,25 @@ const STATUS_STYLE_STRATEGY = {
 } as const;
 
 interface EvolutionTabProps {
-    sessionPlan?: SessionPlan;
-    setSessionPlan: React.Dispatch<React.SetStateAction<SessionPlan | undefined>>;
+    session: ClinicalSession;
+    setSession: React.Dispatch<React.SetStateAction<ClinicalSession | undefined>>;
 }
 
-export default function EvolutionTab({ sessionPlan, setSessionPlan }: EvolutionTabProps) {
-    const { durationInMonths, isItemLoading, handleChangeStatus } = useEvolutionTab({ sessionPlan, setSessionPlan });
+export default function EvolutionTab({ session, setSession }: EvolutionTabProps) {
+    const { durationInMonths, isItemLoading, handleChangeStatus } = useEvolutionTab({ session, setSession });
+    const items = session.plans.flatMap(treatment => treatment.items)
 
     return (
         <div className="flex flex-col gap-4">
             <Card className="p-3">
                 <p className="text-2xl font-medium ">Tratamiento en curso</p>
-                <p className="text-lg text-ink">{sessionPlan?.name}</p>
+                <p className="text-lg text-ink">{session.plans.filter(t => t.name).map(t => t.name).join(" - ")}</p>
 
                 {/* Métricas del Encabezado */}
                 <div className="flex gap-3 mt-3 p-2 bg-surface-muted">
-                    <ItemHeaderIcon className="flex-1" icon={Calendar} label="Tipo de tratamiento" value={sessionPlan?.name ?? 'Sin definir'} />
+                    {/*<ItemHeaderIcon className="flex-1" icon={Calendar} label="Tipo de tratamiento" value={sessionPlan?.name ?? 'Sin definir'} />*/}
                     <ItemHeaderIcon className="flex-1" icon={Clock} label="Duración estimada" value={`${durationInMonths} ${durationInMonths > 1 ? "meses" : "mes"}`} />
-                    <ItemHeaderIcon className="flex-1" icon={BrickWall} label="Precio estimado" value={`$${formatNumber(sessionPlan?.totalEstimatedPrice ?? 0)}`} />
+                    <ItemHeaderIcon className="flex-1" icon={BrickWall} label="Precio estimado" value={`$${formatNumber(session.financial?.totalAmount ?? 0)}`} />
                 </div>
 
                 {/* Tabla de Fases */}
@@ -62,7 +64,7 @@ export default function EvolutionTab({ sessionPlan, setSessionPlan }: EvolutionT
                     <TableHeader />
                     
                     <div className="flex flex-col gap-2 mt-2">
-                        {sessionPlan?.items.map((item, index) => (
+                        {items.map((item, index) => (
                             <TreatmentItemRow 
                                 key={item.id} 
                                 item={item} 

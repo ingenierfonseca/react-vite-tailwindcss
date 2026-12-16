@@ -1,17 +1,16 @@
 import {AvatarInfoSmall} from "@/shared/components/commons/AvatarInfo"
-import type { SessionPlan } from "@/services/treatment-plan/treatmentPlan.type"
 import { useEffect } from "react"
 import { useClinicalNote } from "../hooks/useClinicalNote"
 import ClinicalNoteForm from "./ClinicalNoteForm"
 import { Card } from "@/shared/components/ui/card"
 import { ASSETS_URLS } from "@/config/constants"
 
-export default function NotesTab({ sessionPlan }: { sessionPlan?: SessionPlan }) {
+export default function NotesTab({ sessionId }: { sessionId: number }) {
     const {
         notes, item,
         isOpenCreateOrEdit, isOpenTransitionRight, openCreate,
         resetItem, editItem, load
-    } = useClinicalNote(sessionPlan?.sessionId)
+    } = useClinicalNote(sessionId)
 
     useEffect(() => {
         load()
@@ -55,7 +54,7 @@ export default function NotesTab({ sessionPlan }: { sessionPlan?: SessionPlan })
                             ${isOpenTransitionRight ? "translate-x-0" : "translate-x-full"}`}>
                 {isOpenCreateOrEdit && (
                     <ClinicalNoteForm
-                        sessionId={sessionPlan?.sessionId ?? 0}
+                        sessionId={sessionId}
                         itemParam={item}
                         setIsOpen={openCreate}
                         reload={load}

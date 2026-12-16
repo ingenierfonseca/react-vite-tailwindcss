@@ -67,7 +67,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                         ))}
                     </TabsList>
                     <TabsContent value="history" className="p-3">
-                        <div className="flex">
+                        {/*<div className="flex">
                             <p className="text-lg font-semibold text-ink ">Historial de tratamientos</p>
                             <div className="flex ml-auto gap-2 text-primary">
                                 <p>Ver todos</p>
@@ -87,7 +87,7 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                                     date={formatDateToMMDameDDYYYY(treatment.startDate)}
                                     onClick={() => can(PermissionAction.View, PermissionResource.PatientsTreatmentPlans) && navigate(`/patients/${patientId}/treatment-plan/${treatment.id}`)}
                                 />
-                            )))}
+                            )))*/}
 
                         <div className="flex mt-5">
                             <p className="text-lg font-semibold text-ink ">Historial de consultas</p>
@@ -103,8 +103,8 @@ export default function PatientInfo({ patientId, getProfile, onStartConsultation
                                 <ItemList
                                     key={consultation.id}
                                     className={can(PermissionAction.View, PermissionResource.ConsultationHistory) ? "cursor-pointer dark:hover:bg-surface/50 hover:bg-surface/50" : ""}
-                                    title={""}
-                                    subTitle=""
+                                    title={consultation.plans.filter(x => x.name).map(x => x.name).join(" - ")}
+                                    subTitle={consultation.plans.filter(x => x.status).map(x => x.status).join(" - ")}
                                     content={consultation.reasonForVisit}
                                     date={formatDateToMMDameDDYYYY(consultation.date)}
                                     onClick={() => can(PermissionAction.View, PermissionResource.ConsultationHistory) && navigate(`/patients/${patientId}/consultation-history/${consultation.id}`)}
